@@ -69,34 +69,39 @@ class Profile:
             blobs[base / (name + SUFFIX)] = gzip.compress(text.encode('utf-8'), mtime=0)
         if not blobs:
             return []
+
         base.mkdir(parents=True, exist_ok=True)
+        # Keep staged files alive until every replacement has completed. The
+        # stage directory is a sibling of the profile so os.replace stays on
+        # the same filesystem and can be atomic.
         stage = Path(tempfile.mkdtemp(prefix='.h3vr2save-write-', dir=folder.resolve().parent))
+        staged = []
+        previous = {}
+        replaced = []
         try:
-            staged = []
-            previous = {}
-            replaced = []
             for i, (path, blob) in enumerate(blobs.items()):
                 tmp = stage / f'{i}.tmp'
                 tmp.write_bytes(blob)
                 staged.append((tmp, path))
                 previous[path] = path.read_bytes() if path.exists() else None
+
+            try:
+                for tmp, path in staged:
+                    os.replace(tmp, path)
+                    replaced.append(path)
+            except BaseException:
+                for i, path in enumerate(reversed(replaced)):
+                    self._restore(path, previous[path], stage / f'{i}.restore')
+                raise
+
+            for path, blob in blobs.items():
+                name = path.name[:-len(SUFFIX)]
+                self._raw[name] = blob
+                self._orig[name] = copy.deepcopy(self._envelope(name)['Data'])
+            self._dirty.clear()
+            return list(blobs)
         finally:
             shutil.rmtree(stage, ignore_errors=True)
-        try:
-            for tmp, path in staged:
-                os.replace(tmp, path)
-                replaced.append(path)
-        except BaseException:
-            for i, path in enumerate(reversed(replaced)):
-                self._restore(path, previous[path], stage / f'{i}.restore')
-            raise
-        shutil.rmtree(stage, ignore_errors=True)
-        for path, blob in blobs.items():
-            name = path.name[:-len(SUFFIX)]
-            self._raw[name] = blob
-            self._orig[name] = copy.deepcopy(self._envelope(name)['Data'])
-        self._dirty.clear()
-        return list(blobs)
 
     @staticmethod
     def _restore(path: 'Path', old: 'bytes | None', tmp: 'Path') -> 'None':
@@ -110,5 +115,3 @@ class Profile:
             pass
         finally:
             tmp.unlink(missing_ok=True)
-
-
