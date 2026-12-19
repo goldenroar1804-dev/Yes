@@ -31,8 +31,13 @@ def main() -> int:
     with zipfile.ZipFile(args.apk) as apk:
         payload = apk.read("assets/private.tar")
     with tarfile.open(fileobj=io.BytesIO(payload), mode="r:") as archive:
-        member = next((m for name in CATALOG_MEMBERS
-                       if (m := archive.getmember(name)) is not None), None)
+        member = None
+        for name in CATALOG_MEMBERS:
+            try:
+                member = archive.getmember(name)
+                break
+            except KeyError:
+                continue
         if member is None:
             raise SystemExit("No supported catalog snapshot found in APK.")
         stream = archive.extractfile(member)
