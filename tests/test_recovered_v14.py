@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import gzip
+import json
 import random
 import sys
 from pathlib import Path
@@ -9,6 +11,7 @@ sys.path.insert(0, str(ROOT))
 
 from h3vr2save.catalog import Catalog, CatalogItem, _item
 from h3vr2save.model.inventory import NoRoomError, add_item, list_inventory
+from h3vr2save.model.profile import Profile, SUBDIR, SUFFIX
 
 
 class FakeProfile:
@@ -73,3 +76,36 @@ def test_add_item_raises_clear_error_when_no_room():
         assert "no room" in str(exc).lower()
     else:
         raise AssertionError("expected NoRoomError")
+
+
+def _profile_file(folder: Path, name: str, data: dict) -> None:
+    base = folder / SUBDIR
+    base.mkdir(parents=True, exist_ok=True)
+    envelope = {"Version": 1, "Data": data, "UnknownEnvelopeField": "preserve"}
+    (base / (name + SUFFIX)).write_bytes(
+        gzip.compress(json.dumps(envelope).encode("utf-8"), mtime=0)
+    )
+
+
+def test_profile_write_keeps_staged_files_until_replace_and_round_trips(tmp_path):
+    _profile_file(tmp_path, "Economy", {"Money": 10, "Other": "keep"})
+    profile = Profile.load(tmp_path)
+    changed = profile.data("Economy")
+    changed["Money"] = 99
+    profile.set_data("Economy", changed)
+
+    written = profile.write(tmp_path)
+
+    assert written == [tmp_path / SUBDIR / ("Economy" + SUFFIX)]
+    assert profile.dirty() == set()
+    reloaded = Profile.load(tmp_path)
+    assert reloaded.data("Economy") == {"Money": 99, "Other": "keep"}
+    envelope = json.loads(gzip.decompress(written[0].read_bytes()))
+    assert envelope["UnknownEnvelopeField"] == "preserve"
+
+
+def test_profile_write_does_nothing_when_clean(tmp_path):
+    _profile_file(tmp_path, "Economy", {"Money": 10})
+    profile = Profile.load(tmp_path)
+    assert profile.write(tmp_path) == []
+    assert profile.dirty() == set()
