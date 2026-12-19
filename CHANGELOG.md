@@ -48,3 +48,11 @@
 - Fixed escaped newline characters in the Quest process-list regression fixtures.
 - The previous run exposed a fixture-format issue; the process-detection test is being rerun against realistic multi-line output.
 - No application code change or APK release.
+
+## v0.2.5 — Repair ADB platform-tools download
+
+- Reconstructed the original platform-tools download and install sequence from Python bytecode.
+- Fixed the decompiler-corrupted ordering that attempted to open the ZIP before downloading it.
+- Restored archive path-traversal checks, staged extraction, existing-install rollback, cleanup, and executable permissions.
+- Added tests for successful download and malicious ZIP path rejection.
+- No APK rebuilt or released in this update.
