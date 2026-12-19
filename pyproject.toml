@@ -1,0 +1,9 @@
+[project]
+name = "h3vr2-save-editor-port"
+version = "1.4.0"
+description = "Quest/Android port workspace for H3VR2 Save Editor"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
