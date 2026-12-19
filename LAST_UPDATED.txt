@@ -1,0 +1,1 @@
+2026-12-19 — Initialized v1.4 Save Editor port workspace; documented recovered APK package layout and source-recovery limitations.
