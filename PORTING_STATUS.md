@@ -1,32 +1,33 @@
-# Porting status — v1.4
+# Porting status — v1.4 recovery
 
-## What was recovered from the APK
+## Original APK inspection
 
-The APK's `assets/private.tar` contains these Python 3.14 bytecode modules:
+The supplied `H3VR2-SaveEditor-v1.4.apk` is an installable Android application.
+Its `assets/private.tar` contains the original app's Python 3.14 bytecode,
+including the application, save model, inventory, catalog, device/storage,
+backup, and UI helper modules. The bytecode magic is `2b0e0d0a`.
 
-- Application entry points: `main.pyc`, `h3vr2save/app.pyc`, `h3vr2save/__main__.pyc`
-- Save service and catalog: `h3vr2save/service.pyc`, `h3vr2save/catalog.pyc`, `h3vr2save/levels.pyc`
-- Save models: `h3vr2save/model/fields.pyc`, `guards.pyc`, `inventory.pyc`, `profile.pyc`, `errors.pyc`
-- Device/storage: `h3vr2save/devices/adb.pyc`, `headset.pyc`, `quest_saf.pyc`, `shizuku_sync.pyc`
-- Backups: `h3vr2save/backups/copier.pyc`, `store.pyc`
-- Other UI/build helpers: `help_dialog.pyc`, `op_builds.pyc`
+## Recovery work added
 
-The archive also contains four catalog snapshots: `20261119E.json`, `20261124C.json`, `20261203K.json`, and `20261203O.json`.
+- `tools/recover_original.py` safely extracts the bundled `.pyc` modules.
+- `.github/workflows/recover-original.yml` provides a manual recovery job.
+- `docs/source-recovery.md` explains the process and its limitations.
+- The workflow uses pycdc-rs v0.8.4, which supports Python 3.14 bytecode.
+- Recovered code is not executed; each module is checked for syntax and a
+  JSON report is produced.
 
-## What is not yet ported
+The recovery workflow still needs a direct HTTPS download URL for the original
+APK. The APK attached to this conversation is not automatically available to
+GitHub Actions.
 
-The original editable Python source was not present in the APK. The bytecode magic identifies Python 3.14, while the available build environment is Python 3.13. A reliable source decompilation and functional equivalence check therefore have not been completed.
+## What is not yet complete
 
-No Android APK has been built from this repository yet. Do not install this workspace as if it were a finished app.
+- [ ] Run the source-recovery workflow against the original APK.
+- [ ] Review every recovered module against the bytecode and original behavior.
+- [ ] Restore the original UI and all existing save-editing features in source.
+- [ ] Implement and verify the requested inventory/store improvements.
+- [ ] Build an arm64 Android APK from the recovered application.
+- [ ] Test installation and editing on Quest 3 using copied save files.
 
-## Port acceptance checklist
-
-- [ ] Recover or recreate editable Python source for the modules above.
-- [ ] Add regression fixtures for each save section.
-- [ ] Preserve unknown fields and original JSON formatting where practical.
-- [ ] Implement SAF folder selection and profile discovery.
-- [ ] Implement backup, restore, and atomic write.
-- [ ] Port economy, XP/level, flags, VendOS, inventory, and loadout/build editing.
-- [ ] Add Quest 3-sized controls and touch/controller-friendly navigation.
-- [ ] Build an arm64 Android APK.
-- [ ] Test against a copied save, never the only live save.
+No rebuilt APK has been produced by this update. Do not install the port workspace
+as if it were the original or a finished replacement.
