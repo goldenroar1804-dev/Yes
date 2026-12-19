@@ -423,8 +423,10 @@ class FacilityEditor(BoxLayout):
             return
         def _picked(_uri):
             Clock.schedule_once((lambda dt: self._finish_saf_connect()), 0)
+        def _picker_error(message):
+            Clock.schedule_once((lambda dt: self.log(f'Quest folder permission error: {message}')), 0)
         try:
-            if not launch_quest_folder_picker(_picked):
+            if not launch_quest_folder_picker(_picked, _picker_error):
                 self.log('Could not open the Quest folder picker.')
         except Exception as err:
             self.log(f'Quest folder picker error: {err}')
