@@ -173,16 +173,48 @@ def push_cache_slot_to_saf(slot: str) -> tuple[bool, str]:
         return False, f'SAF write error: {err}'
     try:
         existing = {cname: cid for cid, cname, _ in _list_children(cr, tree_uri, base_id)}
-        for fpath in local_base.glob('*.json.gz'):
-            if fpath.name in existing:
-                furi = DC.buildDocumentUriUsingTree(tree_uri, existing[fpath.name])
+        local_files = {p.name: p.read_bytes() for p in local_base.glob('*.json.gz')}
+        if not local_files:
+            return False, 'Refusing to sync an empty profile cache'
+        expected_names = set(local_files)
+        for name, payload in local_files.items():
+            if name in existing:
+                furi = DC.buildDocumentUriUsingTree(tree_uri, existing[name])
             else:
-                furi = DC.createDocument(cr, base_uri, 'application/gzip', fpath.name)
+                furi = DC.createDocument(cr, base_uri, 'application/gzip', name)
             out = cr.openOutputStream(furi, 'wt')
-            out.write(fpath.read_bytes())
-            out.flush()
-            out.close()
-        return (True, 'Wrote changes directly to Quest Android/data!')
+            if out is None:
+                return False, f'Could not open {name} for writing'
+            try:
+                out.write(payload)
+                out.flush()
+            finally:
+                out.close()
+
+            inp = cr.openInputStream(furi)
+            if inp is None:
+                return False, f'Could not verify {name} after writing'
+            try:
+                actual = bytearray()
+                buf = bytearray(8192)
+                while True:
+                    count = inp.read(buf)
+                    if count <= 0:
+                        break
+                    actual.extend(buf[:count])
+            finally:
+                inp.close()
+            if bytes(actual) != payload:
+                return False, f'Quest verification failed for {name}; do not launch the game'
+        # Only after every replacement file has been read back and verified,
+        # remove obsolete save documents (needed for exact backup restores).
+        for name, document_id in existing.items():
+            if name.endswith('.json.gz') and name not in expected_names:
+                stale_uri = DC.buildDocumentUriUsingTree(tree_uri, document_id)
+                if not DC.deleteDocument(cr, stale_uri):
+                    return False, f'Could not remove obsolete save file {name}'
+        return (True, 'Wrote and verified the complete profile in Quest Android/data.')
+
     except Exception as err:
         return False, f'SAF write error: {err}'
 
