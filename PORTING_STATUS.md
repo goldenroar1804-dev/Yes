@@ -27,7 +27,8 @@ A full Python 3.14 compile check has been added to CI for every recovered module
 - [x] Reconstructed the platform-tools download/extract flow from bytecode, restoring download-before-open ordering and archive path-traversal validation.
 - [ ] Reconstruct and test remaining incomplete functions, especially ADB transfer and app startup.
 - [ ] Restore the complete original Kivy UI and save-management behavior in editable source.
-- [ ] Verify inventory placement, store/economy editing, and other mutations against copied save fixtures.
+- [x] Added folder-save integration tests proving a successful edit creates a pre-edit backup, preserves unknown fields, and refuses writes during an active facility run.
+- [ ] Verify inventory placement, store/economy editing, and other mutations against copied real save fixtures.
 - [ ] Confirm the Android launcher/entrypoint and packaging configuration.
 - [ ] Build an arm64 Android APK.
 - [ ] Install and test on Quest 3 using a copied save.
