@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 from kivy.utils import platform
 from h3vr2save.devices.saf_cache import replace_cache_slot, prune_cache_slots
@@ -73,17 +74,33 @@ def _list_children(cr, tree_uri, parent_doc_id):
         cur.close()
     return out
 
-def _find_profile_docs(cr, tree_uri, doc_id, name_hint='', depth=0):
-    if depth > 4:
+def _slot_for_document_name(name: str, inherited: str | None = None) -> str | None:
+    if isinstance(name, str) and re.fullmatch(r'Profile[0-9]+', name):
+        return name
+    return inherited
+
+
+def _find_profile_docs(cr, tree_uri, doc_id, profile_slot=None, depth=0):
+    if depth > 5:
         return {}
+    leaf = doc_id.rsplit('/', 1)[-1]
+    profile_slot = _slot_for_document_name(leaf, profile_slot)
+    if leaf == 'footlong.base':
+        if profile_slot is None:
+            parent = doc_id.rsplit('/', 2)[-2] if '/' in doc_id else ''
+            profile_slot = _slot_for_document_name(parent, 'Profile0')
+        return {profile_slot: doc_id}
     kids = _list_children(cr, tree_uri, doc_id)
     found = {}
     for cid, cname, cmime in kids:
-        if cname == 'footlong.base' and cmime == 'vnd.android.document/directory':
-            slot = name_hint if name_hint.startswith('Profile') else 'Profile0'
+        if cmime != 'vnd.android.document/directory':
+            continue
+        child_slot = _slot_for_document_name(cname, profile_slot)
+        if cname == 'footlong.base':
+            slot = profile_slot or 'Profile0'
             found[slot] = cid
-        elif cmime == 'vnd.android.document/directory':
-            found.update(_find_profile_docs(cr, tree_uri, cid, cname, depth + 1))
+        else:
+            found.update(_find_profile_docs(cr, tree_uri, cid, child_slot, depth + 1))
     return found
 
 def pull_saf_to_cache() -> tuple[Path | None, str]:
