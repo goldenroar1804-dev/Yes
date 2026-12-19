@@ -22,6 +22,7 @@ from h3vr2save.catalog import Catalog, pick_catalog
 from h3vr2save.levels import (XP_LIMIT, MAX_LEVEL, xp_for_level)
 from h3vr2save.backups.store import BackupStore
 from h3vr2save.service import save_to_folder, restore as restore_backup
+from h3vr2save.devices.save_sources import find_profile_folder
 QUEST_SAVE_ROOT = Path('/sdcard/Android/data/com.rustltd.h3vr2/files/SaveData')
 FALLBACK_SAVE_ROOT = Path('/sdcard/Download/H3VR2_Saves')
 BACKUP_ROOT = Path('/sdcard/Download/H3VR2SaveEditor_Backups')
@@ -44,6 +45,7 @@ class FacilityEditor(BoxLayout):
         self.cat = _load_cat()
         self.inputs, self.slot_buttons, self.tab_btns, self.tab_views = {}, {}, {}, {}
         self._log_lines = []
+        self._save_roots = []
         top = BoxLayout(size_hint_y=None, height=40, spacing=6)
         top.add_widget(Label(text='H3VR2 // SAVE EDITOR v1.4', bold=True, font_size='14sp', color=(1, 0.52, 0.12, 1), size_hint_x=1.1))
         self.unlimited_btn = ToggleButton(text='UNLIMITED: ON', state='down', background_normal='', background_color=(0.85, 0.35, 0.08, 1), bold=True, font_size='10sp')
@@ -326,11 +328,22 @@ class FacilityEditor(BoxLayout):
                 self.log(f'All-Files Permission: {'GRANTED' if ok else 'NOT GRANTED'}')
             except Exception as e:
                 self.log(f'Permission warning: {e}')
+        saf_dir = None
         if get_saved_uri():
             saf_dir, saf_msg = pull_saf_to_cache()
             self.log(saf_msg)
         shiz_dir, shiz_msg = pull_via_shizuku()
         self.log(shiz_msg)
+        roots = []
+        if QUEST_SAVE_ROOT.is_dir():
+            roots.append(QUEST_SAVE_ROOT)
+        if shiz_dir is not None:
+            roots.append(shiz_dir)
+        if saf_dir is not None:
+            roots.append(saf_dir)
+        if FALLBACK_SAVE_ROOT.is_dir():
+            roots.append(FALLBACK_SAVE_ROOT)
+        self._save_roots = roots
         found = []
         for slot in ('Profile0', 'Profile1', 'Profile2'):
             folder = self._find_profile_folder(slot)
@@ -419,10 +432,10 @@ class FacilityEditor(BoxLayout):
         self.start_live_scan()
 
     def _find_profile_folder(self, slot):
-        for r in QUEST_SAVE_ROOT, SHIZUKU_CACHE, SAF_CACHE_ROOT, FALLBACK_SAVE_ROOT:
-            if (r / slot / 'footlong.base').is_dir():
-                return r / slot
-        return QUEST_SAVE_ROOT / slot
+        roots = self._save_roots or (
+            QUEST_SAVE_ROOT, SHIZUKU_CACHE, SAF_CACHE_ROOT, FALLBACK_SAVE_ROOT
+        )
+        return find_profile_folder(slot, roots) or (QUEST_SAVE_ROOT / slot)
 
     def load_slot(self, slot):
         self.selected_slot, folder = slot, self._find_profile_folder(slot)
