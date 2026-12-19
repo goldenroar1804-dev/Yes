@@ -49,6 +49,9 @@ jobs:
             --source recovered/v1.4/source \
             --output build/H3VR2-SaveEditor-v1.4-unsigned.apk
 
+      - name: Smoke-test packaged Python imports and Kivy entry point
+        run: python tools/smoke_test_private.py --apk build/H3VR2-SaveEditor-v1.4-unsigned.apk
+
       - name: Set up Android build tools
         uses: android-actions/setup-android@v3
         with:
