@@ -146,3 +146,47 @@ def test_headset_running_check_reports_not_running_from_process_list():
         (0, "USER PID NAME\\nroot 123 com.other.app\\n", ""),
     ), "quest")
     assert headset.is_game_running() is False
+
+
+def _make_backup_manifest(folder: Path, profile=2, md5s=None):
+    import json
+    from h3vr2save.backups.store import MANIFEST
+
+    (folder / "Profile2" / SUBDIR).mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "format": 1,
+        "created": "2026-12-19T12:00:00",
+        "source": "folder",
+        "serial": None,
+        "game_version": None,
+        "profile": profile,
+        "md5s": md5s if md5s is not None else {"footlong.base/Economy.json.gz": "a" * 32},
+    }
+    (folder / MANIFEST).write_text(json.dumps(manifest), encoding="utf-8")
+
+
+def test_backup_manifest_reads_valid_backup_and_filters_os_metadata(tmp_path):
+    from h3vr2save.backups.store import _read_manifest
+
+    _make_backup_manifest(tmp_path, md5s={
+        "footlong.base/Economy.json.gz": "a" * 32,
+        "footlong.base/.DS_Store": "b" * 32,
+    })
+    backup = _read_manifest(tmp_path)
+    assert backup is not None
+    assert backup.profile == 2
+    assert set(backup.md5s) == {"footlong.base/Economy.json.gz"}
+
+
+def test_backup_manifest_rejects_bool_profile(tmp_path):
+    from h3vr2save.backups.store import _read_manifest
+
+    _make_backup_manifest(tmp_path, profile=True)
+    assert _read_manifest(tmp_path) is None
+
+
+def test_backup_manifest_rejects_non_string_checksum_entries(tmp_path):
+    from h3vr2save.backups.store import _read_manifest
+
+    _make_backup_manifest(tmp_path, md5s={"file": 123})
+    assert _read_manifest(tmp_path) is None
