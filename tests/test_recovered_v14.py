@@ -698,3 +698,16 @@ def test_shizuku_staged_script_refuses_when_game_process_is_detected(tmp_path, m
     assert result.returncode == 20
     assert (target / "footlong.base" / "keep.json.gz").read_bytes() == b"keep"
     assert not (target / "footlong.base" / "Economy.json.gz").exists()
+
+
+def test_inventory_add_skips_intentionally_unopened_pages():
+    from h3vr2save.model.inventory import NoRoomError
+
+    profile = FakeProfile({"Inventory": {"InventoryPages": [
+        {"gridSize": [0, 0], "items": []},
+        {"gridSize": [1, 1], "items": [
+            {"rectMin": [0, 0], "rectSize": [1, 1]}
+        ]},
+    ]}})
+    with pytest.raises(NoRoomError):
+        add_item(profile, make_item("test/new", (1, 1)), rng=random.Random(1))
