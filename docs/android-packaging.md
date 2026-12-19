@@ -34,3 +34,7 @@ The first end-to-end packaging run completed successfully as GitHub Actions run 
 ## Latest build with startup smoke test
 
 The latest end-to-end build is GitHub Actions run `50446653514`. The APK's private archive passed a headless smoke test importing 16 modules, including the top-level `main` Kivy entry point. The complete regression suite passed 26 tests, including synthetic inventory and store-price save round-tripping with pre-edit backup verification. APK signature verification, zip alignment, and manifest inspection all passed. Artifact size: 38,126,849 bytes. SHA-256: `cf7ecb586022b3812feb5fb909504407932f81954ee91cd3f2b0a0d5ed86e774`. Still awaiting installation and testing on Quest 3 with a copied real save.
+
+## Latest artifact after SAF cache repair
+
+The latest build is CI run `50446810982` (run number 7). The regression suite passed 28 tests; the compiled private archive smoke test imported 16 modules including `main`; APK alignment, signature verification, and manifest inspection passed. The artifact is 38,137,190 bytes with SHA-256 `6d37a53cb73a8efbf1de17e94511ef5ece55bcc865fc485b49a7c9e1a8093f8e`. It remains a debug-signed test build and has not been installed on Quest 3.
