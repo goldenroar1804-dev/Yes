@@ -1,1 +1,1 @@
-2026-12-19 — Initialized v1.4 Save Editor port workspace; documented recovered APK package layout and source-recovery limitations.
+2026-12-19 — Added v1.4 port scaffold, recovered-module map, safe JSON editing core, profile discovery, verified backups, atomic writes, and starter regression tests. Original APK bytecode still requires full source recovery/reimplementation; no APK build claimed.
