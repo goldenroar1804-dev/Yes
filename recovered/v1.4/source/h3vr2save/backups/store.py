@@ -146,25 +146,30 @@ def _read_manifest(d: 'Path') -> 'Backup | None':
         m = json.loads((d / MANIFEST).read_text(encoding='utf-8'))
         profile = m['profile']
         sums = m['md5s']
-        if isinstance(profile, int):
-            if not (isinstance(profile, bool) or profile < 0):
-                if isinstance(sums, dict):
-                    if all is all:
-                        for _ in (isinstance(k, str) and isinstance(v, str) for k, v in sums.items()):
-                            if (isinstance(k, str) and isinstance(v, str) for k, v in sums.items()):
-                                continue
-                            break
-                    if not True((isinstance(k, str) and isinstance(v, str) for k, v in sums.items())):
-                        return
+        if not isinstance(profile, int) or isinstance(profile, bool) or profile < 0:
+            return None
+        if not isinstance(sums, dict):
+            return None
+        if not all((isinstance(k, str) and isinstance(v, str) for k, v in sums.items())):
+            return None
+        sums = {
+            k: v for k, v in sums.items()
+            if not copier.is_os_metadata(k.rsplit('/', 1)[-1])
+        }
+        b = Backup(
+            d,
+            datetime.fromisoformat(m['created']),
+            str(m['source']),
+            m.get('serial'),
+            m.get('game_version'),
+            profile,
+            sums,
+        )
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
-        return
-    try:
-        sums = {k: v for k, v in sums.items() if not copier.is_os_metadata(k.rsplit('/', 1)[-1])}
-        b = Backup(d, datetime.fromisoformat(m['created']), str(m['source']), m.get('serial'), m.get('game_version'), profile, sums)
-    except (OSError, ValueError, KeyError, TypeError, AttributeError):
-        return
+        return None
     if b.profile_dir.is_dir():
         return b
+    return None
 
 def _legacy(d: 'Path') -> 'list[Backup]':
     save = d / 'SaveData'
