@@ -152,8 +152,8 @@ def add_item(p: 'Profile', item: 'CatalogItem', page: 'int | None'=None, *, rng:
         pg = pages[n]
         try:
             spot = _first_fit(pg, w, h)
-        except UnreadableInventoryError:
-            unreadable.append(n)
+        except UnreadableInventoryError as err:
+            unreadable.append((n, str(err)))
             continue
         if spot is None:
             continue
@@ -162,7 +162,10 @@ def add_item(p: 'Profile', item: 'CatalogItem', page: 'int | None'=None, *, rng:
         p.set_data(NAME, data)
         return n, spot
     if unreadable:
-        raise UnreadableInventoryError(f'No room for {item.name} ({w}x{h}) on the pages that can be read. Page ' + ', '.join((str(n + 1) for n in unreadable)) + ' holds an item whose place cannot be read, so nothing is added there: the new item could land on top of it.')
+        details = '; '.join(f'page {n + 1}: {reason}' for n, reason in unreadable)
+        raise UnreadableInventoryError(
+            f'Cannot safely add {item.name} ({w}x{h}); unreadable inventory geometry: {details}. Nothing was added to those pages.'
+        )
     if page is not None:
         raise NoRoomError(f'no room for {item.name} ({w}x{h})' + f' on page {page}')
     raise NoRoomError(f'no room for {item.name} ({w}x{h})')
