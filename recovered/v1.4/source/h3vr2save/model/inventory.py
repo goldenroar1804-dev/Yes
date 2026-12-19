@@ -150,6 +150,8 @@ def add_item(p: 'Profile', item: 'CatalogItem', page: 'int | None'=None, *, rng:
     unreadable = []
     for n in [page] if page is not None else range(len(pages)):
         pg = pages[n]
+        if is_unopened_page(pg):
+            continue
         try:
             spot = _first_fit(pg, w, h)
         except UnreadableInventoryError as err:
