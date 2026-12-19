@@ -100,3 +100,10 @@
 - Added package-script tests for module compilation, runtime-asset preservation, and unsafe archive rejection.
 - Added a manual GitHub Actions workflow that verifies the pinned original APK SHA-256, runs all regression tests, zipaligns and debug-signs the APK, verifies the signature, and uploads the Quest artifact.
 - The workflow has not yet been run; no APK build or Quest test is claimed.
+
+## v0.2.12 — Prevent stale save-source selection
+
+- The live scan now records only save sources that were successfully accessed during the current scan.
+- Profile lookup no longer falls through to stale Shizuku/SAF cache folders after a failed sync.
+- Added source-selection validation and regression tests.
+- No APK rebuilt or Quest-installed in this update.
