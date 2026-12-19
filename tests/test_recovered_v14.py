@@ -3,6 +3,7 @@ from __future__ import annotations
 import gzip
 import json
 import random
+import pytest
 import sys
 from pathlib import Path
 
@@ -517,3 +518,44 @@ def test_discover_profile_slots_ignores_missing_roots(tmp_path):
     root = tmp_path / "saves"
     (root / "Profile3" / "footlong.base").mkdir(parents=True)
     assert discover_profile_slots([root, tmp_path / "missing"]) == ["Profile3"]
+
+
+def test_shizuku_push_script_uses_staging_and_refuses_running_game(monkeypatch, tmp_path):
+    import importlib
+    import types
+
+    kivy = types.ModuleType("kivy")
+    utils = types.ModuleType("kivy.utils")
+    utils.platform = "linux"
+    monkeypatch.setitem(sys.modules, "kivy", kivy)
+    monkeypatch.setitem(sys.modules, "kivy.utils", utils)
+    sys.modules.pop("shizuku_sync", None)
+    module = importlib.import_module("shizuku_sync")
+
+    script = module._push_script("Profile12", tmp_path / "cache slot" / "footlong.base")
+    assert "H3VR2_RUNNING" in script
+    assert "pidof com.rustltd.h3vr2" in script
+    assert "h3vr2save_new" in script
+    assert "h3vr2save_old" in script
+    assert "cp -a" in script
+    assert "cache\\ slot" in script
+    with pytest.raises(ValueError):
+        module._push_script("Profile1; rm -rf /", tmp_path)
+
+
+def test_shizuku_push_script_restores_previous_profile_on_failed_swap(monkeypatch, tmp_path):
+    import importlib
+    import types
+
+    kivy = types.ModuleType("kivy")
+    utils = types.ModuleType("kivy.utils")
+    utils.platform = "linux"
+    monkeypatch.setitem(sys.modules, "kivy", kivy)
+    monkeypatch.setitem(sys.modules, "kivy.utils", utils)
+    sys.modules.pop("shizuku_sync", None)
+    module = importlib.import_module("shizuku_sync")
+
+    script = module._push_script("Profile0", tmp_path / "slot")
+    assert "mv" in script
+    assert "exit 21" in script
+    assert "mv /sdcard/Android/data/com.rustltd.h3vr2/files/SaveData/.Profile0.h3vr2save_old /sdcard/Android/data/com.rustltd.h3vr2/files/SaveData/Profile0" in script
