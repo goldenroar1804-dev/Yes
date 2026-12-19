@@ -1,0 +1,83 @@
+name: Build Quest APK from original v1.4 runtime
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-quest-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Compile-check recovered application
+        run: python -m compileall -q recovered/v1.4/source
+
+      - name: Run regression tests
+        run: |
+          python -m pip install pytest
+          PYTHONPATH=recovered/v1.4/source python -m pytest -q tests
+
+      - name: Download and verify original v1.4 APK
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            https://github.com/irvingde376-source/tiktokimnotirving-h3vr2-save-editor/releases/download/121426/H3VR2-SaveEditor-v1.4.apk \
+            --output original-v1.4.apk
+          echo "0e23c5ad6c416b90a76593999a9d87123bdf5f5dd6dabeba81839d8450496d4d  original-v1.4.apk" | sha256sum --check
+
+      - name: Rebuild private Python archive
+        run: |
+          python tools/package_android.py \
+            --apk original-v1.4.apk \
+            --source recovered/v1.4/source \
+            --output build/H3VR2-SaveEditor-v1.4-unsigned.apk
+
+      - name: Set up Android build tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install zipalign and apksigner
+        run: sdkmanager "build-tools;35.0.0"
+
+      - name: Align and sign rebuilt APK
+        run: |
+          set -euo pipefail
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          mkdir -p build
+          keytool -genkeypair -v \
+            -keystore build/quest-debug.keystore \
+            -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=H3VR2 Save Editor Debug,O=Android,C=US"
+          "$BUILD_TOOLS/zipalign" -f -p 4 \
+            build/H3VR2-SaveEditor-v1.4-unsigned.apk \
+            build/H3VR2-SaveEditor-v1.4-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks build/quest-debug.keystore \
+            --ks-pass pass:android --key-pass pass:android \
+            --ks-key-alias androiddebugkey \
+            --out build/H3VR2-SaveEditor-v1.4-Quest3.apk \
+            build/H3VR2-SaveEditor-v1.4-aligned.apk
+          "$BUILD_TOOLS/apksigner" verify --verbose build/H3VR2-SaveEditor-v1.4-Quest3.apk
+          "$BUILD_TOOLS/zipalign" -c -v 4 build/H3VR2-SaveEditor-v1.4-Quest3.apk
+
+      - name: Inspect resulting APK
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging build/H3VR2-SaveEditor-v1.4-Quest3.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions build/H3VR2-SaveEditor-v1.4-Quest3.apk
+
+      - name: Upload Quest APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: H3VR2-SaveEditor-v1.4-Quest3
+          path: build/H3VR2-SaveEditor-v1.4-Quest3.apk
+          if-no-files-found: error
+          retention-days: 30
