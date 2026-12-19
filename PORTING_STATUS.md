@@ -28,6 +28,10 @@ The Quest Storage Access Framework (SAF) route is now connected to the Kivy UI t
 
 A full Python 3.14 compile check has been added to CI for every recovered module. The first compile pass is expected to expose syntax damage that the focused logic tests do not import (including the original Kivy entry point and service module); those findings will be repaired before packaging.
 
+## Quest APK packaging path
+
+A reproducible packaging script and manual GitHub Actions workflow now target the original APK instead of trying to recreate its native Kivy/python-for-Android runtime from scratch. The workflow verifies the pinned original APK SHA-256, compiles all reviewed Python 3.14 modules into the embedded private archive, preserves the original Android manifest and arm64 native libraries, then zipaligns and debug-signs the result. The generated artifact still requires a Quest 3 install test. Because it is signed with a generated debug key, it cannot update an existing install signed by the original publisher; retain the original APK as rollback.
+
 ## Remaining work
 
 - [x] Repaired the headset process-list fallback used when Android does not provide `pidof`; tests now cover both PID and process-list detection.
@@ -41,6 +45,7 @@ A full Python 3.14 compile check has been added to CI for every recovered module
 - [x] Added folder-save integration tests proving a successful edit creates a pre-edit backup, preserves unknown fields, and refuses writes during an active facility run.
 - [ ] Verify inventory placement, store/economy editing, and other mutations against copied real save fixtures.
 - [ ] Confirm the Android launcher/entrypoint and packaging configuration.
+- [ ] Run the reproducible APK packaging workflow and inspect its manifest, permissions, signature, and artifact.
 - [ ] Build an arm64 Android APK.
 - [ ] Install and test on Quest 3 using a copied save.
 
