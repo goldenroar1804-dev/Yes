@@ -174,3 +174,9 @@
 - Regression suite: 42 passed. Packaged startup smoke test imports 16 modules and loads catalog `20261203O` (751 items, 23 flags).
 - APK signature verification, zip alignment, and manifest inspection passed.
 - Still awaiting Quest 3 installation and copied-real-save validation.
+
+## 2026-12-19 — Quest startup crash diagnostics
+- Added first-instruction logging to the Kivy entry point before editor-module imports.
+- Added stage markers for `main.py` entry, `App.build()`, editor construction, and the Kivy event loop.
+- Uncaught Python exceptions and exceptions raised by `App.run()` are now appended to `Download/H3VR2SaveEditor_Backups/startup_crash.log` where Android storage permits.
+- This is diagnostic instrumentation, not yet a confirmed Quest launch fix. No H3VR2 files or save data are changed.
