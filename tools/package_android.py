@@ -25,6 +25,7 @@ REQUIRED_APK_ENTRIES = (
     "lib/arm64-v8a/libmain.so",
 )
 SIGNATURE_SUFFIXES = (".RSA", ".DSA", ".EC", ".SF", ".MF")
+PRESERVE_ORIGINAL_BYTECODE = {"h3vr2save/app.py"}
 
 
 def _safe_extract_private_tar(payload: bytes, destination: Path) -> None:
@@ -57,14 +58,20 @@ def _safe_extract_private_tar(payload: bytes, destination: Path) -> None:
 
 def _compile_recovered_sources(source_root: Path, staging_root: Path) -> int:
     source_root = source_root.resolve()
-    sources = sorted(p for p in source_root.rglob("*.py") if "__pycache__" not in p.parts)
+    sources = sorted(
+        p for p in source_root.rglob("*.py")
+        if "__pycache__" not in p.parts
+        and p.relative_to(source_root).as_posix() not in PRESERVE_ORIGINAL_BYTECODE
+    )
     if not sources:
         raise ValueError(f"No Python source files found under {source_root}")
     if not (source_root / "main.py").is_file():
         raise ValueError("Recovered source is missing the top-level main.py entry point")
 
     for old in staging_root.rglob("*.pyc"):
-        old.unlink()
+        relative_source = old.relative_to(staging_root).with_suffix(".py").as_posix()
+        if relative_source not in PRESERVE_ORIGINAL_BYTECODE:
+            old.unlink()
 
     for source in sources:
         relative = source.relative_to(source_root)
@@ -146,7 +153,15 @@ def package_apk(apk_path: Path, source_root: Path, output_path: Path) -> int:
                     p.relative_to(source_root).with_suffix(".pyc").as_posix()
                     for p in source_root.rglob("*.py")
                     if "__pycache__" not in p.parts
+                    and p.relative_to(source_root).as_posix() not in PRESERVE_ORIGINAL_BYTECODE
                 }
+                preserved = {
+                    Path(name).with_suffix(".pyc").as_posix()
+                    for name in PRESERVE_ORIGINAL_BYTECODE
+                }
+                missing_preserved = sorted(preserved - compiled)
+                if missing_preserved:
+                    raise ValueError(f"Required original bytecode was not preserved: {missing_preserved}")
                 missing_modules = sorted(expected - compiled)
                 if missing_modules:
                     raise ValueError(f"Compiled modules missing from private archive: {missing_modules}")
