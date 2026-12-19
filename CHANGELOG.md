@@ -20,3 +20,10 @@
 - Reconstructed inventory add-item return values and no-room error from bytecode disassembly.
 - Added regression tests and CI workflow for recovered catalog/inventory behavior.
 - No APK rebuilt or released in this update.
+
+## v0.2.1 — Repair profile write staging
+
+- Fixed a critical recovered-source defect that deleted the temporary staging directory before attempting to replace save files.
+- Kept staged compressed save files alive through the replacement phase and guaranteed cleanup afterward.
+- Added regression coverage for profile write round-tripping, unknown envelope-field preservation, and clean no-op writes.
+- No APK rebuilt or released in this update.
