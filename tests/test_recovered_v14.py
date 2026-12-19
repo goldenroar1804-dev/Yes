@@ -685,7 +685,7 @@ def test_shizuku_staged_script_refuses_when_game_process_is_detected(tmp_path, m
     fake_bin = tmp_path / "bin"
     fake_bin.mkdir()
     pidof = fake_bin / "pidof"
-    pidof.write_text("#!/bin/sh\\nexit 0\\n", encoding="utf-8")
+    pidof.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
     pidof.chmod(0o755)
     env = dict(os.environ)
     env["PATH"] = str(fake_bin) + os.pathsep + env.get("PATH", "")
