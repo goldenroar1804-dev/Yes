@@ -163,3 +163,14 @@
 - APK signature verification, zip alignment, and manifest inspection passed.
 - Artifact archive SHA-256: `fc01d6b4eb8de7563eec7722ce627e5225c30cb9e08fe29fc2077a52a9d946ed`.
 - The APK is debug-signed and still needs a real Quest 3 install and copied-save test.
+
+## v0.2.19 — Final checksum-bearing Quest test APK
+
+- CI build run [50447902290](https://github.com/goldenroar1804-dev/Yes/actions/runs/50447902290) succeeded.
+- APK size: 38,264,124 bytes.
+- APK SHA-256: `014f5565f4dd0f77495110ba0316dba93f555b8dca81f49aa14abe8038eae757`.
+- Download artifact includes the APK and `SHA256SUMS.txt`.
+- Artifact archive SHA-256: `e83e2bd6377240ed507f835755d5e3404cdbbddba6566325c8ddda05f6db4f8b`.
+- Regression suite: 42 passed. Packaged startup smoke test imports 16 modules and loads catalog `20261203O` (751 items, 23 flags).
+- APK signature verification, zip alignment, and manifest inspection passed.
+- Still awaiting Quest 3 installation and copied-real-save validation.
