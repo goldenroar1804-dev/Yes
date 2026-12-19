@@ -1,4 +1,5 @@
 from shizuku_sync import (request_shizuku_permission, pull_via_shizuku, push_via_shizuku, SHIZUKU_CACHE)
+from quest_saf import (launch_quest_folder_picker, pull_saf_to_cache, push_cache_slot_to_saf, get_saved_uri, CACHE_ROOT as SAF_CACHE_ROOT)
 from op_builds import KITS, apply_op_kit
 from help_dialog import open_help_popup, maybe_show_first_run_help
 import shutil
@@ -49,7 +50,7 @@ class FacilityEditor(BoxLayout):
         self.unlimited_btn = ToggleButton(text='UNLIMITED: ON', state='down', background_normal='', background_color=(0.85, 0.35, 0.08, 1), bold=True, font_size='10sp')
         self.unlimited_btn.bind(on_press=self._toggle_unlimited)
         top.add_widget(self.unlimited_btn)
-        for name, cb, col in ('MAX SAFE ALL', self.max_everything, (0.16, 0.55, 0.42, 1)), ('SHIZUKU / BYTEZUKU', self.connect_shizuku, (0.14, 0.52, 0.72, 1)), ('GRANT STORAGE', self.request_storage, (0.18, 0.22, 0.29, 1)), ('SAVE TO DEVICE', self.save_profile, (0.12, 0.62, 0.28, 1)):
+        for name, cb, col in ('MAX SAFE ALL', self.max_everything, (0.16, 0.55, 0.42, 1)), ('SHIZUKU / BYTEZUKU', self.connect_shizuku, (0.14, 0.52, 0.72, 1)), ('GRANT STORAGE', self.request_storage, (0.18, 0.22, 0.29, 1)), ('SAVE TO DEVICE', self.save_profile, (0.12, 0.62, 0.28, 1)), ('CONNECT QUEST FOLDER', self.connect_quest_folder, (0.12, 0.48, 0.68, 1)):
             b = Button(text=name, background_normal='', background_color=col, bold=True, font_size='10sp')
             b.bind(on_press=cb)
             top.add_widget(b)
@@ -312,6 +313,9 @@ class FacilityEditor(BoxLayout):
                 self.log(f'All-Files Permission: {'GRANTED' if ok else 'NOT GRANTED'}')
             except Exception as e:
                 self.log(f'Permission warning: {e}')
+        if get_saved_uri():
+            saf_dir, saf_msg = pull_saf_to_cache()
+            self.log(saf_msg)
         shiz_dir, shiz_msg = pull_via_shizuku()
         self.log(shiz_msg)
         found = []
@@ -371,6 +375,24 @@ class FacilityEditor(BoxLayout):
         if 'already granted' in msg:
             self.start_live_scan()
 
+    def connect_quest_folder(self, *_):
+        if platform != 'android':
+            self.log('Quest folder picker is only available on Android.')
+            return
+        def _picked(_uri):
+            Clock.schedule_once((lambda dt: self._finish_saf_connect()), 0)
+        try:
+            if not launch_quest_folder_picker(_picked):
+                self.log('Could not open the Quest folder picker.')
+        except Exception as err:
+            self.log(f'Quest folder picker error: {err}')
+
+    def _finish_saf_connect(self):
+        cache, message = pull_saf_to_cache()
+        self.log(message)
+        if cache is not None:
+            self.start_live_scan()
+
     def request_storage(self, *_):
         if platform == 'android':
             from jnius import autoclass
@@ -384,7 +406,7 @@ class FacilityEditor(BoxLayout):
         self.start_live_scan()
 
     def _find_profile_folder(self, slot):
-        for r in QUEST_SAVE_ROOT, SHIZUKU_CACHE, FALLBACK_SAVE_ROOT:
+        for r in QUEST_SAVE_ROOT, SHIZUKU_CACHE, SAF_CACHE_ROOT, FALLBACK_SAVE_ROOT:
             if (r / slot / 'footlong.base').is_dir():
                 return r / slot
         return QUEST_SAVE_ROOT / slot
@@ -424,6 +446,11 @@ class FacilityEditor(BoxLayout):
             if res.ok and self.current_folder == SHIZUKU_CACHE / self.selected_slot:
                 sp_ok, sp_msg = push_via_shizuku(self.selected_slot)
                 self.log(sp_msg)
+            elif res.ok and self.current_folder == SAF_CACHE_ROOT / self.selected_slot:
+                saf_ok, saf_msg = push_cache_slot_to_saf(self.selected_slot)
+                self.log(saf_msg)
+                if not saf_ok:
+                    self.log('WARNING: The local edit is backed up, but Quest folder sync did not finish. Retry sync before launching the game.')
             self.log(f'SAVED {self.selected_slot}!' if res.ok else f'Mismatch: {res.mismatched}')
             return
         except Exception as e:
