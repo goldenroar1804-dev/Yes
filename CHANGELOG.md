@@ -1,15 +1,15 @@
 # Changelog
 
-## v0.1.1 — Original APK recovery preparation
+## v0.1.4 — Source recovery review and bytecode audit
 
-- Added a safe extractor for the original v1.4 APK's Python 3.14 bytecode.
-- Added a manual GitHub Actions workflow to recover source with pycdc-rs v0.8.4.
-- Added a checksum check for the pinned Linux decompiler binary.
-- Restricted the workflow's APK download input to HTTPS.
-- Added source-recovery documentation and updated the project status.
+- Confirmed successful recovery of 24 Python 3.14 modules from the original v1.4 APK.
+- Documented the recovered Kivy UI and its Economy, VendOS, Inventory, Flags, loadout, and save-management sections.
+- Added a recovery review identifying five incomplete decompilations and critical malformed output.
+- Added a Python 3.14 bytecode disassembly/audit script.
+- Updated the recovery workflow to include disassembly and retain evidence artifacts for 90 days.
 
 ### Not included
 
 - No rebuilt or modified APK.
-- No recovered source artifact yet; the workflow still needs to be run with an accessible direct HTTPS URL for the original APK.
-- No Quest 3 installation or save-editing test has been completed.
+- No Quest 3 install or live save-editing test.
+- No claim that decompiler output is ready to ship.
