@@ -89,9 +89,18 @@ class Profile:
                 for tmp, path in staged:
                     os.replace(tmp, path)
                     replaced.append(path)
-            except BaseException:
+            except BaseException as write_error:
+                rollback_errors = []
                 for i, path in enumerate(reversed(replaced)):
-                    self._restore(path, previous[path], stage / f'{i}.restore')
+                    try:
+                        self._restore(path, previous[path], stage / f'{i}.restore')
+                    except OSError as rollback_error:
+                        rollback_errors.append(f'{path}: {rollback_error}')
+                if rollback_errors:
+                    raise OSError(
+                        'Profile write failed and rollback was incomplete: '
+                        + '; '.join(rollback_errors)
+                    ) from write_error
                 raise
 
             for path, blob in blobs.items():
@@ -111,7 +120,5 @@ class Profile:
             else:
                 tmp.write_bytes(old)
                 os.replace(tmp, path)
-        except OSError:
-            pass
         finally:
             tmp.unlink(missing_ok=True)
