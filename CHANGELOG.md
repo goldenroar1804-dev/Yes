@@ -62,3 +62,10 @@
 - Expanded CI to compile-check every recovered Python module with Python 3.14 before running regression tests.
 - This catches decompiler-created syntax errors outside the currently tested catalog/inventory paths.
 - No APK rebuilt or released in this update.
+
+## v0.2.7 — Add folder-save integration coverage
+
+- Added end-to-end tests for the original folder-save service.
+- Confirms a successful edit creates a backup before writing, preserves unknown save fields, and returns a verified result.
+- Confirms an active facility run blocks the save and leaves the profile and backup directory untouched.
+- No APK rebuilt or released in this update.
