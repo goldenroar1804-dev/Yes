@@ -54,11 +54,15 @@ jobs:
         run: |
           python tools/recover_original.py original.apk --out recovery
 
-      - name: Upload recovered source and report
+      - name: Disassemble and audit recovered bytecode
+        run: |
+          python tools/audit_recovered.py recovery
+
+      - name: Upload recovered source, bytecode, disassembly, and reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: h3vr2-save-editor-v1.4-source-recovery
           path: recovery/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 90
