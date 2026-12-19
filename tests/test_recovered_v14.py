@@ -389,3 +389,27 @@ def test_restore_backup_refuses_tampered_backup_without_touching_target(tmp_path
         raise AssertionError("expected tampered backup to be rejected")
 
     assert get_economy(Profile.load(target)).money == 10
+
+
+
+def test_profile_source_selection_ignores_stale_cache_not_in_active_roots(tmp_path):
+    from h3vr2save.devices.save_sources import find_profile_folder
+
+    stale = tmp_path / "stale-shizuku"
+    fresh = tmp_path / "fresh-saf"
+    for root in (stale, fresh):
+        (root / "Profile1" / "footlong.base").mkdir(parents=True)
+
+    assert find_profile_folder("Profile1", [fresh]) == fresh / "Profile1"
+    assert find_profile_folder("Profile1", []) is None
+
+
+def test_profile_source_selection_rejects_invalid_slot_names(tmp_path):
+    from h3vr2save.devices.save_sources import find_profile_folder
+
+    try:
+        find_profile_folder("../Profile1", [tmp_path])
+    except ValueError as exc:
+        assert "Invalid profile slot" in str(exc)
+    else:
+        raise AssertionError("expected invalid profile slot to be rejected")
