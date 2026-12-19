@@ -26,3 +26,7 @@ For Quest 3, the first target should be the original arm64-v8a runtime. Keep the
 ## Preserved desktop helper
 
 The recovered `h3vr2save/app.py` is a separate PySide6 desktop helper and is not the Kivy Android launcher. Its decompiled source contains an invalid placeholder expression. The packaging script therefore preserves the original APK's `h3vr2save/app.pyc` bytecode instead of compiling that damaged source; the actual top-level Kivy `main.py` and the reviewed Android modules are compiled from recovered source.
+
+## First CI build result
+
+The first end-to-end packaging run completed successfully as GitHub Actions run `50446456391`. The generated artifact is `H3VR2-SaveEditor-v1.4-Quest3`, 38,135,323 bytes, SHA-256 `29217836163e66bd303354ffaa358648e5d8a10280aff67f9009cc114b442923`. `apksigner verify`, `zipalign -c`, and `aapt dump badging/permissions` all passed. Static inspection confirmed package `org.footlong.h3vr2saveeditor`, min SDK 24, target SDK 34, Kivy `org.kivy.android.PythonActivity` launch activity, landscape orientation, arm64-v8a native code, `MANAGE_EXTERNAL_STORAGE`, and Shizuku API permission. The APK is debug-signed with a generated CI key and is not an update for an original-publisher-signed installation. No Quest 3 install or real-save test has been performed yet.
