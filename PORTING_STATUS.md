@@ -1,33 +1,40 @@
-# Porting status — v1.4 recovery
+# Porting status — H3VR2 Save Editor v1.4
 
-## Original APK inspection
+## Original APK recovery — complete
 
-The supplied `H3VR2-SaveEditor-v1.4.apk` is an installable Android application.
-Its `assets/private.tar` contains the original app's Python 3.14 bytecode,
-including the application, save model, inventory, catalog, device/storage,
-backup, and UI helper modules. The bytecode magic is `2b0e0d0a`.
+GitHub Actions run [50442593827](https://github.com/goldenroar1804-dev/Yes/actions/runs/50442593827) succeeded on `main` at commit `3954fb0e0ba159ac670a240dbc44475129e02c90`.
 
-## Recovery work added
+- [x] Downloaded the original v1.4 APK from the pinned HTTPS release URL.
+- [x] Verified the APK SHA-256 against the known original.
+- [x] Extracted 24 Python 3.14 bytecode modules from `assets/private.tar`.
+- [x] Generated 24 decompiler source files.
+- [x] All 24 source files passed syntax parsing.
+- [x] Uploaded the recovery artifact.
 
-- `tools/recover_original.py` safely extracts the bundled `.pyc` modules.
-- `.github/workflows/recover-original.yml` provides a manual recovery job.
-- `docs/source-recovery.md` explains the process and its limitations.
-- The workflow uses pycdc-rs v0.8.4, which supports Python 3.14 bytecode.
-- Recovered code is not executed; each module is checked for syntax and a
-  JSON report is produced.
+## Review findings
 
-The recovery workflow still needs a direct HTTPS download URL for the original
-APK. The APK attached to this conversation is not automatically available to
-GitHub Actions.
+The recovered `main.py` is the original Kivy-style editor UI. It exposes Economy/Experience, VendOS unlocks, Inventory, Flags, operation loadouts, save scanning, and save-to-device flows.
 
-## What is not yet complete
+Five modules have explicit decompiler-incomplete warnings:
 
-- [ ] Run the source-recovery workflow against the original APK.
-- [ ] Review every recovered module against the bytecode and original behavior.
-- [ ] Restore the original UI and all existing save-editing features in source.
-- [ ] Implement and verify the requested inventory/store improvements.
-- [ ] Build an arm64 Android APK from the recovered application.
-- [ ] Test installation and editing on Quest 3 using copied save files.
+- `h3vr2save/app.py`
+- `h3vr2save/backups/store.py`
+- `h3vr2save/devices/adb.py`
+- `h3vr2save/devices/headset.py`
+- `h3vr2save/model/inventory.py`
 
-No rebuilt APK has been produced by this update. Do not install the port workspace
-as if it were the original or a finished replacement.
+Manual review found invalid decompiler placeholders in app startup, inventory no-room handling, headset detection, and backup-manifest validation. The PySide6 helper in `h3vr2save/app.py` also references a UI package that was not recovered, while `main.py` is Kivy-based. The actual Android entrypoint still needs confirmation.
+
+See [docs/recovery-review.md](docs/recovery-review.md). The next recovery run now adds Python 3.14 bytecode disassembly and retains its evidence artifact for 90 days.
+
+## Remaining work
+
+- [ ] Disassemble and reconstruct every incomplete or suspicious function.
+- [ ] Confirm the actual APK launcher/entrypoint and Android packaging configuration.
+- [ ] Restore the complete original UI and all save-management features in editable source.
+- [ ] Verify inventory placement and store/economy editing against real copied save fixtures.
+- [ ] Add regression tests for profile round-tripping, backups, inventory, and guarded writes.
+- [ ] Build an arm64 Android APK.
+- [ ] Install and test on Quest 3 using a copied save; verify backup/restore before any live write.
+
+**No rebuilt APK has been produced.** The original APK remains untouched and should remain the installed fallback until a replacement passes testing.
