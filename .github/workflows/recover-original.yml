@@ -18,6 +18,15 @@ jobs:
       - name: Check out project
         uses: actions/checkout@v4
 
+      - name: Verify checked-out recovery revision
+        run: |
+          set -euo pipefail
+          echo "Workflow ref: $GITHUB_REF"
+          echo "Workflow commit: $GITHUB_SHA"
+          echo "Archive reader in checked-out source:"
+          grep -n 'tarfile.open' tools/recover_original.py
+          grep -Fq 'mode="r:*"' tools/recover_original.py
+
       - name: Set up Python 3.14
         uses: actions/setup-python@v5
         with:
