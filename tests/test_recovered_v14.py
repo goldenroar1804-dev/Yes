@@ -604,3 +604,97 @@ def test_inventory_add_refuses_overlapping_saved_items():
     ]}})
     with pytest.raises(UnreadableInventoryError, match="overlap"):
         add_item(profile, make_item("test/new", (1, 1)), rng=random.Random(1))
+
+
+def _load_shizuku_module_for_test(monkeypatch):
+    import importlib
+    import types
+
+    kivy = types.ModuleType("kivy")
+    utils = types.ModuleType("kivy.utils")
+    utils.platform = "linux"
+    monkeypatch.setitem(sys.modules, "kivy", kivy)
+    monkeypatch.setitem(sys.modules, "kivy.utils", utils)
+    sys.modules.pop("shizuku_sync", None)
+    return importlib.import_module("shizuku_sync")
+
+
+def test_shizuku_staged_script_replaces_whole_profile(tmp_path, monkeypatch):
+    import subprocess
+
+    module = _load_shizuku_module_for_test(monkeypatch)
+    save_root = tmp_path / "QuestSaveData"
+    module.QUEST_SAVE_DIR = str(save_root)
+    target = save_root / "Profile5"
+    (target / "footlong.base").mkdir(parents=True)
+    (target / "footlong.base" / "obsolete.json.gz").write_bytes(b"old")
+    local = tmp_path / "cache" / "footlong.base"
+    local.mkdir(parents=True)
+    (local / "Economy.json.gz").write_bytes(b"new")
+
+    result = subprocess.run(
+        ["sh", "-c", module._push_script("Profile5", local)],
+        capture_output=True, text=True, check=False,
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert (target / "footlong.base" / "Economy.json.gz").read_bytes() == b"new"
+    assert not (target / "footlong.base" / "obsolete.json.gz").exists()
+    assert not (save_root / ".Profile5.h3vr2save_old").exists()
+
+
+def test_shizuku_staged_script_refuses_to_overwrite_orphan_recovery_folder(tmp_path, monkeypatch):
+    import subprocess
+
+    module = _load_shizuku_module_for_test(monkeypatch)
+    save_root = tmp_path / "QuestSaveData"
+    module.QUEST_SAVE_DIR = str(save_root)
+    target = save_root / "Profile5"
+    (target / "footlong.base").mkdir(parents=True)
+    (target / "footlong.base" / "keep.json.gz").write_bytes(b"keep")
+    orphan = save_root / ".Profile5.h3vr2save_old"
+    (orphan / "footlong.base").mkdir(parents=True)
+    (orphan / "footlong.base" / "recover.json.gz").write_bytes(b"recover")
+    local = tmp_path / "cache" / "footlong.base"
+    local.mkdir(parents=True)
+    (local / "Economy.json.gz").write_bytes(b"new")
+
+    result = subprocess.run(
+        ["sh", "-c", module._push_script("Profile5", local)],
+        capture_output=True, text=True, check=False,
+    )
+
+    assert result.returncode == 22
+    assert (target / "footlong.base" / "keep.json.gz").read_bytes() == b"keep"
+    assert (orphan / "footlong.base" / "recover.json.gz").read_bytes() == b"recover"
+
+
+def test_shizuku_staged_script_refuses_when_game_process_is_detected(tmp_path, monkeypatch):
+    import os
+    import subprocess
+
+    module = _load_shizuku_module_for_test(monkeypatch)
+    save_root = tmp_path / "QuestSaveData"
+    module.QUEST_SAVE_DIR = str(save_root)
+    target = save_root / "Profile5"
+    (target / "footlong.base").mkdir(parents=True)
+    (target / "footlong.base" / "keep.json.gz").write_bytes(b"keep")
+    local = tmp_path / "cache" / "footlong.base"
+    local.mkdir(parents=True)
+    (local / "Economy.json.gz").write_bytes(b"new")
+    fake_bin = tmp_path / "bin"
+    fake_bin.mkdir()
+    pidof = fake_bin / "pidof"
+    pidof.write_text("#!/bin/sh\\nexit 0\\n", encoding="utf-8")
+    pidof.chmod(0o755)
+    env = dict(os.environ)
+    env["PATH"] = str(fake_bin) + os.pathsep + env.get("PATH", "")
+
+    result = subprocess.run(
+        ["sh", "-c", module._push_script("Profile5", local)],
+        capture_output=True, text=True, check=False, env=env,
+    )
+
+    assert result.returncode == 20
+    assert (target / "footlong.base" / "keep.json.gz").read_bytes() == b"keep"
+    assert not (target / "footlong.base" / "Economy.json.gz").exists()
