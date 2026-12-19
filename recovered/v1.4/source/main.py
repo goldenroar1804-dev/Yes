@@ -81,11 +81,19 @@ SAFE_MAX_STAT = '0'  # populated after guarded editor imports
 Window.clearcolor = (0.06, 0.07, 0.09, 1)
 
 def _load_cat():
-    try:
-        p = pick_catalog(Path(__file__).resolve().parent / 'catalog', None)
-        return Catalog.load(p)
-    except Exception:
-        return
+    base = Path(__file__).resolve().parent
+    # v1.4 archives have appeared with the snapshot either directly under
+    # catalog/ or nested one level deeper as catalog/catalog/.
+    candidates = (base / 'catalog', base / 'catalog' / 'catalog')
+    last_error = None
+    for folder in candidates:
+        try:
+            return Catalog.load(pick_catalog(folder, None))
+        except (OSError, ValueError, KeyError) as exc:
+            last_error = exc
+    # Keep startup usable if a catalog is genuinely unavailable; the UI can
+    # still load and report that item browsing is unavailable.
+    return None
 
 class FacilityEditor(BoxLayout):
     def __init__(self, **kw):
