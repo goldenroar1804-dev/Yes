@@ -5,3 +5,4 @@
 
 2026-12-19 — v0.2.0 recovered logic repair: fixed two decompiler-corrupted catalog expressions and reconstructed the inventory add-item return/error paths from original Python 3.14 bytecode disassembly. Added four regression tests and an automated GitHub Actions test workflow. The original APK remains untouched; no rebuilt APK has been produced.
 2026-12-19 — v0.2.1 profile write repair: fixed a staging-directory lifetime bug that prevented dirty profile files from being replaced; added regression tests for write/read round trips and preservation of unknown envelope fields. No APK rebuilt or released.
+2026-12-19 — v0.2.2 headset process detection repair: reconstructed the ps -A fallback from Python bytecode so it correctly detects the H3VR2 package when pidof is unavailable; added tests for running and not-running results. No APK rebuilt or released.\n
