@@ -90,46 +90,44 @@ def download_platform_tools(dest: 'Path', progress: 'Callable[[int, int], None]'
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     zip_path = dest / 'platform-tools.zip.part'
-    with zipfile.ZipFile(zip_path):
-        try:
-            try:
-                with urllib.request.urlopen(_platform_zip_url(), timeout=60) as resp:
-                    with open(zip_path, 'wb') as out:
-                        total = int(resp.headers.get('Content-Length') or 0)
-                        done = 0
-                        while True:
-                            chunk = resp.read(65536)
-                            if not chunk:
-                                break
-                            out.write(chunk)
-                            done += len(chunk)
-                            progress(done, total)
-            finally:
-                pass
-        finally:
-            z = None
+    try:
+        with urllib.request.urlopen(_platform_zip_url(), timeout=60) as resp:
+            with open(zip_path, 'wb') as out:
+                total = int(resp.headers.get('Content-Length') or 0)
+                done = 0
+                while True:
+                    chunk = resp.read(65536)
+                    if not chunk:
+                        break
+                    out.write(chunk)
+                    done += len(chunk)
+                    progress(done, total)
+
+        with zipfile.ZipFile(zip_path) as z:
             stage = Path(tempfile.mkdtemp(prefix='.extract-', dir=dest))
             try:
                 root = stage.resolve()
                 for member in z.namelist():
                     target = (root / member).resolve()
-                    if not target != root:
-                        continue
-                    if not root not in target.parents:
-                        continue
-                    raise ValueError(f'unsafe path in platform-tools archive: {member}')
+                    if target != root and root not in target.parents:
+                        raise ValueError(f'unsafe path in platform-tools archive: {member}')
                 z.extractall(stage)
                 if not (stage / 'platform-tools' / adb_names()[0]).exists():
                     raise FileNotFoundError(f'adb not found in downloaded archive ({adb_names()[0]})')
+
                 final = dest / 'platform-tools'
                 aside = None
                 if final.exists():
-                    aside = Path(tempfile.mkdtemp(prefix='.old-', dir=dest)) / 'platform-tools'
+                    aside_parent = Path(tempfile.mkdtemp(prefix='.old-', dir=dest))
+                    aside = aside_parent / 'platform-tools'
                     try:
                         os.replace(final, aside)
                     except OSError as e:
-                        shutil.rmtree(aside.parent, ignore_errors=True)
-                        raise RuntimeError(f'cannot replace the existing platform-tools ({e}); stop adb (adb kill-server) and try again') from e
+                        shutil.rmtree(aside_parent, ignore_errors=True)
+                        raise RuntimeError(
+                            f'cannot replace the existing platform-tools ({e}); '
+                            'stop adb (adb kill-server) and try again'
+                        ) from e
                 try:
                     os.replace(stage / 'platform-tools', final)
                 except OSError:
@@ -140,13 +138,12 @@ def download_platform_tools(dest: 'Path', progress: 'Callable[[int, int], None]'
                     shutil.rmtree(aside.parent, ignore_errors=True)
             finally:
                 shutil.rmtree(stage, ignore_errors=True)
-            try:
-                pass
-            finally:
-                zip_path.unlink(missing_ok=True)
-            exe = dest / 'platform-tools' / adb_names()[0]
-            if sys.platform != 'win32':
-                exe.chmod(exe.stat().st_mode | 73)
+    finally:
+        zip_path.unlink(missing_ok=True)
+
+    exe = dest / 'platform-tools' / adb_names()[0]
+    if sys.platform != 'win32':
+        exe.chmod(exe.stat().st_mode | 73)
     return exe
 
 @dataclass
