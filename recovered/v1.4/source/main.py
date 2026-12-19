@@ -2,7 +2,6 @@ from shizuku_sync import (request_shizuku_permission, pull_via_shizuku, push_via
 from quest_saf import (launch_quest_folder_picker, pull_saf_to_cache, push_cache_slot_to_saf, get_saved_uri, CACHE_ROOT as SAF_CACHE_ROOT)
 from op_builds import KITS, apply_op_kit
 from help_dialog import open_help_popup, maybe_show_first_run_help
-import shutil
 from datetime import datetime
 from pathlib import Path
 from kivy.app import App
@@ -22,7 +21,7 @@ from h3vr2save.model.inventory import (list_inventory, add_item, can_add)
 from h3vr2save.catalog import Catalog, pick_catalog
 from h3vr2save.levels import (XP_LIMIT, MAX_LEVEL, xp_for_level)
 from h3vr2save.backups.store import BackupStore
-from h3vr2save.service import save_to_folder
+from h3vr2save.service import save_to_folder, restore as restore_backup
 QUEST_SAVE_ROOT = Path('/sdcard/Android/data/com.rustltd.h3vr2/files/SaveData')
 FALLBACK_SAVE_ROOT = Path('/sdcard/Download/H3VR2_Saves')
 BACKUP_ROOT = Path('/sdcard/Download/H3VR2SaveEditor_Backups')
@@ -270,9 +269,23 @@ class FacilityEditor(BoxLayout):
             self.log('Select a Profile slot first before restoring.')
             return
         try:
-            shutil.rmtree(self.current_folder, ignore_errors=True)
-            shutil.copytree(b.profile_dir, self.current_folder)
-            self.log(f'RESTORED backup {b.path.name} into {self.current_folder}!')
+            profile_number = int(self.selected_slot.removeprefix('Profile'))
+            store = BackupStore(BACKUP_ROOT)
+            result = restore_backup(b, self.current_folder.parent, profile_number, store)
+            if not result.ok:
+                self.log(f'RESTORE MISMATCH: {result.mismatched}. The restored files did not verify; check the backup and profile before launching the game.')
+                return
+            if self.current_folder == SHIZUKU_CACHE / self.selected_slot:
+                ok, message = push_via_shizuku(self.selected_slot)
+                self.log(message)
+                if not ok:
+                    self.log('WARNING: Restored copy is safe in the local cache, but Quest sync did not complete.')
+            elif self.current_folder == SAF_CACHE_ROOT / self.selected_slot:
+                ok, message = push_cache_slot_to_saf(self.selected_slot)
+                self.log(message)
+                if not ok:
+                    self.log('WARNING: Restored copy is safe in the local cache, but Quest folder sync did not complete.')
+            self.log(f'RESTORED backup {b.path.name}; previous profile was backed up first.')
             self.load_slot(self.selected_slot)
         except Exception as e:
             self.log(f'Restore error: {e}')
