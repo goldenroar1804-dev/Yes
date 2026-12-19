@@ -1,4 +1,5 @@
 from __future__ import annotations
+import math
 import random
 from dataclasses import dataclass, field
 from ..catalog import Catalog, CatalogItem
@@ -101,7 +102,23 @@ def list_inventory(p: 'Profile', cat: 'Catalog') -> 'list[InvEntry]':
     return entries
 
 def can_add(item: 'CatalogItem') -> 'bool':
-    return item.storable and item.footprint is not None and item.kind in ADDABLE_KINDS
+    footprint = item.footprint
+    if not item.storable or item.kind not in ADDABLE_KINDS:
+        return False
+    if not isinstance(footprint, (list, tuple)) or len(footprint) != 2:
+        return False
+    if any(isinstance(v, bool) or not isinstance(v, int) or v <= 0 for v in footprint):
+        return False
+    center = item.bounds_center
+    if center is not None:
+        if not isinstance(center, (list, tuple)) or len(center) != 3:
+            return False
+        if any(
+            isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
+            for v in center
+        ):
+            return False
+    return True
 
 def _first_fit(pg, w: 'int', h: 'int') -> 'tuple[int, int] | None':
     grid = _pair(pg.get('gridSize')) if isinstance(pg, dict) else None
