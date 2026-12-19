@@ -38,3 +38,7 @@ The latest end-to-end build is GitHub Actions run `50446653514`. The APK's priva
 ## Latest artifact after SAF cache repair
 
 The latest build is CI run `50446810982` (run number 7). The regression suite passed 28 tests; the compiled private archive smoke test imported 16 modules including `main`; APK alignment, signature verification, and manifest inspection passed. The artifact is 38,137,190 bytes with SHA-256 `6d37a53cb73a8efbf1de17e94511ef5ece55bcc865fc485b49a7c9e1a8093f8e`. It remains a debug-signed test build and has not been installed on Quest 3.
+
+## Latest verified build (run #36)
+
+GitHub Actions run [50447736864](https://github.com/goldenroar1804-dev/Yes/actions/runs/50447736864) succeeded. The regression suite passed 42 tests. The APK's packaged private archive smoke test imported 16 modules, including `main`, and loaded catalog `20261203O` with 751 items and 23 flags. APK signature verification, zip alignment, and manifest inspection all passed. Artifact archive SHA-256: `fc01d6b4eb8de7563eec7722ce627e5225c30cb9e08fe29fc2077a52a9d946ed`. This is a debug-signed test build and still needs physical Quest 3 installation and copied-save validation.
