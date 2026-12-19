@@ -723,3 +723,61 @@ def test_inventory_can_add_rejects_invalid_catalog_geometry():
     assert not can_add(replace(item, footprint=(True, 1)))
     assert not can_add(replace(item, footprint=(1.5, 1)))
     assert not can_add(replace(item, bounds_center=(0.0, float("nan"), 0.0)))
+
+
+def _dirty_two_profile_sections(tmp_path):
+    _profile_file(tmp_path, "Economy", {"Money": 10})
+    _profile_file(tmp_path, "Inventory", {"InventoryPages": []})
+    profile = Profile.load(tmp_path)
+    economy = profile.data("Economy")
+    economy["Money"] = 20
+    profile.set_data("Economy", economy)
+    inventory = profile.data("Inventory")
+    inventory["InventoryPages"].append({"gridSize": [1, 1], "items": []})
+    profile.set_data("Inventory", inventory)
+    return profile
+
+
+def test_profile_write_rolls_back_earlier_replacements_after_later_failure(tmp_path, monkeypatch):
+    import os
+    from h3vr2save.model import profile as profile_module
+
+    profile = _dirty_two_profile_sections(tmp_path)
+    base = tmp_path / SUBDIR
+    before = {p.name: p.read_bytes() for p in base.glob("*.json.gz")}
+    real_replace = os.replace
+    calls = 0
+
+    def fail_second_replace(source, destination):
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            raise OSError("simulated second-file failure")
+        return real_replace(source, destination)
+
+    monkeypatch.setattr(profile_module.os, "replace", fail_second_replace)
+    with pytest.raises(OSError, match="simulated second-file failure"):
+        profile.write(tmp_path)
+
+    assert {p.name: p.read_bytes() for p in base.glob("*.json.gz")} == before
+    assert profile.dirty() == {"Economy", "Inventory"}
+
+
+def test_profile_write_reports_incomplete_rollback(tmp_path, monkeypatch):
+    import os
+    from h3vr2save.model import profile as profile_module
+
+    profile = _dirty_two_profile_sections(tmp_path)
+    real_replace = os.replace
+    calls = 0
+
+    def fail_write_and_rollback(source, destination):
+        nonlocal calls
+        calls += 1
+        if calls in (2, 3):
+            raise OSError(f"simulated failure {calls}")
+        return real_replace(source, destination)
+
+    monkeypatch.setattr(profile_module.os, "replace", fail_write_and_rollback)
+    with pytest.raises(OSError, match="rollback was incomplete"):
+        profile.write(tmp_path)
