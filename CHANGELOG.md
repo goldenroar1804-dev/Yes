@@ -1,15 +1,15 @@
 # Changelog
 
-## v0.1.4 — Source recovery review and bytecode audit
+## v0.1.5 — Preserve recovered source and bytecode
 
-- Confirmed successful recovery of 24 Python 3.14 modules from the original v1.4 APK.
-- Documented the recovered Kivy UI and its Economy, VendOS, Inventory, Flags, loadout, and save-management sections.
-- Added a recovery review identifying five incomplete decompilations and critical malformed output.
-- Added a Python 3.14 bytecode disassembly/audit script.
-- Updated the recovery workflow to include disassembly and retain evidence artifacts for 90 days.
+- Updated the recovery workflow to disassemble every recovered Python 3.14 code object.
+- Added an automated source/bytecode audit report.
+- Added a repository-preservation step for recovered source, original bytecode, disassembly, and reports under `recovered/v1.4/`.
+- Increased recovery artifact retention to 90 days.
+- Documented the inventory return-contract mismatch and other critical decompiler defects.
 
 ### Not included
 
 - No rebuilt or modified APK.
 - No Quest 3 install or live save-editing test.
-- No claim that decompiler output is ready to ship.
+- Recovered source remains under review and is not ready to ship.
