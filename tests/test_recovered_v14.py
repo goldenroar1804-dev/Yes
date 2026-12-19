@@ -497,3 +497,23 @@ def test_saf_cache_prune_rejects_invalid_active_slot(tmp_path):
         assert "Invalid active profile slot" in str(exc)
     else:
         raise AssertionError("expected invalid active profile slot to be rejected")
+
+
+def test_discover_profile_slots_finds_all_numeric_profiles_and_sorts(tmp_path):
+    from h3vr2save.devices.save_sources import discover_profile_slots
+
+    for slot in ("Profile12", "Profile2", "Profile0", "Profile4"):
+        (tmp_path / slot / "footlong.base").mkdir(parents=True)
+    (tmp_path / "Profile7").mkdir()
+    (tmp_path / "ProfileNope" / "footlong.base").mkdir(parents=True)
+    assert discover_profile_slots([tmp_path]) == [
+        "Profile0", "Profile2", "Profile4", "Profile12"
+    ]
+
+
+def test_discover_profile_slots_ignores_missing_roots(tmp_path):
+    from h3vr2save.devices.save_sources import discover_profile_slots
+
+    root = tmp_path / "saves"
+    (root / "Profile3" / "footlong.base").mkdir(parents=True)
+    assert discover_profile_slots([root, tmp_path / "missing"]) == ["Profile3"]
