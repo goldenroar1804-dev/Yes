@@ -1,40 +1,43 @@
 # H3VR2 Save Editor — v1.4 recovery workspace
 
-This repository is being used to recover and extend the original
-**H3VR2 Save Editor v1.4** application for Quest/Android. The original APK is
-the application to preserve; this workspace is not intended to replace it with
-a separate web-style editor.
+This repository is recovering and extending the original **H3VR2 Save Editor
+v1.4** application for Quest/Android. The original APK remains the reference
+application; this is not intended to replace it with a separate web-style editor.
 
 ## Original application
 
-The supplied APK is an installable Android app. Its embedded Python 3.14
-modules are compiled bytecode in `assets/private.tar`, rather than editable
-Python source files.
+The APK embeds CPython 3.14 bytecode in `assets/private.tar`. The successful
+recovery run extracted 24 modules and generated decompiler source for all 24.
+The recovered UI entrypoint is Kivy-based and contains Economy/Experience,
+VendOS, Inventory, Flags, operation loadouts, save scanning, and device-save
+actions.
 
-## Current recovery path
+## Recovery and review
 
-- `tools/recover_original.py` extracts the original bytecode and invokes a
-  Python 3.14-capable decompiler.
-- `.github/workflows/recover-original.yml` runs that process in GitHub Actions.
-- `docs/source-recovery.md` documents the workflow and review requirements.
+- `tools/recover_original.py` extracts and decompiles the embedded modules.
+- `tools/audit_recovered.py` disassembles Python 3.14 bytecode and flags
+  suspicious decompiler output without executing the application.
+- `docs/recovery-review.md` records the initial source review and known defects.
+- `.github/workflows/recover-original.yml` runs recovery and uploads the
+  source, original bytecode, disassembly, and reports for 90 days.
 
-The manual workflow requires a direct HTTPS download URL for the original APK.
-The file attached in a ChatGPT conversation is not automatically accessible to
-GitHub Actions.
+See `docs/source-recovery.md` for the recovery process and
+`PORTING_STATUS.md` for the current build/test status.
 
-## Current status
+## Important
 
-Source recovery is prepared but has not yet been run against the APK in Actions.
-The recovered modules must be reviewed before integration. No rebuilt APK has
-been produced or tested on Quest 3 yet.
+All 24 recovered modules parsed, but five modules carry explicit incomplete
+decompiler warnings. Manual inspection found malformed placeholder expressions
+in critical paths. Do not package or install the recovered source as a working
+replacement until those functions are reconstructed and tested.
 
-Keep the original v1.4 APK unchanged as the working recovery copy until a
-replacement has been built and tested.
+Keep the original v1.4 APK unchanged. No rebuilt APK has been produced or
+tested on Quest 3 yet.
 
-## Safety requirements
+## Save safety requirements
 
-- Never overwrite a profile without making a verified backup.
-- Preserve unknown JSON fields when editing a save.
+- Never overwrite a profile without a verified backup.
+- Preserve unknown JSON fields.
 - Validate edited saves before writing them back.
 - Use Android Storage Access Framework (SAF) for user-selected save folders.
-- Do not claim Shizuku/ADB access is available unless detected at runtime.
+- Detect Shizuku/ADB access at runtime; never assume it is available.
