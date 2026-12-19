@@ -48,3 +48,10 @@ This updated workflow has been committed but has **not yet been run**. The next 
 - [ ] Install and test on Quest 3 using a copied save.
 
 **No rebuilt APK has been produced.** Keep the original APK untouched as the installed fallback until a replacement passes testing.
+
+## Recovered logic repairs
+
+- [x] Corrected catalog `boundsCenter` parsing and made catalog search match either item names or IDs.
+- [x] Repaired the recovered inventory add operation using the original bytecode disassembly: it now returns the selected page and grid position and raises `NoRoomError` when no page has space.
+- [x] Added regression tests for catalog lookup, inventory placement across pages, inventory listing, and full-page errors.
+- [ ] Reconstruct remaining incomplete modules and validate all save mutations against real copied profiles before producing an APK.
