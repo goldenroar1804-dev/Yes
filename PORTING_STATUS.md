@@ -48,8 +48,9 @@ A reproducible packaging script and manual GitHub Actions workflow now target th
 - [x] Added folder-save integration tests proving a successful edit creates a pre-edit backup, preserves unknown fields, and refuses writes during an active facility run.
 - [ ] Verify inventory placement, store/economy editing, and other mutations against copied real save fixtures.
 - [ ] Confirm the Android launcher/entrypoint and packaging configuration.
-- [ ] Run the reproducible APK packaging workflow and inspect its manifest, permissions, signature, and artifact.
-- [ ] Build an arm64 Android APK.
+- [x] Run the reproducible APK packaging workflow and inspect its manifest, permissions, signature, and artifact.
+- [x] Build an arm64 APK artifact using the original Kivy/Python 3.14 runtime.
+- [x] Build an arm64 Android APK (CI artifact produced; not yet Quest-tested).
 - [ ] Install and test on Quest 3 using a copied save.
 
-**No rebuilt APK has been produced.** Keep the original APK untouched as the installed fallback until a replacement passes testing.
+**A rebuilt APK artifact has been produced, but it has not been installed or tested on Quest 3.** CI run #2 succeeded; artifact `H3VR2-SaveEditor-v1.4-Quest3` is 38,135,323 bytes (SHA-256 `29217836163e66bd303354ffaa358648e5d8a10280aff67f9009cc114b442923`). Static inspection confirms package `org.footlong.h3vr2saveeditor`, min SDK 24, target SDK 34, arm64-v8a support, Kivy `PythonActivity` launcher, landscape orientation, MANAGE_EXTERNAL_STORAGE, and Shizuku permission. It is debug-signed with a generated key, so it cannot update an install signed by the original publisher; keep the original APK for rollback. Quest 3 installation and copied-save testing remain outstanding.
