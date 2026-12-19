@@ -48,3 +48,29 @@ def replace_cache_slot(cache_root: Path, slot: str, files: dict[str, bytes]) -> 
     finally:
         if stage.exists():
             shutil.rmtree(stage, ignore_errors=True)
+
+
+
+def prune_cache_slots(cache_root: Path, active_slots) -> list[str]:
+    """Remove old Profile<N> cache directories absent from the latest complete sync."""
+    if not isinstance(active_slots, (set, list, tuple)):
+        raise TypeError("active_slots must be a set, list, or tuple")
+    active = set()
+    for slot in active_slots:
+        if not isinstance(slot, str) or not _PROFILE.fullmatch(slot):
+            raise ValueError(f"Invalid active profile slot: {slot!r}")
+        active.add(slot)
+
+    root = Path(cache_root)
+    if not root.is_dir():
+        return []
+    removed = []
+    for child in root.iterdir():
+        if not _PROFILE.fullmatch(child.name) or child.name in active:
+            continue
+        if child.is_symlink():
+            raise OSError(f"refusing to prune linked profile cache: {child}")
+        if child.is_dir():
+            shutil.rmtree(child)
+            removed.append(child.name)
+    return sorted(removed)
