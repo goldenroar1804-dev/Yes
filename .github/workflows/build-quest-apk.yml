@@ -1,6 +1,14 @@
 name: Build Quest APK from original v1.4 runtime
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "recovered/v1.4/source/**"
+      - "tools/package_android.py"
+      - "tests/test_recovered_v14.py"
+      - "tests/test_android_packaging.py"
+      - ".github/workflows/build-quest-apk.yml"
   workflow_dispatch:
 
 permissions:
