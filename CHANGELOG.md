@@ -69,3 +69,10 @@
 - Confirms a successful edit creates a backup before writing, preserves unknown save fields, and returns a verified result.
 - Confirms an active facility run blocks the save and leaves the profile and backup directory untouched.
 - No APK rebuilt or released in this update.
+
+## v0.2.8 — Document original Android runtime
+
+- Inspected the original APK's native libraries, DEX launcher, embedded private archive, and python-for-Android environment.
+- Confirmed the original Android runtime is Kivy/python-for-Android with Python 3.14 and SDL2; the top-level `main.pyc` is the launcher entry point.
+- Documented the arm64-v8a target and identified the incomplete PySide6 module as unsuitable for the Android rebuild.
+- No APK rebuilt or released.
