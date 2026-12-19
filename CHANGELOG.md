@@ -84,3 +84,11 @@
 - Replaced each cached profile atomically after a complete pull, removing stale save files without modifying the selected Quest source folder.
 - Added filename/profile validation and regression tests for stale-cache removal and path traversal rejection.
 - No APK rebuilt or Quest-installed in this update.
+
+## v0.2.10 — Make backup restore safe
+
+- Removed the UI restore path that deleted the selected profile before attempting to copy the backup.
+- Routed restore through the guarded service: verify backup checksums, check run state, back up the current profile, and use staged directory replacement with rollback.
+- Sync restored SAF/Shizuku cache profiles back through the selected transport and report sync failures.
+- Added regression tests for restoring while preserving the previous profile and rejecting tampered backups.
+- No APK rebuilt or Quest-installed in this update.
