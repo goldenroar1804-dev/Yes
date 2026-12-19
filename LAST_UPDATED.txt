@@ -1,1 +1,1 @@
-2026-12-19 — Added v1.4 port scaffold, recovered-module map, safe JSON editing core, profile discovery, verified backups, atomic writes, and starter regression tests. Original APK bytecode still requires full source recovery/reimplementation; no APK build claimed.
+2026-12-19 — Added bubbly rounded Quest UI prototype at ui/index.html: gradient hero, pill profile badge, large rounded category cards, pastel icon accents, search bar, and backup safety notice. UI is a prototype; controls are not yet wired to save operations.
