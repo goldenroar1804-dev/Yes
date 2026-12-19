@@ -109,3 +109,40 @@ def test_profile_write_does_nothing_when_clean(tmp_path):
     profile = Profile.load(tmp_path)
     assert profile.write(tmp_path) == []
     assert profile.dirty() == set()
+
+
+def _runner_with_responses(*responses):
+    pending = list(responses)
+
+    def run(args, timeout=120):
+        rc, out, err = pending.pop(0)
+        return rc, out.encode(), err.encode()
+
+    return run
+
+
+def test_headset_running_check_uses_pidof_when_available():
+    from h3vr2save.devices.headset import Headset
+
+    headset = Headset(_runner_with_responses((0, "1234\\n", "")), "quest")
+    assert headset.is_game_running() is True
+
+
+def test_headset_running_check_falls_back_to_process_list():
+    from h3vr2save.devices.headset import Headset
+
+    headset = Headset(_runner_with_responses(
+        (127, "", "pidof: not found"),
+        (0, "USER PID NAME\\nroot 123 com.rustltd.h3vr2\\n", ""),
+    ), "quest")
+    assert headset.is_game_running() is True
+
+
+def test_headset_running_check_reports_not_running_from_process_list():
+    from h3vr2save.devices.headset import Headset
+
+    headset = Headset(_runner_with_responses(
+        (127, "", "pidof: not found"),
+        (0, "USER PID NAME\\nroot 123 com.other.app\\n", ""),
+    ), "quest")
+    assert headset.is_game_running() is False
