@@ -711,3 +711,15 @@ def test_inventory_add_skips_intentionally_unopened_pages():
     ]}})
     with pytest.raises(NoRoomError):
         add_item(profile, make_item("test/new", (1, 1)), rng=random.Random(1))
+
+
+def test_inventory_can_add_rejects_invalid_catalog_geometry():
+    from dataclasses import replace
+    from h3vr2save.model.inventory import can_add
+
+    item = make_item()
+    assert can_add(item)
+    assert not can_add(replace(item, footprint=(0, 1)))
+    assert not can_add(replace(item, footprint=(True, 1)))
+    assert not can_add(replace(item, footprint=(1.5, 1)))
+    assert not can_add(replace(item, bounds_center=(0.0, float("nan"), 0.0)))
