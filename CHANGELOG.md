@@ -126,3 +126,19 @@
 - Latest CI build run: [50446653514](https://github.com/goldenroar1804-dev/Yes/actions/runs/50446653514). Regression suite: 26 passed; packaged startup smoke test: 16 modules imported; APK signature/alignment and manifest checks passed.
 - Latest APK artifact SHA-256: `cf7ecb586022b3812feb5fb909504407932f81954ee91cd3f2b0a0d5ed86e774`.
 - Still a debug-signed test artifact; no Quest 3 install or copied real-save test yet.
+
+## v0.2.15 — Tighten SAF permission and stale-profile handling
+
+- Persist the actual read/write grant flags returned by Android instead of assuming both requested flags were granted.
+- Require both read and write permission before accepting the selected Quest folder for editing.
+- After a complete SAF sync, prune cached Profile<N> directories that are no longer present in the selected tree; failed/incomplete pulls do not prune the cache.
+- Added regression tests for stale-profile removal and invalid profile names.
+- No APK installed or tested on Quest.
+
+## v0.2.16 — Rebuild after SAF cache repair
+
+- Expanded regression suite to 28 passing tests, including inventory/store save round-tripping, backup verification, and SAF cache pruning.
+- Rebuilt the APK from the original Kivy/Python 3.14 runtime; the packaged archive smoke test imported 16 modules including the Kivy entry point.
+- APK alignment, signature verification, and manifest inspection passed in CI run [50446810982](https://github.com/goldenroar1804-dev/Yes/actions/runs/50446810982).
+- Artifact SHA-256: `6d37a53cb73a8efbf1de17e94511ef5ece55bcc865fc485b49a7c9e1a8093f8e`.
+- Still awaiting Quest 3 installation and copied-real-save testing.
