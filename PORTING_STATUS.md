@@ -9,7 +9,7 @@ GitHub Actions run [50442593827](https://github.com/goldenroar1804-dev/Yes/actio
 - [x] Extracted 24 Python 3.14 bytecode modules from `assets/private.tar`.
 - [x] Generated 24 decompiler source files.
 - [x] All 24 source files passed syntax parsing.
-- [x] Uploaded the recovery artifact.
+- [x] Uploaded the initial recovery artifact.
 
 ## Review findings
 
@@ -23,18 +23,28 @@ Five modules have explicit decompiler-incomplete warnings:
 - `h3vr2save/devices/headset.py`
 - `h3vr2save/model/inventory.py`
 
-Manual review found invalid decompiler placeholders in app startup, inventory no-room handling, headset detection, and backup-manifest validation. The PySide6 helper in `h3vr2save/app.py` also references a UI package that was not recovered, while `main.py` is Kivy-based. The actual Android entrypoint still needs confirmation.
+Manual review found malformed placeholders in app startup, inventory no-room handling, headset detection, and backup-manifest validation. The recovered inventory add function also violates its own return contract: the UI expects a page and grid position, but the decompiled function returns only a page. The PySide6 helper references a UI package not recovered, while `main.py` is Kivy-based.
 
-See [docs/recovery-review.md](docs/recovery-review.md). The next recovery run now adds Python 3.14 bytecode disassembly and retains its evidence artifact for 90 days.
+See [docs/recovery-review.md](docs/recovery-review.md).
+
+## Next recovery run
+
+The updated workflow now:
+- Disassembles all Python 3.14 bytecode with `tools/audit_recovered.py`.
+- Preserves the recovered source, original `.pyc` files, disassembly, and reports under `recovered/v1.4/` in the repository.
+- Retains the full Actions artifact for 90 days.
+
+This updated workflow has been committed but has **not yet been run**. The next manual run on `main` is required to populate `recovered/v1.4/`.
 
 ## Remaining work
 
-- [ ] Disassemble and reconstruct every incomplete or suspicious function.
+- [ ] Run the updated recovery workflow and preserve source/bytecode/disassembly in the repository.
+- [ ] Reconstruct every incomplete or suspicious function from bytecode control flow.
 - [ ] Confirm the actual APK launcher/entrypoint and Android packaging configuration.
-- [ ] Restore the complete original UI and all save-management features in editable source.
-- [ ] Verify inventory placement and store/economy editing against real copied save fixtures.
+- [ ] Restore the complete original UI and save-management behavior in editable source.
+- [ ] Verify inventory placement and store/economy editing against copied save fixtures.
 - [ ] Add regression tests for profile round-tripping, backups, inventory, and guarded writes.
 - [ ] Build an arm64 Android APK.
-- [ ] Install and test on Quest 3 using a copied save; verify backup/restore before any live write.
+- [ ] Install and test on Quest 3 using a copied save.
 
-**No rebuilt APK has been produced.** The original APK remains untouched and should remain the installed fallback until a replacement passes testing.
+**No rebuilt APK has been produced.** Keep the original APK untouched as the installed fallback until a replacement passes testing.
