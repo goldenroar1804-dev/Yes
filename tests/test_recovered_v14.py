@@ -538,7 +538,7 @@ def test_shizuku_push_script_uses_staging_and_refuses_running_game(monkeypatch, 
     assert "h3vr2save_new" in script
     assert "h3vr2save_old" in script
     assert "cp -a" in script
-    assert "cache\\ slot" in script
+    assert "cache slot" in script
     with pytest.raises(ValueError):
         module._push_script("Profile1; rm -rf /", tmp_path)
 
