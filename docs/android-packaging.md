@@ -42,3 +42,7 @@ The latest build is CI run `50446810982` (run number 7). The regression suite pa
 ## Latest verified build (run #36)
 
 GitHub Actions run [50447736864](https://github.com/goldenroar1804-dev/Yes/actions/runs/50447736864) succeeded. The regression suite passed 42 tests. The APK's packaged private archive smoke test imported 16 modules, including `main`, and loaded catalog `20261203O` with 751 items and 23 flags. APK signature verification, zip alignment, and manifest inspection all passed. Artifact archive SHA-256: `fc01d6b4eb8de7563eec7722ce627e5225c30cb9e08fe29fc2077a52a9d946ed`. This is a debug-signed test build and still needs physical Quest 3 installation and copied-save validation.
+
+## Latest checksum-bearing artifact (run #43)
+
+GitHub Actions run [50447902290](https://github.com/goldenroar1804-dev/Yes/actions/runs/50447902290) completed successfully. The downloadable artifact contains `H3VR2-SaveEditor-v1.4-Quest3.apk` and `SHA256SUMS.txt`. APK size: 38,264,124 bytes. APK SHA-256: `014f5565f4dd0f77495110ba0316dba93f555b8dca81f49aa14abe8038eae757`. Artifact archive SHA-256: `e83e2bd6377240ed507f835755d5e3404cdbbddba6566325c8ddda05f6db4f8b`. Regression suite: 42 passed; packaged startup imports 16 modules and loads catalog `20261203O` (751 items, 23 flags). Signature verification, zip alignment, and manifest inspection passed. Physical Quest 3 installation and copied-save verification remain outstanding.
