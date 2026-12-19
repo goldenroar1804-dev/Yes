@@ -1,0 +1,2115 @@
+
+### <module> @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py:1
+  0           RESUME                   0
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              2 (sys)
+              STORE_NAME               2 (sys)
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('Path',))
+              IMPORT_NAME              3 (pathlib)
+              IMPORT_FROM              4 (Path)
+              STORE_NAME               4 (Path)
+              POP_TOP
+
+  8           LOAD_CONST              11 ((None,))
+              LOAD_CONST               4 (<code object __annotate__ at 0x7fd638220a80, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 8>)
+              MAKE_FUNCTION
+              LOAD_CONST               5 (<code object smoke_test at 0x55886345a000, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 8>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               5 (smoke_test)
+
+ 43           LOAD_CONST              12 (('stdout',))
+              LOAD_CONST               6 (<code object __annotate__ at 0x7fd638203d30, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 43>)
+              MAKE_FUNCTION
+              LOAD_CONST               7 (<code object _say at 0x7fd6382a8930, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 43>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               6 (_say)
+
+ 53           LOAD_CONST              11 ((None,))
+              LOAD_CONST               8 (<code object __annotate__ at 0x7fd6382226a0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 53>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 (<code object main at 0x558863476d30, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 53>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               7 (main)
+
+ 77           LOAD_NAME                8 (__name__)
+              LOAD_CONST              10 ('__main__')
+              COMPARE_OP              88 (bool(==))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       26 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 78           LOAD_NAME                2 (sys)
+              LOAD_ATTR               18 (exit)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_NAME                7 (main)
+              PUSH_NULL
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+ 77   L1:     LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd638220a80, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 8>:
+  8           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('out_path')
+              LOAD_CONST               2 ('str | None')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('int')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object smoke_test at 0x55886345a000, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 8>:
+   8           RESUME                   0
+
+  15           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (tempfile)
+               STORE_FAST               1 (tempfile)
+
+  17           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (('QSettings',))
+               IMPORT_NAME              1 (PySide6.QtCore)
+               IMPORT_FROM              2 (QSettings)
+               STORE_FAST               2 (QSettings)
+               POP_TOP
+
+  18           LOAD_SMALL_INT           0
+               LOAD_CONST               3 (('QApplication',))
+               IMPORT_NAME              3 (PySide6.QtWidgets)
+               IMPORT_FROM              4 (QApplication)
+               STORE_FAST               3 (QApplication)
+               POP_TOP
+
+  20           LOAD_SMALL_INT           1
+               LOAD_CONST               4 (('BackupStore',))
+               IMPORT_NAME              5 (backups.store)
+               IMPORT_FROM              6 (BackupStore)
+               STORE_FAST               4 (BackupStore)
+               POP_TOP
+
+  21           LOAD_SMALL_INT           1
+               LOAD_CONST               5 (('MainWindow', 'default_catalog_loader'))
+               IMPORT_NAME              7 (ui.main_window)
+               IMPORT_FROM              8 (MainWindow)
+               STORE_FAST               5 (MainWindow)
+               IMPORT_FROM              9 (default_catalog_loader)
+               STORE_FAST               6 (default_catalog_loader)
+               POP_TOP
+
+  22           LOAD_SMALL_INT           1
+               LOAD_CONST               6 (('AppSettings',))
+               IMPORT_NAME             10 (ui.settings)
+               IMPORT_FROM             11 (AppSettings)
+               STORE_FAST               7 (AppSettings)
+               POP_TOP
+
+  24           LOAD_CONST               7 (<code object no_adb at 0x7fd638221c50, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 24>)
+               MAKE_FUNCTION
+               STORE_FAST               8 (no_adb)
+
+  27           LOAD_FAST_BORROW         3 (QApplication)
+               LOAD_ATTR               25 (instance + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               COPY                     1
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE        23 (to L1)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_FAST_BORROW         3 (QApplication)
+               PUSH_NULL
+               LOAD_GLOBAL             26 (sys)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_ATTR               28 (argv)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+       L1:     STORE_FAST               9 (app)
+
+  28           LOAD_FAST_BORROW         6 (default_catalog_loader)
+               PUSH_NULL
+               LOAD_CONST               1 (None)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST              10 (catalog)
+
+  29           LOAD_FAST_BORROW        10 (catalog)
+               LOAD_ATTR               30 (items)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE        17 (to L2)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+  30           LOAD_GLOBAL             33 (_say + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST               8 ('catalog is empty')
+               LOAD_CONST               1 (None)
+               LOAD_CONST               9 ('stderr')
+               LOAD_CONST              10 (('stream',))
+               CALL_KW                  3
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  31           LOAD_SMALL_INT           1
+               RETURN_VALUE
+
+  32   L2:     LOAD_FAST_BORROW         1 (tempfile)
+               LOAD_ATTR               35 (TemporaryDirectory + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST              11 ('h3vr2save-smoke-')
+               LOAD_CONST              12 (('prefix',))
+               CALL_KW                  1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               COPY                     1
+               LOAD_SPECIAL             1 (__exit__)
+               SWAP                     2
+               SWAP                     3
+               LOAD_SPECIAL             0 (__enter__)
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+       L3:     STORE_FAST              11 (tmp)
+
+  33           LOAD_FAST_BORROW         7 (AppSettings)
+               PUSH_NULL
+               LOAD_FAST_BORROW         2 (QSettings)
+               PUSH_NULL
+               LOAD_GLOBAL             37 (str + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_GLOBAL             39 (Path + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW        11 (tmp)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_CONST              13 ('settings.ini')
+               BINARY_OP               11 (/)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_FAST_BORROW         2 (QSettings)
+               LOAD_ATTR               40 (Format)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_ATTR               42 (IniFormat)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST              12 (settings)
+
+  34           LOAD_FAST_BORROW         5 (MainWindow)
+               PUSH_NULL
+               LOAD_FAST_BORROW         4 (BackupStore)
+               PUSH_NULL
+               LOAD_GLOBAL             39 (Path + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW        11 (tmp)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_CONST              14 ('backups')
+               BINARY_OP               11 (/)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 200 (settings, no_adb)
+
+  35           LOAD_GLOBAL             39 (Path + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW        11 (tmp)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_CONST              15 ('work')
+               BINARY_OP               11 (/)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+
+  34           LOAD_CONST              16 (('store', 'settings', 'runner', 'workdir'))
+               CALL_KW                  4
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST              13 (window)
+
+  36           LOAD_FAST_BORROW        13 (window)
+               LOAD_ATTR               45 (close + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  37           LOAD_FAST_BORROW        13 (window)
+               LOAD_ATTR               47 (deleteLater + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  32   L4:     LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     3
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  38   L5:     LOAD_FAST_BORROW         9 (app)
+               LOAD_ATTR               49 (processEvents + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  39           LOAD_GLOBAL             33 (_say + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST              17 ('ok')
+               LOAD_FAST_BORROW         0 (out_path)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  40           LOAD_SMALL_INT           0
+               RETURN_VALUE
+
+  32   L6:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE         2 (to L7)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               RERAISE                  2
+       L7:     POP_TOP
+       L8:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               POP_TOP
+               JUMP_BACKWARD_NO_INTERRUPT 46 (to L5)
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L6 [2] lasti
+  L6 to L8 -> L9 [4] lasti
+
+Disassembly of <code object no_adb at 0x7fd638221c50, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 24>:
+ 24           RESUME                   0
+
+ 25           LOAD_GLOBAL              1 (RuntimeError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               0 ('adb is not used by the smoke test')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+Disassembly of <code object __annotate__ at 0x7fd638203d30, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 43>:
+ 43           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('text')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('out_path')
+              LOAD_CONST               4 ('str | None')
+              LOAD_CONST               5 ('stream')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               6 ('return')
+              LOAD_CONST               7 ('None')
+              BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object _say at 0x7fd6382a8930, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 43>:
+ 43           RESUME                   0
+
+ 45           LOAD_FAST_BORROW         1 (out_path)
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_FALSE       38 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 46           LOAD_GLOBAL              1 (Path + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (out_path)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_ATTR                3 (write_text + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         0 (text)
+              LOAD_CONST               0 ('\n')
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               1 ('utf-8')
+              LOAD_CONST               2 (('encoding',))
+              CALL_KW                  2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 47           LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+ 48   L1:     LOAD_GLOBAL              5 (getattr + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              6 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         2 (stream)
+              LOAD_CONST               3 (None)
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               3 (target)
+
+ 49           LOAD_FAST_BORROW         3 (target)
+              POP_JUMP_IF_NONE        15 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 50           LOAD_GLOBAL              9 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (text, target)
+              LOAD_CONST               4 (('file',))
+              CALL_KW                  2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+ 49   L2:     LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd6382226a0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 53>:
+ 53           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('argv')
+              LOAD_CONST               2 ('list[str] | None')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('int')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object main at 0x558863476d30, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 53>:
+ 53           RESUME                   0
+
+ 54           LOAD_FAST_BORROW         0 (argv)
+              POP_JUMP_IF_NOT_NONE    24 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_GLOBAL              0 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                2 (argv)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               1 (slice(1, None, None))
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_FAST                0 (argv)
+      L2:     STORE_FAST               1 (args)
+
+ 55           LOAD_GLOBAL              5 (enumerate + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (args)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              GET_ITER
+      L3:     FOR_ITER               174 (to L8)
+              CACHE                    0 (counter: 0)
+              UNPACK_SEQUENCE          2
+              CACHE                    0 (counter: 0)
+              STORE_FAST_STORE_FAST   35 (i, a)
+
+ 56           LOAD_FAST_BORROW         3 (a)
+              LOAD_CONST               2 ('--smoke-test')
+              COMPARE_OP              88 (bool(==))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       94 (to L5)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 57           LOAD_GLOBAL              7 (smoke_test + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         2 (i)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_GLOBAL              9 (len + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (args)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              COMPARE_OP              18 (bool(<))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       58 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (args, i)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_ATTR               11 (startswith + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               3 ('-')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        22 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (args, i)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+      L4:     LOAD_CONST               0 (None)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+ 58   L5:     LOAD_FAST_BORROW         3 (a)
+              LOAD_ATTR               11 (startswith + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               4 ('--smoke-test=')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE         3 (to L6)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              JUMP_BACKWARD          130 (to L3)
+              CACHE                    0 (counter: 0)
+
+ 59   L6:     LOAD_GLOBAL              7 (smoke_test + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         3 (a)
+              LOAD_ATTR               13 (split + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               5 ('=')
+              LOAD_SMALL_INT           1
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              COPY                     1
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE         3 (to L7)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_CONST               0 (None)
+      L7:     CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+ 55   L8:     END_FOR
+              POP_ITER
+
+ 60           LOAD_SMALL_INT           0
+              LOAD_CONST               6 (('QThreadPool', 'QTimer'))
+              IMPORT_NAME              7 (PySide6.QtCore)
+              IMPORT_FROM              8 (QThreadPool)
+              STORE_FAST               4 (QThreadPool)
+              IMPORT_FROM              9 (QTimer)
+              STORE_FAST               5 (QTimer)
+              POP_TOP
+
+ 61           LOAD_SMALL_INT           0
+              LOAD_CONST               7 (('QApplication',))
+              IMPORT_NAME             10 (PySide6.QtWidgets)
+              IMPORT_FROM             11 (QApplication)
+              STORE_FAST               6 (QApplication)
+              POP_TOP
+
+ 63           LOAD_SMALL_INT           1
+              LOAD_CONST               8 (('APP_NAME', 'MainWindow'))
+              IMPORT_NAME             12 (ui.main_window)
+              IMPORT_FROM             13 (APP_NAME)
+              STORE_FAST               7 (APP_NAME)
+              IMPORT_FROM             14 (MainWindow)
+              STORE_FAST               8 (MainWindow)
+              POP_TOP
+
+ 65           LOAD_FAST_BORROW         6 (QApplication)
+              LOAD_ATTR               31 (instance + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              COPY                     1
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        23 (to L9)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_FAST_BORROW         6 (QApplication)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                2 (argv)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+      L9:     STORE_FAST               9 (app)
+
+ 66           LOAD_FAST_BORROW         9 (app)
+              LOAD_ATTR               33 (setApplicationName + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               9 ('h3vr2save')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 67           LOAD_FAST_BORROW         9 (app)
+              LOAD_ATTR               35 (setOrganizationName + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST              10 ('H3VR2SaveEditor')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 68           LOAD_FAST_BORROW         9 (app)
+              LOAD_ATTR               37 (setApplicationDisplayName + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         7 (APP_NAME)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 69           LOAD_FAST_BORROW         8 (MainWindow)
+              PUSH_NULL
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST              10 (window)
+
+ 70           LOAD_FAST_BORROW        10 (window)
+              LOAD_ATTR               39 (show + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 71           LOAD_FAST_BORROW         5 (QTimer)
+              LOAD_ATTR               41 (singleShot + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW        10 (window)
+              LOAD_ATTR               42 (refresh)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 72           LOAD_FAST_BORROW         9 (app)
+              LOAD_ATTR               45 (exec + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST              11 (code)
+
+ 73           LOAD_FAST_BORROW         4 (QThreadPool)
+              LOAD_ATTR               47 (globalInstance + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_ATTR               49 (waitForDone + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 74           LOAD_FAST_BORROW        11 (code)
+              RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py:8
+  8           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('out_path')
+              LOAD_CONST               2 ('str | None')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('int')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+### smoke_test @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py:8
+   8           RESUME                   0
+
+  15           LOAD_SMALL_INT           0
+               LOAD_CONST               1 (None)
+               IMPORT_NAME              0 (tempfile)
+               STORE_FAST               1 (tempfile)
+
+  17           LOAD_SMALL_INT           0
+               LOAD_CONST               2 (('QSettings',))
+               IMPORT_NAME              1 (PySide6.QtCore)
+               IMPORT_FROM              2 (QSettings)
+               STORE_FAST               2 (QSettings)
+               POP_TOP
+
+  18           LOAD_SMALL_INT           0
+               LOAD_CONST               3 (('QApplication',))
+               IMPORT_NAME              3 (PySide6.QtWidgets)
+               IMPORT_FROM              4 (QApplication)
+               STORE_FAST               3 (QApplication)
+               POP_TOP
+
+  20           LOAD_SMALL_INT           1
+               LOAD_CONST               4 (('BackupStore',))
+               IMPORT_NAME              5 (backups.store)
+               IMPORT_FROM              6 (BackupStore)
+               STORE_FAST               4 (BackupStore)
+               POP_TOP
+
+  21           LOAD_SMALL_INT           1
+               LOAD_CONST               5 (('MainWindow', 'default_catalog_loader'))
+               IMPORT_NAME              7 (ui.main_window)
+               IMPORT_FROM              8 (MainWindow)
+               STORE_FAST               5 (MainWindow)
+               IMPORT_FROM              9 (default_catalog_loader)
+               STORE_FAST               6 (default_catalog_loader)
+               POP_TOP
+
+  22           LOAD_SMALL_INT           1
+               LOAD_CONST               6 (('AppSettings',))
+               IMPORT_NAME             10 (ui.settings)
+               IMPORT_FROM             11 (AppSettings)
+               STORE_FAST               7 (AppSettings)
+               POP_TOP
+
+  24           LOAD_CONST               7 (<code object no_adb at 0x7fd638221c50, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 24>)
+               MAKE_FUNCTION
+               STORE_FAST               8 (no_adb)
+
+  27           LOAD_FAST_BORROW         3 (QApplication)
+               LOAD_ATTR               25 (instance + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               COPY                     1
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE        23 (to L1)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               POP_TOP
+               LOAD_FAST_BORROW         3 (QApplication)
+               PUSH_NULL
+               LOAD_GLOBAL             26 (sys)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_ATTR               28 (argv)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+       L1:     STORE_FAST               9 (app)
+
+  28           LOAD_FAST_BORROW         6 (default_catalog_loader)
+               PUSH_NULL
+               LOAD_CONST               1 (None)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST              10 (catalog)
+
+  29           LOAD_FAST_BORROW        10 (catalog)
+               LOAD_ATTR               30 (items)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE        17 (to L2)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+  30           LOAD_GLOBAL             33 (_say + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST               8 ('catalog is empty')
+               LOAD_CONST               1 (None)
+               LOAD_CONST               9 ('stderr')
+               LOAD_CONST              10 (('stream',))
+               CALL_KW                  3
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  31           LOAD_SMALL_INT           1
+               RETURN_VALUE
+
+  32   L2:     LOAD_FAST_BORROW         1 (tempfile)
+               LOAD_ATTR               35 (TemporaryDirectory + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST              11 ('h3vr2save-smoke-')
+               LOAD_CONST              12 (('prefix',))
+               CALL_KW                  1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               COPY                     1
+               LOAD_SPECIAL             1 (__exit__)
+               SWAP                     2
+               SWAP                     3
+               LOAD_SPECIAL             0 (__enter__)
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+       L3:     STORE_FAST              11 (tmp)
+
+  33           LOAD_FAST_BORROW         7 (AppSettings)
+               PUSH_NULL
+               LOAD_FAST_BORROW         2 (QSettings)
+               PUSH_NULL
+               LOAD_GLOBAL             37 (str + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_GLOBAL             39 (Path + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW        11 (tmp)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_CONST              13 ('settings.ini')
+               BINARY_OP               11 (/)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_FAST_BORROW         2 (QSettings)
+               LOAD_ATTR               40 (Format)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_ATTR               42 (IniFormat)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST              12 (settings)
+
+  34           LOAD_FAST_BORROW         5 (MainWindow)
+               PUSH_NULL
+               LOAD_FAST_BORROW         4 (BackupStore)
+               PUSH_NULL
+               LOAD_GLOBAL             39 (Path + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW        11 (tmp)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_CONST              14 ('backups')
+               BINARY_OP               11 (/)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 200 (settings, no_adb)
+
+  35           LOAD_GLOBAL             39 (Path + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW        11 (tmp)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_CONST              15 ('work')
+               BINARY_OP               11 (/)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+
+  34           LOAD_CONST              16 (('store', 'settings', 'runner', 'workdir'))
+               CALL_KW                  4
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST              13 (window)
+
+  36           LOAD_FAST_BORROW        13 (window)
+               LOAD_ATTR               45 (close + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  37           LOAD_FAST_BORROW        13 (window)
+               LOAD_ATTR               47 (deleteLater + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  32   L4:     LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               LOAD_CONST               1 (None)
+               CALL                     3
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  38   L5:     LOAD_FAST_BORROW         9 (app)
+               LOAD_ATTR               49 (processEvents + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  39           LOAD_GLOBAL             33 (_say + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST              17 ('ok')
+               LOAD_FAST_BORROW         0 (out_path)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  40           LOAD_SMALL_INT           0
+               RETURN_VALUE
+
+  32   L6:     PUSH_EXC_INFO
+               WITH_EXCEPT_START
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE         2 (to L7)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               RERAISE                  2
+       L7:     POP_TOP
+       L8:     POP_EXCEPT
+               POP_TOP
+               POP_TOP
+               POP_TOP
+               JUMP_BACKWARD_NO_INTERRUPT 46 (to L5)
+
+  --   L9:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L6 [2] lasti
+  L6 to L8 -> L9 [4] lasti
+
+Disassembly of <code object no_adb at 0x7fd638221c50, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py", line 24>:
+ 24           RESUME                   0
+
+ 25           LOAD_GLOBAL              1 (RuntimeError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               0 ('adb is not used by the smoke test')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+### smoke_test.<locals>.no_adb @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py:24
+ 24           RESUME                   0
+
+ 25           LOAD_GLOBAL              1 (RuntimeError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               0 ('adb is not used by the smoke test')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py:43
+ 43           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('text')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               3 ('out_path')
+              LOAD_CONST               4 ('str | None')
+              LOAD_CONST               5 ('stream')
+              LOAD_CONST               2 ('str')
+              LOAD_CONST               6 ('return')
+              LOAD_CONST               7 ('None')
+              BUILD_MAP                4
+              RETURN_VALUE
+
+### _say @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py:43
+ 43           RESUME                   0
+
+ 45           LOAD_FAST_BORROW         1 (out_path)
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_FALSE       38 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 46           LOAD_GLOBAL              1 (Path + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (out_path)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_ATTR                3 (write_text + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         0 (text)
+              LOAD_CONST               0 ('\n')
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               1 ('utf-8')
+              LOAD_CONST               2 (('encoding',))
+              CALL_KW                  2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 47           LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+ 48   L1:     LOAD_GLOBAL              5 (getattr + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              6 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         2 (stream)
+              LOAD_CONST               3 (None)
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               3 (target)
+
+ 49           LOAD_FAST_BORROW         3 (target)
+              POP_JUMP_IF_NONE        15 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 50           LOAD_GLOBAL              9 (print + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (text, target)
+              LOAD_CONST               4 (('file',))
+              CALL_KW                  2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+ 49   L2:     LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py:53
+ 53           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('argv')
+              LOAD_CONST               2 ('list[str] | None')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('int')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+### main @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/app.py:53
+ 53           RESUME                   0
+
+ 54           LOAD_FAST_BORROW         0 (argv)
+              POP_JUMP_IF_NOT_NONE    24 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_GLOBAL              0 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                2 (argv)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               1 (slice(1, None, None))
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              JUMP_FORWARD             1 (to L2)
+      L1:     LOAD_FAST                0 (argv)
+      L2:     STORE_FAST               1 (args)
+
+ 55           LOAD_GLOBAL              5 (enumerate + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (args)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              GET_ITER
+      L3:     FOR_ITER               174 (to L8)
+              CACHE                    0 (counter: 0)
+              UNPACK_SEQUENCE          2
+              CACHE                    0 (counter: 0)
+              STORE_FAST_STORE_FAST   35 (i, a)
+
+ 56           LOAD_FAST_BORROW         3 (a)
+              LOAD_CONST               2 ('--smoke-test')
+              COMPARE_OP              88 (bool(==))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       94 (to L5)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 57           LOAD_GLOBAL              7 (smoke_test + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         2 (i)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_GLOBAL              9 (len + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (args)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              COMPARE_OP              18 (bool(<))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       58 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (args, i)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_ATTR               11 (startswith + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               3 ('-')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        22 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 18 (args, i)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+      L4:     LOAD_CONST               0 (None)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+ 58   L5:     LOAD_FAST_BORROW         3 (a)
+              LOAD_ATTR               11 (startswith + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               4 ('--smoke-test=')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE         3 (to L6)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              JUMP_BACKWARD          130 (to L3)
+              CACHE                    0 (counter: 0)
+
+ 59   L6:     LOAD_GLOBAL              7 (smoke_test + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         3 (a)
+              LOAD_ATTR               13 (split + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               5 ('=')
+              LOAD_SMALL_INT           1
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              COPY                     1
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE         3 (to L7)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_CONST               0 (None)
+      L7:     CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+ 55   L8:     END_FOR
+              POP_ITER
+
+ 60           LOAD_SMALL_INT           0
+              LOAD_CONST               6 (('QThreadPool', 'QTimer'))
+              IMPORT_NAME              7 (PySide6.QtCore)
+              IMPORT_FROM              8 (QThreadPool)
+              STORE_FAST               4 (QThreadPool)
+              IMPORT_FROM              9 (QTimer)
+              STORE_FAST               5 (QTimer)
+              POP_TOP
+
+ 61           LOAD_SMALL_INT           0
+              LOAD_CONST               7 (('QApplication',))
+              IMPORT_NAME             10 (PySide6.QtWidgets)
+              IMPORT_FROM             11 (QApplication)
+              STORE_FAST               6 (QApplication)
+              POP_TOP
+
+ 63           LOAD_SMALL_INT           1
+              LOAD_CONST               8 (('APP_NAME', 'MainWindow'))
+              IMPORT_NAME             12 (ui.main_window)
+              IMPORT_FROM             13 (APP_NAME)
+              STORE_FAST               7 (APP_NAME)
+              IMPORT_FROM             14 (MainWindow)
+              STORE_FAST               8 (MainWindow)
+              POP_TOP
+
+ 65           LOAD_FAST_BORROW         6 (QApplication)
+              LOAD_ATTR               31 (instance + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              COPY                     1
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        23 (to L9)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              POP_TOP
+              LOAD_FAST_BORROW         6 (QApplication)
+              PUSH_NULL
+              LOAD_GLOBAL              0 (sys)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                2 (argv)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+      L9:     STORE_FAST               9 (app)
+
+ 66           LOAD_FAST_BORROW         9 (app)
+              LOAD_ATTR               33 (setApplicationName + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               9 ('h3vr2save')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 67           LOAD_FAST_BORROW         9 (app)
+              LOAD_ATTR               35 (setOrganizationName + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST              10 ('H3VR2SaveEditor')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 68           LOAD_FAST_BORROW         9 (app)
+              LOAD_ATTR               37 (setApplicationDisplayName + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         7 (APP_NAME)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 69           LOAD_FAST_BORROW         8 (MainWindow)
+              PUSH_NULL
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST              10 (window)
+
+ 70           LOAD_FAST_BORROW        10 (window)
+              LOAD_ATTR               39 (show + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 71           LOAD_FAST_BORROW         5 (QTimer)
+              LOAD_ATTR               41 (singleShot + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_SMALL_INT           0
+              LOAD_FAST_BORROW        10 (window)
+              LOAD_ATTR               42 (refresh)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 72           LOAD_FAST_BORROW         9 (app)
+              LOAD_ATTR               45 (exec + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST              11 (code)
+
+ 73           LOAD_FAST_BORROW         4 (QThreadPool)
+              LOAD_ATTR               47 (globalInstance + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_ATTR               49 (waitForDone + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 74           LOAD_FAST_BORROW        11 (code)
+              RETURN_VALUE

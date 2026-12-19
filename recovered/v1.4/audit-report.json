@@ -1,0 +1,255 @@
+{
+  "python": "3.14.11 (main, Dec  9 2026, 00:29:10) [GCC 15.2.0]",
+  "moduleCount": 24,
+  "disassembled": 24,
+  "sourceParseCount": 24,
+  "modules": [
+    {
+      "module": "h3vr2save/__init__.pyc",
+      "pycBytes": 197,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save____init__.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/__main__.pyc",
+      "pycBytes": 298,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save____main__.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/app.pyc",
+      "pycBytes": 4918,
+      "sourceParses": true,
+      "decompWarnings": [
+        "# WARNING: Decompyle incomplete"
+      ],
+      "suspiciousSource": [
+        {
+          "line": 43,
+          "text": "return None(None)"
+        },
+        {
+          "line": 63,
+          "text": "# WARNING: Decompyle incomplete"
+        }
+      ],
+      "disassembly": "disassembly/h3vr2save__app.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/backups/__init__.pyc",
+      "pycBytes": 182,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save__backups____init__.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/backups/copier.pyc",
+      "pycBytes": 12199,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save__backups__copier.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/backups/store.pyc",
+      "pycBytes": 15263,
+      "sourceParses": true,
+      "decompWarnings": [
+        "# WARNING: Decompyle incomplete"
+      ],
+      "suspiciousSource": [
+        {
+          "line": 152,
+          "text": "if all is all:"
+        },
+        {
+          "line": 157,
+          "text": "if not True((isinstance(k, str) and isinstance(v, str) for k, v in sums.items())):"
+        },
+        {
+          "line": 191,
+          "text": "# WARNING: Decompyle incomplete"
+        }
+      ],
+      "disassembly": "disassembly/h3vr2save__backups__store.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/catalog.pyc",
+      "pycBytes": 9891,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save__catalog.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/devices/__init__.pyc",
+      "pycBytes": 179,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save__devices____init__.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/devices/adb.pyc",
+      "pycBytes": 13936,
+      "sourceParses": true,
+      "decompWarnings": [
+        "# WARNING: Decompyle incomplete"
+      ],
+      "suspiciousSource": [
+        {
+          "line": 170,
+          "text": "# WARNING: Decompyle incomplete"
+        }
+      ],
+      "disassembly": "disassembly/h3vr2save__devices__adb.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/devices/headset.pyc",
+      "pycBytes": 22981,
+      "sourceParses": true,
+      "decompWarnings": [
+        "# WARNING: Decompyle incomplete"
+      ],
+      "suspiciousSource": [
+        {
+          "line": 92,
+          "text": "return None((line.split()[-1:] == [PACKAGE] for line in ps.splitlines()))"
+        },
+        {
+          "line": 213,
+          "text": "# WARNING: Decompyle incomplete"
+        }
+      ],
+      "disassembly": "disassembly/h3vr2save__devices__headset.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/levels.pyc",
+      "pycBytes": 2823,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save__levels.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/model/__init__.pyc",
+      "pycBytes": 177,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save__model____init__.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/model/errors.pyc",
+      "pycBytes": 593,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save__model__errors.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/model/fields.pyc",
+      "pycBytes": 8900,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save__model__fields.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/model/guards.pyc",
+      "pycBytes": 1428,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save__model__guards.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/model/inventory.pyc",
+      "pycBytes": 16120,
+      "sourceParses": true,
+      "decompWarnings": [
+        "# WARNING: Decompyle incomplete"
+      ],
+      "suspiciousSource": [
+        {
+          "line": 161,
+          "text": "raise None(None + '')"
+        },
+        {
+          "line": 163,
+          "text": "# WARNING: Decompyle incomplete"
+        }
+      ],
+      "disassembly": "disassembly/h3vr2save__model__inventory.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/model/profile.pyc",
+      "pycBytes": 9372,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save__model__profile.pyc.dis"
+    },
+    {
+      "module": "h3vr2save/service.pyc",
+      "pycBytes": 19467,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/h3vr2save__service.pyc.dis"
+    },
+    {
+      "module": "help_dialog.pyc",
+      "pycBytes": 3863,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/help_dialog.pyc.dis"
+    },
+    {
+      "module": "main.pyc",
+      "pycBytes": 41370,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/main.pyc.dis"
+    },
+    {
+      "module": "op_builds.pyc",
+      "pycBytes": 5955,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/op_builds.pyc.dis"
+    },
+    {
+      "module": "quest_saf.pyc",
+      "pycBytes": 10199,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/quest_saf.pyc.dis"
+    },
+    {
+      "module": "shizuku_sync.pyc",
+      "pycBytes": 5822,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/shizuku_sync.pyc.dis"
+    },
+    {
+      "module": "sitecustomize.pyc",
+      "pycBytes": 381,
+      "sourceParses": true,
+      "decompWarnings": [],
+      "suspiciousSource": [],
+      "disassembly": "disassembly/sitecustomize.pyc.dis"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+
+### <module> @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/__main__.py:1
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (None)
+              IMPORT_NAME              0 (sys)
+              STORE_NAME               0 (sys)
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('main',))
+              IMPORT_NAME              1 (h3vr2save.app)
+              IMPORT_FROM              2 (main)
+              STORE_NAME               2 (main)
+              POP_TOP
+
+  5           LOAD_NAME                0 (sys)
+              LOAD_ATTR                6 (exit)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              PUSH_NULL
+              LOAD_NAME                2 (main)
+              PUSH_NULL
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               1 (None)
+              RETURN_VALUE

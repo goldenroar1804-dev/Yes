@@ -1,0 +1,3474 @@
+
+### <module> @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:1
+  0           RESUME                   0
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('annotations',))
+              IMPORT_NAME              0 (__future__)
+              IMPORT_FROM              1 (annotations)
+              STORE_NAME               1 (annotations)
+              POP_TOP
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('dataclass',))
+              IMPORT_NAME              2 (dataclasses)
+              IMPORT_FROM              3 (dataclass)
+              STORE_NAME               3 (dataclass)
+              POP_TOP
+
+  4           LOAD_SMALL_INT           2
+              LOAD_CONST               3 (('XP_LIMIT', 'level_for_xp'))
+              IMPORT_NAME              4 (levels)
+              IMPORT_FROM              5 (XP_LIMIT)
+              STORE_NAME               5 (XP_LIMIT)
+              IMPORT_FROM              6 (level_for_xp)
+              STORE_NAME               6 (level_for_xp)
+              POP_TOP
+
+  5           LOAD_SMALL_INT           1
+              LOAD_CONST               4 (('Profile',))
+              IMPORT_NAME              7 (profile)
+              IMPORT_FROM              8 (Profile)
+              STORE_NAME               8 (Profile)
+              POP_TOP
+
+  7           LOAD_CONST               5 (2147483647)
+              STORE_NAME               9 (INT_MAX)
+
+  9           LOAD_CONST              33 ((False,))
+              LOAD_CONST               6 (<code object __annotate__ at 0x7fd638203d30, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 9>)
+              MAKE_FUNCTION
+              LOAD_CONST               7 (<code object _check_int at 0x7fd63871fc00, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 9>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              10 (_check_int)
+
+ 18           LOAD_NAME                3 (dataclass)
+
+ 19           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               8 (<code object Economy at 0x7fd638256670, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 18>)
+              MAKE_FUNCTION
+              LOAD_CONST               9 ('Economy')
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+
+ 18           CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+
+ 19           STORE_NAME              11 (Economy)
+
+ 25           LOAD_CONST              34 ((('Money', 'money'), ('Meat', 'meat'), ('Metal', 'metal'), ('Mustard', 'mustard')))
+              STORE_NAME              12 (_ECONOMY_KEYS)
+
+ 27           LOAD_CONST              10 (<code object __annotate__ at 0x7fd638221c50, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 27>)
+              MAKE_FUNCTION
+              LOAD_CONST              11 (<code object get_economy at 0x7fd6382a4df0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 27>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              13 (get_economy)
+
+ 31           LOAD_CONST              33 ((False,))
+              LOAD_CONST              12 (<code object __annotate__ at 0x7fd638203e30, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 31>)
+              MAKE_FUNCTION
+              LOAD_CONST              13 (<code object set_economy at 0x7fd6382bc6f0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 31>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              14 (set_economy)
+
+ 37           LOAD_CONST              33 ((False,))
+              LOAD_CONST              14 (<code object __annotate__ at 0x7fd6382d1130, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 37>)
+              MAKE_FUNCTION
+              LOAD_CONST              15 (<code object set_economy_value at 0x7fd6382ccff0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 37>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              15 (set_economy_value)
+
+ 46           LOAD_CONST              16 (<code object __annotate__ at 0x7fd638223960, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 46>)
+              MAKE_FUNCTION
+              LOAD_CONST              17 (<code object get_xp at 0x7fd6382f8580, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 46>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              16 (get_xp)
+
+ 49           LOAD_CONST              33 ((False,))
+              LOAD_CONST              18 (<code object __annotate__ at 0x7fd6382d1430, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 49>)
+              MAKE_FUNCTION
+              LOAD_CONST              19 (<code object set_xp at 0x7fd63821e100, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 49>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              17 (set_xp)
+
+ 57           LOAD_CONST              20 (<code object __annotate__ at 0x7fd638222a60, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 57>)
+              MAKE_FUNCTION
+              LOAD_CONST              21 (<code object get_level at 0x7fd638114fd0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 57>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              18 (get_level)
+
+ 63           LOAD_CONST              22 (<code object __annotate__ at 0x7fd638222b50, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 63>)
+              MAKE_FUNCTION
+              LOAD_CONST              23 (<code object get_unlocks at 0x7fd63828ac10, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 63>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              19 (get_unlocks)
+
+ 66           LOAD_CONST              24 (<code object __annotate__ at 0x7fd6382d1030, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 66>)
+              MAKE_FUNCTION
+              LOAD_CONST              25 (<code object set_unlocks at 0x55886340c200, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 66>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              20 (set_unlocks)
+
+ 76           LOAD_CONST              26 (<code object __annotate__ at 0x7fd638222c40, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 76>)
+              MAKE_FUNCTION
+              LOAD_CONST              27 (<code object get_flags at 0x7fd63828b1b0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 76>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              21 (get_flags)
+
+ 79           LOAD_CONST              33 ((False,))
+              LOAD_CONST              28 (<code object __annotate__ at 0x7fd6382d0630, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 79>)
+              MAKE_FUNCTION
+              LOAD_CONST              29 (<code object set_flag at 0x7fd6382d49f0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 79>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              22 (set_flag)
+
+ 88           LOAD_CONST              35 ((1,))
+              LOAD_CONST              30 (<code object __annotate__ at 0x7fd6382d0730, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 88>)
+              MAKE_FUNCTION
+              LOAD_CONST              31 (<code object set_all_shop_prices at 0x55886347cec0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 88>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              23 (set_all_shop_prices)
+              LOAD_CONST              32 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd638203d30, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 9>:
+  9           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('value')
+              LOAD_CONST               2 ('object')
+              LOAD_CONST               3 ('what')
+              LOAD_CONST               4 ('str')
+              LOAD_CONST               5 ('uncapped')
+              LOAD_CONST               6 ('bool')
+              LOAD_CONST               7 ('return')
+              LOAD_CONST               8 ('int')
+              BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object _check_int at 0x7fd63871fc00, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 9>:
+  9           RESUME                   0
+
+ 10           LOAD_GLOBAL              1 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (value)
+              LOAD_GLOBAL              2 (bool)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        23 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_GLOBAL              1 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (value)
+              LOAD_GLOBAL              4 (int)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        15 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 11   L1:     LOAD_GLOBAL              7 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (what)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 (' must be an integer')
+              BUILD_STRING             2
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 12   L2:     LOAD_FAST_BORROW         0 (value)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       15 (to L3)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 13           LOAD_GLOBAL              7 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (what)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' must be 0 or greater')
+              BUILD_STRING             2
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 14   L3:     LOAD_FAST_BORROW         2 (uncapped)
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        33 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (value)
+              LOAD_GLOBAL              8 (INT_MAX)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              COMPARE_OP             148 (bool(>))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       22 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 15           LOAD_GLOBAL              7 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (what)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' must be between 0 and ')
+              LOAD_GLOBAL              8 (INT_MAX)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' (enable UNLIMITED to bypass)')
+              BUILD_STRING             4
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 16   L4:     LOAD_FAST_BORROW         0 (value)
+              RETURN_VALUE
+
+Disassembly of <code object Economy at 0x7fd638256670, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 18>:
+ 18           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Economy')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          18
+              STORE_NAME               3 (__firstlineno__)
+              SETUP_ANNOTATIONS
+
+ 20           LOAD_CONST               1 ('int')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               2 ('money')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 21           LOAD_CONST               1 ('int')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               3 ('meat')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 22           LOAD_CONST               1 ('int')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               4 ('metal')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 23           LOAD_CONST               1 ('int')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               5 ('mustard')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+              LOAD_CONST               6 (())
+              STORE_NAME               5 (__static_attributes__)
+              LOAD_CONST               7 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd638221c50, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 27>:
+ 27           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('Economy')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object get_economy at 0x7fd6382a4df0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 27>:
+  27           RESUME                   0
+
+  28           LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR                1 (data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               0 ('Economy')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               1 (d)
+
+  29           LOAD_GLOBAL              3 (Economy + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST               1 (())
+               BUILD_MAP                0
+               LOAD_GLOBAL              4 (_ECONOMY_KEYS)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      2 (key)
+               LOAD_FAST_AND_CLEAR      3 (attr)
+               SWAP                     3
+       L1:     BUILD_MAP                0
+               SWAP                     2
+       L2:     FOR_ITER                14 (to L3)
+               CACHE                    0 (counter: 0)
+               UNPACK_SEQUENCE          2
+               CACHE                    0 (counter: 0)
+               STORE_FAST_STORE_FAST   35 (key, attr)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 49 (attr, d)
+               LOAD_FAST_BORROW         2 (key)
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               MAP_ADD                  2
+               JUMP_BACKWARD           16 (to L2)
+               CACHE                    0 (counter: 0)
+       L3:     END_FOR
+               POP_ITER
+       L4:     SWAP                     3
+               STORE_FAST               3 (attr)
+               STORE_FAST               2 (key)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+  29           SWAP                     3
+               STORE_FAST               3 (attr)
+               STORE_FAST               2 (key)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [7]
+
+Disassembly of <code object __annotate__ at 0x7fd638203e30, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 31>:
+ 31           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('e')
+              LOAD_CONST               4 ('Economy')
+              LOAD_CONST               5 ('uncapped')
+              LOAD_CONST               6 ('bool')
+              LOAD_CONST               7 ('return')
+              LOAD_CONST               8 ('None')
+              BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object set_economy at 0x7fd6382bc6f0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 31>:
+  31           RESUME                   0
+
+  32           LOAD_GLOBAL              0 (_ECONOMY_KEYS)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      3 (key)
+               LOAD_FAST_AND_CLEAR      4 (attr)
+               SWAP                     3
+       L1:     BUILD_MAP                0
+               SWAP                     2
+       L2:     FOR_ITER                28 (to L3)
+               CACHE                    0 (counter: 0)
+               UNPACK_SEQUENCE          2
+               CACHE                    0 (counter: 0)
+               STORE_FAST_STORE_FAST   52 (key, attr)
+               LOAD_FAST_BORROW         3 (key)
+               LOAD_GLOBAL              3 (_check_int + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_GLOBAL              5 (getattr + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (e, attr)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (key, uncapped)
+               LOAD_CONST               0 (('uncapped',))
+               CALL_KW                  3
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               MAP_ADD                  2
+               JUMP_BACKWARD           30 (to L2)
+               CACHE                    0 (counter: 0)
+       L3:     END_FOR
+               POP_ITER
+       L4:     STORE_FAST               5 (values)
+               STORE_FAST               3 (key)
+               STORE_FAST               4 (attr)
+
+  33           LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR                7 (data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               1 ('Economy')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               6 (d)
+
+  34           LOAD_FAST_BORROW         6 (d)
+               LOAD_ATTR                9 (update + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         5 (values)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  35           LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR               11 (set_data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               1 ('Economy')
+               LOAD_FAST_BORROW         6 (d)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+  32           SWAP                     3
+               STORE_FAST               4 (attr)
+               STORE_FAST               3 (key)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [3]
+
+Disassembly of <code object __annotate__ at 0x7fd6382d1130, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 37>:
+ 37           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('attr')
+              LOAD_CONST               4 ('str')
+              LOAD_CONST               5 ('value')
+              LOAD_CONST               6 ('int')
+              LOAD_CONST               7 ('uncapped')
+              LOAD_CONST               8 ('bool')
+              LOAD_CONST               9 ('return')
+              LOAD_CONST              10 ('None')
+              BUILD_MAP                5
+              RETURN_VALUE
+
+Disassembly of <code object set_economy_value at 0x7fd6382ccff0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 37>:
+  37           RESUME                   0
+
+  38           LOAD_GLOBAL              0 (_ECONOMY_KEYS)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      4 (k)
+               LOAD_FAST_AND_CLEAR      5 (a)
+               SWAP                     3
+       L1:     BUILD_MAP                0
+               SWAP                     2
+       L2:     FOR_ITER                 7 (to L3)
+               CACHE                    0 (counter: 0)
+               UNPACK_SEQUENCE          2
+               CACHE                    0 (counter: 0)
+               STORE_FAST_STORE_FAST   69 (k, a)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 84 (a, k)
+               MAP_ADD                  2
+               JUMP_BACKWARD            9 (to L2)
+               CACHE                    0 (counter: 0)
+       L3:     END_FOR
+               POP_ITER
+       L4:     STORE_FAST               6 (keys)
+               STORE_FAST               4 (k)
+               STORE_FAST               5 (a)
+
+  39           LOAD_FAST_BORROW_LOAD_FAST_BORROW 22 (attr, keys)
+               CONTAINS_OP              1 (not in)
+               CACHE                    0 (counter: 0)
+               POP_JUMP_IF_FALSE       16 (to L5)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+  40           LOAD_GLOBAL              3 (ValueError + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST               0 ('unknown economy field ')
+               LOAD_FAST_BORROW         1 (attr)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               RAISE_VARARGS            1
+
+  41   L5:     LOAD_GLOBAL              5 (_check_int + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 38 (value, keys)
+               LOAD_FAST_BORROW         1 (attr)
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         3 (uncapped)
+               LOAD_CONST               1 (('uncapped',))
+               CALL_KW                  3
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  42           LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR                7 (data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               2 ('Economy')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               7 (d)
+
+  43           LOAD_FAST_BORROW_LOAD_FAST_BORROW 39 (value, d)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 97 (keys, attr)
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_SUBSCR
+               CACHE                    0 (counter: 0)
+
+  44           LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR                9 (set_data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               2 ('Economy')
+               LOAD_FAST_BORROW         7 (d)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+  --   L6:     SWAP                     2
+               POP_TOP
+
+  38           SWAP                     3
+               STORE_FAST               5 (a)
+               STORE_FAST               4 (k)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L6 [3]
+
+Disassembly of <code object __annotate__ at 0x7fd638223960, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 46>:
+ 46           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('int')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object get_xp at 0x7fd6382f8580, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 46>:
+ 46           RESUME                   0
+
+ 47           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                1 (data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               0 ('Experience')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               0 ('Experience')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd6382d1430, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 49>:
+ 49           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('xp')
+              LOAD_CONST               4 ('int')
+              LOAD_CONST               5 ('uncapped')
+              LOAD_CONST               6 ('bool')
+              LOAD_CONST               7 ('return')
+              LOAD_CONST               8 ('None')
+              BUILD_MAP                4
+              RETURN_VALUE
+
+Disassembly of <code object set_xp at 0x7fd63821e100, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 49>:
+ 49           RESUME                   0
+
+ 50           LOAD_GLOBAL              1 (_check_int + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (xp)
+              LOAD_CONST               0 ('Experience')
+              LOAD_FAST_BORROW         2 (uncapped)
+              LOAD_CONST               1 (('uncapped',))
+              CALL_KW                  3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 51           LOAD_FAST_BORROW         2 (uncapped)
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        31 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         1 (xp)
+              LOAD_GLOBAL              2 (XP_LIMIT)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              COMPARE_OP             188 (bool(>=))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       20 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 52           LOAD_GLOBAL              5 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               2 ('Experience must be below ')
+              LOAD_GLOBAL              2 (XP_LIMIT)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' (enable UNLIMITED to bypass)')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 53   L1:     LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                7 (data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               0 ('Experience')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               3 (d)
+
+ 54           LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (xp, d)
+              LOAD_CONST               0 ('Experience')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 55           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                9 (set_data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               0 ('Experience')
+              LOAD_FAST_BORROW         3 (d)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd638222a60, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 57>:
+ 57           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('int | None')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object get_level at 0x7fd638114fd0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 57>:
+ 57           RESUME                   0
+
+ 58           LOAD_GLOBAL              1 (get_xp + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (p)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               1 (xp)
+
+ 59           LOAD_GLOBAL              3 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (xp)
+              LOAD_GLOBAL              4 (bool)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        46 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_GLOBAL              3 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (xp)
+              LOAD_GLOBAL              6 (int)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_FALSE       24 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_SMALL_INT           0
+              LOAD_FAST                1 (xp)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       14 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_GLOBAL              8 (XP_LIMIT)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              COMPARE_OP              18 (bool(<))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_TRUE         7 (to L3)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              NOP
+
+ 60           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 59   L1:     POP_TOP
+
+ 60   L2:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 61   L3:     LOAD_GLOBAL             11 (level_for_xp + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (xp)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd638222b50, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 63>:
+ 63           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('list[str]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object get_unlocks at 0x7fd63828ac10, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 63>:
+ 63           RESUME                   0
+
+ 64           LOAD_GLOBAL              1 (list + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                3 (data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               0 ('VendOS')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               1 ('UploadedItems')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd6382d1030, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 66>:
+ 66           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('ids')
+              LOAD_CONST               4 ('list[str]')
+              LOAD_CONST               5 ('return')
+              LOAD_CONST               6 ('None')
+              BUILD_MAP                3
+              RETURN_VALUE
+
+Disassembly of <code object set_unlocks at 0x55886340c200, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 66>:
+ 66           RESUME                   0
+
+ 67           LOAD_GLOBAL              1 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (ids)
+              LOAD_GLOBAL              2 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              4 (bytes)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_TUPLE              2
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        29 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_GLOBAL              1 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (ids)
+              LOAD_GLOBAL              6 (list)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              8 (tuple)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_TUPLE              2
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        12 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 68   L1:     LOAD_GLOBAL             11 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               0 ('unlock ids must be a list of strings')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 69   L2:     LOAD_FAST_BORROW         1 (ids)
+              GET_ITER
+      L3:     FOR_ITER                44 (to L5)
+              CACHE                    0 (counter: 0)
+              STORE_FAST               2 (i)
+
+ 70           LOAD_GLOBAL              1 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         2 (i)
+              LOAD_GLOBAL              2 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_FALSE       11 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         2 (i)
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_FALSE        3 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              JUMP_BACKWARD           35 (to L3)
+              CACHE                    0 (counter: 0)
+
+ 71   L4:     LOAD_GLOBAL             11 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               1 ('unlock ids must be non-empty strings')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 69   L5:     END_FOR
+              POP_ITER
+
+ 72           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR               13 (data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               2 ('VendOS')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               3 (d)
+
+ 73           LOAD_GLOBAL              7 (list + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL             14 (dict)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               17 (fromkeys + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         1 (ids)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_FAST_BORROW         3 (d)
+              LOAD_CONST               3 ('UploadedItems')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 74           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR               19 (set_data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               2 ('VendOS')
+              LOAD_FAST_BORROW         3 (d)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd638222c40, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 76>:
+ 76           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('dict[str, int]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object get_flags at 0x7fd63828b1b0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 76>:
+ 76           RESUME                   0
+
+ 77           LOAD_GLOBAL              1 (dict + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                3 (data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               0 ('Flags')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               0 ('Flags')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd6382d0630, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 79>:
+ 79           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('key')
+              LOAD_CONST               4 ('str')
+              LOAD_CONST               5 ('value')
+              LOAD_CONST               6 ('int')
+              LOAD_CONST               7 ('uncapped')
+              LOAD_CONST               8 ('bool')
+              LOAD_CONST               9 ('return')
+              LOAD_CONST              10 ('None')
+              BUILD_MAP                5
+              RETURN_VALUE
+
+Disassembly of <code object set_flag at 0x7fd6382d49f0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 79>:
+ 79           RESUME                   0
+
+ 80           LOAD_GLOBAL              1 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (key)
+              LOAD_GLOBAL              2 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_FALSE        9 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         1 (key)
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        12 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 81   L1:     LOAD_GLOBAL              5 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               0 ('flag key must be a non-empty string')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 82   L2:     LOAD_GLOBAL              7 (_check_int + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (value, key)
+              LOAD_FAST_BORROW         3 (uncapped)
+              LOAD_CONST               1 (('uncapped',))
+              CALL_KW                  3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 83           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                9 (data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               2 ('Flags')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               4 (d)
+
+ 84           LOAD_FAST_BORROW_LOAD_FAST_BORROW 36 (value, d)
+              LOAD_CONST               2 ('Flags')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         1 (key)
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 85           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR               11 (set_data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               2 ('Flags')
+              LOAD_FAST_BORROW         4 (d)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd6382d0730, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 88>:
+ 88           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('price')
+              LOAD_CONST               4 ('int')
+              LOAD_CONST               5 ('return')
+              LOAD_CONST               4 ('int')
+              BUILD_MAP                3
+              RETURN_VALUE
+
+Disassembly of <code object set_all_shop_prices at 0x55886347cec0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py", line 88>:
+ 88            RESUME                   0
+
+ 89            LOAD_GLOBAL              1 (_check_int + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW         1 (price)
+               LOAD_CONST               0 ('Shop price')
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+ 90            LOAD_CONST               1 ('Stores')
+               LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR                3 (names + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               CONTAINS_OP              1 (not in)
+               CACHE                    0 (counter: 0)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+ 91            LOAD_SMALL_INT           0
+               RETURN_VALUE
+
+ 92    L1:     LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR                5 (data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               1 ('Stores')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               2 (d)
+
+ 93            LOAD_GLOBAL              7 (isinstance + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW         2 (d)
+               LOAD_GLOBAL              8 (dict)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_FALSE       18 (to L2)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         2 (d)
+               LOAD_ATTR               11 (get + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               2 ('storeStates')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               JUMP_FORWARD             1 (to L3)
+       L2:     LOAD_CONST               3 (None)
+       L3:     STORE_FAST               3 (states)
+
+ 94            LOAD_GLOBAL              7 (isinstance + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW         3 (states)
+               LOAD_GLOBAL              8 (dict)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE         3 (to L4)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+ 95            LOAD_SMALL_INT           0
+               RETURN_VALUE
+
+ 96    L4:     LOAD_SMALL_INT           0
+               STORE_FAST               4 (count)
+
+ 97            LOAD_FAST_BORROW         3 (states)
+               LOAD_ATTR               13 (values + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               GET_ITER
+       L5:     FOR_ITER               128 (to L12)
+               CACHE                    0 (counter: 0)
+               STORE_FAST               5 (st)
+
+ 98            LOAD_GLOBAL              7 (isinstance + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW         5 (st)
+               LOAD_GLOBAL              8 (dict)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE         3 (to L6)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               JUMP_BACKWARD           27 (to L5)
+               CACHE                    0 (counter: 0)
+       L6:     LOAD_GLOBAL              7 (isinstance + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW         5 (st)
+               LOAD_ATTR               11 (get + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               4 ('boxes')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_GLOBAL             14 (list)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE         3 (to L7)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               JUMP_BACKWARD           66 (to L5)
+               CACHE                    0 (counter: 0)
+
+ 99    L7:     LOAD_FAST_BORROW         5 (st)
+               LOAD_CONST               4 ('boxes')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               GET_ITER
+       L8:     FOR_ITER                49 (to L11)
+               CACHE                    0 (counter: 0)
+               STORE_FAST               6 (box)
+
+100            LOAD_GLOBAL              7 (isinstance + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW         6 (box)
+               LOAD_GLOBAL              8 (dict)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE         3 (to L9)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               JUMP_BACKWARD           27 (to L8)
+               CACHE                    0 (counter: 0)
+       L9:     LOAD_CONST               5 ('price')
+               LOAD_FAST_BORROW         6 (box)
+               CONTAINS_OP              0 (in)
+               CACHE                    0 (counter: 0)
+               POP_JUMP_IF_TRUE         3 (to L10)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               JUMP_BACKWARD           36 (to L8)
+               CACHE                    0 (counter: 0)
+
+101   L10:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 22 (price, box)
+               LOAD_CONST               5 ('price')
+               STORE_SUBSCR
+               CACHE                    0 (counter: 0)
+
+102            LOAD_FAST_BORROW         4 (count)
+               LOAD_SMALL_INT           1
+               BINARY_OP               13 (+=)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_FAST               4 (count)
+               JUMP_BACKWARD           51 (to L8)
+               CACHE                    0 (counter: 0)
+
+ 99   L11:     END_FOR
+               POP_ITER
+               JUMP_BACKWARD          130 (to L5)
+               CACHE                    0 (counter: 0)
+
+ 97   L12:     END_FOR
+               POP_ITER
+
+103            LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR               17 (set_data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               1 ('Stores')
+               LOAD_FAST_BORROW         2 (d)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+104            LOAD_FAST_BORROW         4 (count)
+               RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:9
+  9           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('value')
+              LOAD_CONST               2 ('object')
+              LOAD_CONST               3 ('what')
+              LOAD_CONST               4 ('str')
+              LOAD_CONST               5 ('uncapped')
+              LOAD_CONST               6 ('bool')
+              LOAD_CONST               7 ('return')
+              LOAD_CONST               8 ('int')
+              BUILD_MAP                4
+              RETURN_VALUE
+
+### _check_int @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:9
+  9           RESUME                   0
+
+ 10           LOAD_GLOBAL              1 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (value)
+              LOAD_GLOBAL              2 (bool)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        23 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_GLOBAL              1 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (value)
+              LOAD_GLOBAL              4 (int)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        15 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 11   L1:     LOAD_GLOBAL              7 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (what)
+              FORMAT_SIMPLE
+              LOAD_CONST               0 (' must be an integer')
+              BUILD_STRING             2
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 12   L2:     LOAD_FAST_BORROW         0 (value)
+              LOAD_SMALL_INT           0
+              COMPARE_OP              18 (bool(<))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       15 (to L3)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 13           LOAD_GLOBAL              7 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (what)
+              FORMAT_SIMPLE
+              LOAD_CONST               1 (' must be 0 or greater')
+              BUILD_STRING             2
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 14   L3:     LOAD_FAST_BORROW         2 (uncapped)
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        33 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         0 (value)
+              LOAD_GLOBAL              8 (INT_MAX)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              COMPARE_OP             148 (bool(>))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       22 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 15           LOAD_GLOBAL              7 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (what)
+              FORMAT_SIMPLE
+              LOAD_CONST               2 (' must be between 0 and ')
+              LOAD_GLOBAL              8 (INT_MAX)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' (enable UNLIMITED to bypass)')
+              BUILD_STRING             4
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 16   L4:     LOAD_FAST_BORROW         0 (value)
+              RETURN_VALUE
+
+### Economy @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:18
+ 18           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Economy')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT          18
+              STORE_NAME               3 (__firstlineno__)
+              SETUP_ANNOTATIONS
+
+ 20           LOAD_CONST               1 ('int')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               2 ('money')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 21           LOAD_CONST               1 ('int')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               3 ('meat')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 22           LOAD_CONST               1 ('int')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               4 ('metal')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 23           LOAD_CONST               1 ('int')
+              LOAD_NAME                4 (__annotations__)
+              LOAD_CONST               5 ('mustard')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+              LOAD_CONST               6 (())
+              STORE_NAME               5 (__static_attributes__)
+              LOAD_CONST               7 (None)
+              RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:27
+ 27           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('Economy')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+### get_economy @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:27
+  27           RESUME                   0
+
+  28           LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR                1 (data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               0 ('Economy')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               1 (d)
+
+  29           LOAD_GLOBAL              3 (Economy + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST               1 (())
+               BUILD_MAP                0
+               LOAD_GLOBAL              4 (_ECONOMY_KEYS)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      2 (key)
+               LOAD_FAST_AND_CLEAR      3 (attr)
+               SWAP                     3
+       L1:     BUILD_MAP                0
+               SWAP                     2
+       L2:     FOR_ITER                14 (to L3)
+               CACHE                    0 (counter: 0)
+               UNPACK_SEQUENCE          2
+               CACHE                    0 (counter: 0)
+               STORE_FAST_STORE_FAST   35 (key, attr)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 49 (attr, d)
+               LOAD_FAST_BORROW         2 (key)
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               MAP_ADD                  2
+               JUMP_BACKWARD           16 (to L2)
+               CACHE                    0 (counter: 0)
+       L3:     END_FOR
+               POP_ITER
+       L4:     SWAP                     3
+               STORE_FAST               3 (attr)
+               STORE_FAST               2 (key)
+               DICT_MERGE               1
+               CALL_FUNCTION_EX
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+  29           SWAP                     3
+               STORE_FAST               3 (attr)
+               STORE_FAST               2 (key)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [7]
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:31
+ 31           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('e')
+              LOAD_CONST               4 ('Economy')
+              LOAD_CONST               5 ('uncapped')
+              LOAD_CONST               6 ('bool')
+              LOAD_CONST               7 ('return')
+              LOAD_CONST               8 ('None')
+              BUILD_MAP                4
+              RETURN_VALUE
+
+### set_economy @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:31
+  31           RESUME                   0
+
+  32           LOAD_GLOBAL              0 (_ECONOMY_KEYS)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      3 (key)
+               LOAD_FAST_AND_CLEAR      4 (attr)
+               SWAP                     3
+       L1:     BUILD_MAP                0
+               SWAP                     2
+       L2:     FOR_ITER                28 (to L3)
+               CACHE                    0 (counter: 0)
+               UNPACK_SEQUENCE          2
+               CACHE                    0 (counter: 0)
+               STORE_FAST_STORE_FAST   52 (key, attr)
+               LOAD_FAST_BORROW         3 (key)
+               LOAD_GLOBAL              3 (_check_int + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_GLOBAL              5 (getattr + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 20 (e, attr)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 50 (key, uncapped)
+               LOAD_CONST               0 (('uncapped',))
+               CALL_KW                  3
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               MAP_ADD                  2
+               JUMP_BACKWARD           30 (to L2)
+               CACHE                    0 (counter: 0)
+       L3:     END_FOR
+               POP_ITER
+       L4:     STORE_FAST               5 (values)
+               STORE_FAST               3 (key)
+               STORE_FAST               4 (attr)
+
+  33           LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR                7 (data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               1 ('Economy')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               6 (d)
+
+  34           LOAD_FAST_BORROW         6 (d)
+               LOAD_ATTR                9 (update + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         5 (values)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  35           LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR               11 (set_data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               1 ('Economy')
+               LOAD_FAST_BORROW         6 (d)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+               LOAD_CONST               2 (None)
+               RETURN_VALUE
+
+  --   L5:     SWAP                     2
+               POP_TOP
+
+  32           SWAP                     3
+               STORE_FAST               4 (attr)
+               STORE_FAST               3 (key)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L5 [3]
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:37
+ 37           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('attr')
+              LOAD_CONST               4 ('str')
+              LOAD_CONST               5 ('value')
+              LOAD_CONST               6 ('int')
+              LOAD_CONST               7 ('uncapped')
+              LOAD_CONST               8 ('bool')
+              LOAD_CONST               9 ('return')
+              LOAD_CONST              10 ('None')
+              BUILD_MAP                5
+              RETURN_VALUE
+
+### set_economy_value @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:37
+  37           RESUME                   0
+
+  38           LOAD_GLOBAL              0 (_ECONOMY_KEYS)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               GET_ITER
+               LOAD_FAST_AND_CLEAR      4 (k)
+               LOAD_FAST_AND_CLEAR      5 (a)
+               SWAP                     3
+       L1:     BUILD_MAP                0
+               SWAP                     2
+       L2:     FOR_ITER                 7 (to L3)
+               CACHE                    0 (counter: 0)
+               UNPACK_SEQUENCE          2
+               CACHE                    0 (counter: 0)
+               STORE_FAST_STORE_FAST   69 (k, a)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 84 (a, k)
+               MAP_ADD                  2
+               JUMP_BACKWARD            9 (to L2)
+               CACHE                    0 (counter: 0)
+       L3:     END_FOR
+               POP_ITER
+       L4:     STORE_FAST               6 (keys)
+               STORE_FAST               4 (k)
+               STORE_FAST               5 (a)
+
+  39           LOAD_FAST_BORROW_LOAD_FAST_BORROW 22 (attr, keys)
+               CONTAINS_OP              1 (not in)
+               CACHE                    0 (counter: 0)
+               POP_JUMP_IF_FALSE       16 (to L5)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+  40           LOAD_GLOBAL              3 (ValueError + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST               0 ('unknown economy field ')
+               LOAD_FAST_BORROW         1 (attr)
+               CONVERT_VALUE            2 (repr)
+               FORMAT_SIMPLE
+               BUILD_STRING             2
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               RAISE_VARARGS            1
+
+  41   L5:     LOAD_GLOBAL              5 (_check_int + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 38 (value, keys)
+               LOAD_FAST_BORROW         1 (attr)
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         3 (uncapped)
+               LOAD_CONST               1 (('uncapped',))
+               CALL_KW                  3
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  42           LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR                7 (data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               2 ('Economy')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               7 (d)
+
+  43           LOAD_FAST_BORROW_LOAD_FAST_BORROW 39 (value, d)
+               LOAD_FAST_BORROW_LOAD_FAST_BORROW 97 (keys, attr)
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_SUBSCR
+               CACHE                    0 (counter: 0)
+
+  44           LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR                9 (set_data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               2 ('Economy')
+               LOAD_FAST_BORROW         7 (d)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+               LOAD_CONST               3 (None)
+               RETURN_VALUE
+
+  --   L6:     SWAP                     2
+               POP_TOP
+
+  38           SWAP                     3
+               STORE_FAST               5 (a)
+               STORE_FAST               4 (k)
+               RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L6 [3]
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:46
+ 46           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('int')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+### get_xp @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:46
+ 46           RESUME                   0
+
+ 47           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                1 (data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               0 ('Experience')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               0 ('Experience')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:49
+ 49           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('xp')
+              LOAD_CONST               4 ('int')
+              LOAD_CONST               5 ('uncapped')
+              LOAD_CONST               6 ('bool')
+              LOAD_CONST               7 ('return')
+              LOAD_CONST               8 ('None')
+              BUILD_MAP                4
+              RETURN_VALUE
+
+### set_xp @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:49
+ 49           RESUME                   0
+
+ 50           LOAD_GLOBAL              1 (_check_int + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (xp)
+              LOAD_CONST               0 ('Experience')
+              LOAD_FAST_BORROW         2 (uncapped)
+              LOAD_CONST               1 (('uncapped',))
+              CALL_KW                  3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 51           LOAD_FAST_BORROW         2 (uncapped)
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        31 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         1 (xp)
+              LOAD_GLOBAL              2 (XP_LIMIT)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              COMPARE_OP             188 (bool(>=))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       20 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 52           LOAD_GLOBAL              5 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               2 ('Experience must be below ')
+              LOAD_GLOBAL              2 (XP_LIMIT)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              FORMAT_SIMPLE
+              LOAD_CONST               3 (' (enable UNLIMITED to bypass)')
+              BUILD_STRING             3
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 53   L1:     LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                7 (data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               0 ('Experience')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               3 (d)
+
+ 54           LOAD_FAST_BORROW_LOAD_FAST_BORROW 19 (xp, d)
+              LOAD_CONST               0 ('Experience')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 55           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                9 (set_data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               0 ('Experience')
+              LOAD_FAST_BORROW         3 (d)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:57
+ 57           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('int | None')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+### get_level @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:57
+ 57           RESUME                   0
+
+ 58           LOAD_GLOBAL              1 (get_xp + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (p)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               1 (xp)
+
+ 59           LOAD_GLOBAL              3 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (xp)
+              LOAD_GLOBAL              4 (bool)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        46 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_GLOBAL              3 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (xp)
+              LOAD_GLOBAL              6 (int)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_FALSE       24 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_SMALL_INT           0
+              LOAD_FAST                1 (xp)
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE       14 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_GLOBAL              8 (XP_LIMIT)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              COMPARE_OP              18 (bool(<))
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_TRUE         7 (to L3)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              NOP
+
+ 60           LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 59   L1:     POP_TOP
+
+ 60   L2:     LOAD_CONST               1 (None)
+              RETURN_VALUE
+
+ 61   L3:     LOAD_GLOBAL             11 (level_for_xp + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (xp)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:63
+ 63           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('list[str]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+### get_unlocks @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:63
+ 63           RESUME                   0
+
+ 64           LOAD_GLOBAL              1 (list + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                3 (data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               0 ('VendOS')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               1 ('UploadedItems')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:66
+ 66           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('ids')
+              LOAD_CONST               4 ('list[str]')
+              LOAD_CONST               5 ('return')
+              LOAD_CONST               6 ('None')
+              BUILD_MAP                3
+              RETURN_VALUE
+
+### set_unlocks @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:66
+ 66           RESUME                   0
+
+ 67           LOAD_GLOBAL              1 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (ids)
+              LOAD_GLOBAL              2 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              4 (bytes)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_TUPLE              2
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        29 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_GLOBAL              1 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (ids)
+              LOAD_GLOBAL              6 (list)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              8 (tuple)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_TUPLE              2
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        12 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 68   L1:     LOAD_GLOBAL             11 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               0 ('unlock ids must be a list of strings')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 69   L2:     LOAD_FAST_BORROW         1 (ids)
+              GET_ITER
+      L3:     FOR_ITER                44 (to L5)
+              CACHE                    0 (counter: 0)
+              STORE_FAST               2 (i)
+
+ 70           LOAD_GLOBAL              1 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         2 (i)
+              LOAD_GLOBAL              2 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_FALSE       11 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         2 (i)
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_FALSE        3 (to L4)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              JUMP_BACKWARD           35 (to L3)
+              CACHE                    0 (counter: 0)
+
+ 71   L4:     LOAD_GLOBAL             11 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               1 ('unlock ids must be non-empty strings')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 69   L5:     END_FOR
+              POP_ITER
+
+ 72           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR               13 (data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               2 ('VendOS')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               3 (d)
+
+ 73           LOAD_GLOBAL              7 (list + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL             14 (dict)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR               17 (fromkeys + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         1 (ids)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_FAST_BORROW         3 (d)
+              LOAD_CONST               3 ('UploadedItems')
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 74           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR               19 (set_data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               2 ('VendOS')
+              LOAD_FAST_BORROW         3 (d)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:76
+ 76           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('return')
+              LOAD_CONST               4 ('dict[str, int]')
+              BUILD_MAP                2
+              RETURN_VALUE
+
+### get_flags @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:76
+ 76           RESUME                   0
+
+ 77           LOAD_GLOBAL              1 (dict + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                3 (data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               0 ('Flags')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               0 ('Flags')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:79
+ 79           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('key')
+              LOAD_CONST               4 ('str')
+              LOAD_CONST               5 ('value')
+              LOAD_CONST               6 ('int')
+              LOAD_CONST               7 ('uncapped')
+              LOAD_CONST               8 ('bool')
+              LOAD_CONST               9 ('return')
+              LOAD_CONST              10 ('None')
+              BUILD_MAP                5
+              RETURN_VALUE
+
+### set_flag @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:79
+ 79           RESUME                   0
+
+ 80           LOAD_GLOBAL              1 (isinstance + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         1 (key)
+              LOAD_GLOBAL              2 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_FALSE        9 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_FAST_BORROW         1 (key)
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        12 (to L2)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 81   L1:     LOAD_GLOBAL              5 (ValueError + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               0 ('flag key must be a non-empty string')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RAISE_VARARGS            1
+
+ 82   L2:     LOAD_GLOBAL              7 (_check_int + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 33 (value, key)
+              LOAD_FAST_BORROW         3 (uncapped)
+              LOAD_CONST               1 (('uncapped',))
+              CALL_KW                  3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+
+ 83           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR                9 (data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               2 ('Flags')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               4 (d)
+
+ 84           LOAD_FAST_BORROW_LOAD_FAST_BORROW 36 (value, d)
+              LOAD_CONST               2 ('Flags')
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_FAST_BORROW         1 (key)
+              STORE_SUBSCR
+              CACHE                    0 (counter: 0)
+
+ 85           LOAD_FAST_BORROW         0 (p)
+              LOAD_ATTR               11 (set_data + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               2 ('Flags')
+              LOAD_FAST_BORROW         4 (d)
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               3 (None)
+              RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:88
+ 88           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('p')
+              LOAD_CONST               2 ('Profile')
+              LOAD_CONST               3 ('price')
+              LOAD_CONST               4 ('int')
+              LOAD_CONST               5 ('return')
+              LOAD_CONST               4 ('int')
+              BUILD_MAP                3
+              RETURN_VALUE
+
+### set_all_shop_prices @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/fields.py:88
+ 88            RESUME                   0
+
+ 89            LOAD_GLOBAL              1 (_check_int + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW         1 (price)
+               LOAD_CONST               0 ('Shop price')
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+ 90            LOAD_CONST               1 ('Stores')
+               LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR                3 (names + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               CONTAINS_OP              1 (not in)
+               CACHE                    0 (counter: 0)
+               POP_JUMP_IF_FALSE        3 (to L1)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+ 91            LOAD_SMALL_INT           0
+               RETURN_VALUE
+
+ 92    L1:     LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR                5 (data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               1 ('Stores')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               2 (d)
+
+ 93            LOAD_GLOBAL              7 (isinstance + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW         2 (d)
+               LOAD_GLOBAL              8 (dict)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_FALSE       18 (to L2)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               LOAD_FAST_BORROW         2 (d)
+               LOAD_ATTR               11 (get + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               2 ('storeStates')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               JUMP_FORWARD             1 (to L3)
+       L2:     LOAD_CONST               3 (None)
+       L3:     STORE_FAST               3 (states)
+
+ 94            LOAD_GLOBAL              7 (isinstance + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW         3 (states)
+               LOAD_GLOBAL              8 (dict)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE         3 (to L4)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+ 95            LOAD_SMALL_INT           0
+               RETURN_VALUE
+
+ 96    L4:     LOAD_SMALL_INT           0
+               STORE_FAST               4 (count)
+
+ 97            LOAD_FAST_BORROW         3 (states)
+               LOAD_ATTR               13 (values + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               GET_ITER
+       L5:     FOR_ITER               128 (to L12)
+               CACHE                    0 (counter: 0)
+               STORE_FAST               5 (st)
+
+ 98            LOAD_GLOBAL              7 (isinstance + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW         5 (st)
+               LOAD_GLOBAL              8 (dict)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE         3 (to L6)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               JUMP_BACKWARD           27 (to L5)
+               CACHE                    0 (counter: 0)
+       L6:     LOAD_GLOBAL              7 (isinstance + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW         5 (st)
+               LOAD_ATTR               11 (get + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               4 ('boxes')
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               LOAD_GLOBAL             14 (list)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE         3 (to L7)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               JUMP_BACKWARD           66 (to L5)
+               CACHE                    0 (counter: 0)
+
+ 99    L7:     LOAD_FAST_BORROW         5 (st)
+               LOAD_CONST               4 ('boxes')
+               BINARY_OP               26 ([])
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               GET_ITER
+       L8:     FOR_ITER                49 (to L11)
+               CACHE                    0 (counter: 0)
+               STORE_FAST               6 (box)
+
+100            LOAD_GLOBAL              7 (isinstance + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_FAST_BORROW         6 (box)
+               LOAD_GLOBAL              8 (dict)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_TRUE         3 (to L9)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               JUMP_BACKWARD           27 (to L8)
+               CACHE                    0 (counter: 0)
+       L9:     LOAD_CONST               5 ('price')
+               LOAD_FAST_BORROW         6 (box)
+               CONTAINS_OP              0 (in)
+               CACHE                    0 (counter: 0)
+               POP_JUMP_IF_TRUE         3 (to L10)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               JUMP_BACKWARD           36 (to L8)
+               CACHE                    0 (counter: 0)
+
+101   L10:     LOAD_FAST_BORROW_LOAD_FAST_BORROW 22 (price, box)
+               LOAD_CONST               5 ('price')
+               STORE_SUBSCR
+               CACHE                    0 (counter: 0)
+
+102            LOAD_FAST_BORROW         4 (count)
+               LOAD_SMALL_INT           1
+               BINARY_OP               13 (+=)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               STORE_FAST               4 (count)
+               JUMP_BACKWARD           51 (to L8)
+               CACHE                    0 (counter: 0)
+
+ 99   L11:     END_FOR
+               POP_ITER
+               JUMP_BACKWARD          130 (to L5)
+               CACHE                    0 (counter: 0)
+
+ 97   L12:     END_FOR
+               POP_ITER
+
+103            LOAD_FAST_BORROW         0 (p)
+               LOAD_ATTR               17 (set_data + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               1 ('Stores')
+               LOAD_FAST_BORROW         2 (d)
+               CALL                     2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+104            LOAD_FAST_BORROW         4 (count)
+               RETURN_VALUE

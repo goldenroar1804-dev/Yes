@@ -1,0 +1,982 @@
+
+### <module> @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py:1
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('Path',))
+              IMPORT_NAME              0 (pathlib)
+              IMPORT_FROM              1 (Path)
+              STORE_NAME               1 (Path)
+              POP_TOP
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('BoxLayout',))
+              IMPORT_NAME              2 (kivy.uix.boxlayout)
+              IMPORT_FROM              3 (BoxLayout)
+              STORE_NAME               3 (BoxLayout)
+              POP_TOP
+
+  3           LOAD_SMALL_INT           0
+              LOAD_CONST               3 (('ScrollView',))
+              IMPORT_NAME              4 (kivy.uix.scrollview)
+              IMPORT_FROM              5 (ScrollView)
+              STORE_NAME               5 (ScrollView)
+              POP_TOP
+
+  4           LOAD_SMALL_INT           0
+              LOAD_CONST               4 (('Label',))
+              IMPORT_NAME              6 (kivy.uix.label)
+              IMPORT_FROM              7 (Label)
+              STORE_NAME               7 (Label)
+              POP_TOP
+
+  5           LOAD_SMALL_INT           0
+              LOAD_CONST               5 (('Button',))
+              IMPORT_NAME              8 (kivy.uix.button)
+              IMPORT_FROM              9 (Button)
+              STORE_NAME               9 (Button)
+              POP_TOP
+
+  6           LOAD_SMALL_INT           0
+              LOAD_CONST               6 (('Popup',))
+              IMPORT_NAME             10 (kivy.uix.popup)
+              IMPORT_FROM             11 (Popup)
+              STORE_NAME              11 (Popup)
+              POP_TOP
+
+  8           LOAD_NAME                1 (Path)
+              PUSH_NULL
+              LOAD_CONST               7 ('/sdcard/Download/H3VR2SaveEditor_Backups/.seen_help')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_NAME              12 (FLAG_FILE)
+
+ 11           LOAD_CONST               8 ("[b][color=ff851f]1. CLOSE H3VR2 FIRST[/color][/b]\nAlways quit H3VR2 completely before saving, or the running game will overwrite your edits.\n\n[b][color=ff851f]2. SHIZUKU / BYTEZUKU (or GRANT STORAGE) ACCESS[/color][/b]\nTap SHIZUKU / BYTEZUKU (or GRANT STORAGE) and allow All Files Access. If Quest OS blocks /Android/data/, copy Profile0 or Profile1 into Download/H3VR2_Saves/, edit it, and copy it back.\n\n[b][color=ff851f]3. USE 'MAX SAFE' FOR GAMEPLAY[/color][/b]\nH3VR2 uses Unity 32-bit integers: max safe resources = 2,147,483,647 and max safe XP = 536,870,911. Values higher than this (HUGE 10^38) may wrap negative or fail to load.\n\n[b][color=ff851f]4. AUTOMATIC BACKUPS[/color][/b]\nEvery save creates a backup in Download/H3VR2SaveEditor_Backups/. You can restore any backup anytime in the FLAGS & BACKUPS tab.\n\n[b][color=ff851f]5. ONE-TAP OP BUILDS[/color][/b]\nOpen the OP BUILDS tab to generate the Explosive Kit, Heavy Kit, or Cursed Kit directly into your storage grid, then tap SAVE TO DEVICE.")
+
+ 10           STORE_NAME              13 (HELP_TEXT)
+
+ 23           LOAD_CONST              13 ((True,))
+              LOAD_CONST               9 (<code object __annotate__ at 0x7fd6382d0630, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 23>)
+              MAKE_FUNCTION
+              LOAD_CONST              10 (<code object open_help_popup at 0x55886347a970, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 23>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME              14 (open_help_popup)
+
+ 42           LOAD_CONST              11 (<code object maybe_show_first_run_help at 0x7fd6382e2170, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 42>)
+              MAKE_FUNCTION
+              STORE_NAME              15 (maybe_show_first_run_help)
+              LOAD_CONST              12 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd6382d0630, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 23>:
+ 23           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('mark_seen')
+              LOAD_GLOBAL              0 (bool)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_MAP                1
+              RETURN_VALUE
+
+Disassembly of <code object open_help_popup at 0x55886347a970, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 23>:
+  23           RESUME                   0
+
+  24           LOAD_FAST_BORROW         0 (mark_seen)
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_FALSE       58 (to L2)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+  25           NOP
+
+  26   L1:     LOAD_GLOBAL              0 (FLAG_FILE)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_ATTR                2 (parent)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_ATTR                5 (mkdir + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               0 (True)
+               LOAD_CONST               0 (True)
+               LOAD_CONST               1 (('parents', 'exist_ok'))
+               CALL_KW                  2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  27           LOAD_GLOBAL              0 (FLAG_FILE)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_ATTR                7 (write_text + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               2 ('1')
+               LOAD_CONST               3 ('utf-8')
+               LOAD_CONST               4 (('encoding',))
+               CALL_KW                  2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  30   L2:     LOAD_GLOBAL             11 (BoxLayout + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST               5 ('vertical')
+               LOAD_SMALL_INT          12
+               LOAD_SMALL_INT          10
+               LOAD_CONST               6 (('orientation', 'padding', 'spacing'))
+               CALL_KW                  3
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               1 (box)
+
+  31           LOAD_GLOBAL             13 (ScrollView + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               2 (sc)
+
+  32           LOAD_GLOBAL             15 (Label + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_GLOBAL             16 (HELP_TEXT)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST               0 (True)
+               LOAD_CONST               7 ('12sp')
+               LOAD_CONST               8 ('left')
+               LOAD_CONST               9 ('top')
+               LOAD_CONST              10 (None)
+               LOAD_CONST              11 (('text', 'markup', 'font_size', 'halign', 'valign', 'size_hint_y'))
+               CALL_KW                  6
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               3 (lbl)
+
+  33           LOAD_FAST_BORROW         3 (lbl)
+               LOAD_ATTR               19 (bind + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST              12 (<code object <lambda> at 0x7fd6382d0730, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 33>)
+               MAKE_FUNCTION
+               LOAD_CONST              13 (<code object <lambda> at 0x7fd6382f9460, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 33>)
+               MAKE_FUNCTION
+               LOAD_CONST              14 (('width', 'texture_size'))
+               CALL_KW                  2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  34           LOAD_FAST_BORROW         2 (sc)
+               LOAD_ATTR               21 (add_widget + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         3 (lbl)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  35           LOAD_FAST_BORROW         1 (box)
+               LOAD_ATTR               21 (add_widget + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         2 (sc)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  36           LOAD_GLOBAL             23 (Button + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST              15 ('GOT IT - START EDITING')
+               LOAD_CONST              10 (None)
+               LOAD_SMALL_INT          44
+               LOAD_CONST              16 ('')
+               LOAD_CONST              21 ((0.14, 0.58, 0.34, 1))
+               LOAD_CONST               0 (True)
+               LOAD_CONST              17 (('text', 'size_hint_y', 'height', 'background_normal', 'background_color', 'bold'))
+               CALL_KW                  6
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               4 (btn)
+
+  37           LOAD_GLOBAL             25 (Popup + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST              18 ('H3VR2 SAVE EDITOR // QUICK GUIDE')
+               LOAD_FAST_BORROW         1 (box)
+               LOAD_CONST              22 ((0.86, 0.84))
+               LOAD_CONST               0 (True)
+               LOAD_CONST              19 (('title', 'content', 'size_hint', 'auto_dismiss'))
+               CALL_KW                  4
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               5 (pop)
+
+  38           LOAD_FAST_BORROW         4 (btn)
+               LOAD_ATTR               19 (bind + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         5 (pop)
+               LOAD_ATTR               26 (dismiss)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST              20 (('on_press',))
+               CALL_KW                  1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  39           LOAD_FAST_BORROW         1 (box)
+               LOAD_ATTR               21 (add_widget + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         4 (btn)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  40           LOAD_FAST_BORROW         5 (pop)
+               LOAD_ATTR               29 (open + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+               LOAD_CONST              10 (None)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  28           LOAD_GLOBAL              8 (Exception)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        4 (to L5)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               POP_TOP
+
+  29   L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 208 (to L2)
+
+  28   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object <lambda> at 0x7fd6382d0730, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 33>:
+ 33           RESUME                   0
+              LOAD_GLOBAL              1 (setattr + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (i)
+              LOAD_CONST               0 ('text_size')
+              LOAD_FAST_BORROW         1 (w)
+              LOAD_SMALL_INT          16
+              BINARY_OP               10 (-)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               1 (None)
+              BUILD_TUPLE              2
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7fd6382f9460, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 33>:
+ 33           RESUME                   0
+              LOAD_GLOBAL              1 (setattr + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (i)
+              LOAD_CONST               0 ('height')
+              LOAD_FAST_BORROW         1 (ts)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_SMALL_INT          12
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RETURN_VALUE
+
+Disassembly of <code object maybe_show_first_run_help at 0x7fd6382e2170, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 42>:
+ 42           RESUME                   0
+
+ 43           LOAD_GLOBAL              0 (FLAG_FILE)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                3 (exists + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        15 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 44           LOAD_GLOBAL              5 (open_help_popup + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               0 (True)
+              LOAD_CONST               1 (('mark_seen',))
+              CALL_KW                  1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+ 43   L1:     LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py:23
+ 23           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('mark_seen')
+              LOAD_GLOBAL              0 (bool)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_MAP                1
+              RETURN_VALUE
+
+### open_help_popup @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py:23
+  23           RESUME                   0
+
+  24           LOAD_FAST_BORROW         0 (mark_seen)
+               TO_BOOL
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               POP_JUMP_IF_FALSE       58 (to L2)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+
+  25           NOP
+
+  26   L1:     LOAD_GLOBAL              0 (FLAG_FILE)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_ATTR                2 (parent)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_ATTR                5 (mkdir + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               0 (True)
+               LOAD_CONST               0 (True)
+               LOAD_CONST               1 (('parents', 'exist_ok'))
+               CALL_KW                  2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  27           LOAD_GLOBAL              0 (FLAG_FILE)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_ATTR                7 (write_text + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST               2 ('1')
+               LOAD_CONST               3 ('utf-8')
+               LOAD_CONST               4 (('encoding',))
+               CALL_KW                  2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  30   L2:     LOAD_GLOBAL             11 (BoxLayout + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST               5 ('vertical')
+               LOAD_SMALL_INT          12
+               LOAD_SMALL_INT          10
+               LOAD_CONST               6 (('orientation', 'padding', 'spacing'))
+               CALL_KW                  3
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               1 (box)
+
+  31           LOAD_GLOBAL             13 (ScrollView + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               2 (sc)
+
+  32           LOAD_GLOBAL             15 (Label + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_GLOBAL             16 (HELP_TEXT)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST               0 (True)
+               LOAD_CONST               7 ('12sp')
+               LOAD_CONST               8 ('left')
+               LOAD_CONST               9 ('top')
+               LOAD_CONST              10 (None)
+               LOAD_CONST              11 (('text', 'markup', 'font_size', 'halign', 'valign', 'size_hint_y'))
+               CALL_KW                  6
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               3 (lbl)
+
+  33           LOAD_FAST_BORROW         3 (lbl)
+               LOAD_ATTR               19 (bind + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST              12 (<code object <lambda> at 0x7fd6382d0730, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 33>)
+               MAKE_FUNCTION
+               LOAD_CONST              13 (<code object <lambda> at 0x7fd6382f9460, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 33>)
+               MAKE_FUNCTION
+               LOAD_CONST              14 (('width', 'texture_size'))
+               CALL_KW                  2
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  34           LOAD_FAST_BORROW         2 (sc)
+               LOAD_ATTR               21 (add_widget + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         3 (lbl)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  35           LOAD_FAST_BORROW         1 (box)
+               LOAD_ATTR               21 (add_widget + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         2 (sc)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  36           LOAD_GLOBAL             23 (Button + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST              15 ('GOT IT - START EDITING')
+               LOAD_CONST              10 (None)
+               LOAD_SMALL_INT          44
+               LOAD_CONST              16 ('')
+               LOAD_CONST              21 ((0.14, 0.58, 0.34, 1))
+               LOAD_CONST               0 (True)
+               LOAD_CONST              17 (('text', 'size_hint_y', 'height', 'background_normal', 'background_color', 'bold'))
+               CALL_KW                  6
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               4 (btn)
+
+  37           LOAD_GLOBAL             25 (Popup + NULL)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               LOAD_CONST              18 ('H3VR2 SAVE EDITOR // QUICK GUIDE')
+               LOAD_FAST_BORROW         1 (box)
+               LOAD_CONST              22 ((0.86, 0.84))
+               LOAD_CONST               0 (True)
+               LOAD_CONST              19 (('title', 'content', 'size_hint', 'auto_dismiss'))
+               CALL_KW                  4
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               STORE_FAST               5 (pop)
+
+  38           LOAD_FAST_BORROW         4 (btn)
+               LOAD_ATTR               19 (bind + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         5 (pop)
+               LOAD_ATTR               26 (dismiss)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_CONST              20 (('on_press',))
+               CALL_KW                  1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  39           LOAD_FAST_BORROW         1 (box)
+               LOAD_ATTR               21 (add_widget + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               LOAD_FAST_BORROW         4 (btn)
+               CALL                     1
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+
+  40           LOAD_FAST_BORROW         5 (pop)
+               LOAD_ATTR               29 (open + NULL|self)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (version: 0)
+               CACHE                    0
+               CACHE                    0 (keys_version: 0)
+               CACHE                    0
+               CACHE                    0 (descr: 0)
+               CACHE                    0
+               CACHE                    0
+               CACHE                    0
+               CALL                     0
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (func_version: 0)
+               CACHE                    0
+               POP_TOP
+               LOAD_CONST              10 (None)
+               RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+  28           LOAD_GLOBAL              8 (Exception)
+               CACHE                    0 (counter: 0)
+               CACHE                    0 (index: 0)
+               CACHE                    0 (module_keys_version: 0)
+               CACHE                    0 (builtin_keys_version: 0)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        4 (to L5)
+               CACHE                    0 (counter: 0)
+               NOT_TAKEN
+               POP_TOP
+
+  29   L4:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 208 (to L2)
+
+  28   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti
+
+Disassembly of <code object <lambda> at 0x7fd6382d0730, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 33>:
+ 33           RESUME                   0
+              LOAD_GLOBAL              1 (setattr + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (i)
+              LOAD_CONST               0 ('text_size')
+              LOAD_FAST_BORROW         1 (w)
+              LOAD_SMALL_INT          16
+              BINARY_OP               10 (-)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               1 (None)
+              BUILD_TUPLE              2
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7fd6382f9460, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py", line 33>:
+ 33           RESUME                   0
+              LOAD_GLOBAL              1 (setattr + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (i)
+              LOAD_CONST               0 ('height')
+              LOAD_FAST_BORROW         1 (ts)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_SMALL_INT          12
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RETURN_VALUE
+
+### open_help_popup.<locals>.<lambda> @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py:33
+ 33           RESUME                   0
+              LOAD_GLOBAL              1 (setattr + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (i)
+              LOAD_CONST               0 ('text_size')
+              LOAD_FAST_BORROW         1 (w)
+              LOAD_SMALL_INT          16
+              BINARY_OP               10 (-)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               1 (None)
+              BUILD_TUPLE              2
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RETURN_VALUE
+
+### open_help_popup.<locals>.<lambda> @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py:33
+ 33           RESUME                   0
+              LOAD_GLOBAL              1 (setattr + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_FAST_BORROW         0 (i)
+              LOAD_CONST               0 ('height')
+              LOAD_FAST_BORROW         1 (ts)
+              LOAD_SMALL_INT           1
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_SMALL_INT          12
+              BINARY_OP                0 (+)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              RETURN_VALUE
+
+### maybe_show_first_run_help @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/help_dialog.py:42
+ 42           RESUME                   0
+
+ 43           LOAD_GLOBAL              0 (FLAG_FILE)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_ATTR                3 (exists + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              TO_BOOL
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              POP_JUMP_IF_TRUE        15 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+
+ 44           LOAD_GLOBAL              5 (open_help_popup + NULL)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               0 (True)
+              LOAD_CONST               1 (('mark_seen',))
+              CALL_KW                  1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+ 43   L1:     LOAD_CONST               2 (None)
+              RETURN_VALUE

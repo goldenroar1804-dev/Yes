@@ -1,0 +1,201 @@
+{
+  "pythonVersion": "3.14.11 (main, Dec  9 2026, 00:29:10) [GCC 15.2.0]",
+  "pycdc": "pycdc",
+  "moduleCount": 24,
+  "successful": 24,
+  "parseable": 24,
+  "modules": [
+    {
+      "module": "h3vr2save/__init__.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/__main__.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/app.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "recovery/pyc/h3vr2save/app.pyc: WARNING: decompilation incomplete (Python 3.14)\n",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/backups/__init__.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/backups/copier.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/backups/store.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "recovery/pyc/h3vr2save/backups/store.pyc: WARNING: decompilation incomplete (Python 3.14)\n",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/catalog.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/devices/__init__.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/devices/adb.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "recovery/pyc/h3vr2save/devices/adb.pyc: WARNING: decompilation incomplete (Python 3.14)\n",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/devices/headset.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "recovery/pyc/h3vr2save/devices/headset.pyc: WARNING: decompilation incomplete (Python 3.14)\n",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/levels.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/model/__init__.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/model/errors.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/model/fields.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/model/guards.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/model/inventory.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "recovery/pyc/h3vr2save/model/inventory.pyc: WARNING: decompilation incomplete (Python 3.14)\n",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/model/profile.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "h3vr2save/service.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "help_dialog.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "main.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "op_builds.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "quest_saf.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "shizuku_sync.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    },
+    {
+      "module": "sitecustomize.pyc",
+      "exitCode": 0,
+      "sourceWritten": true,
+      "parsesWithCurrentPython": true,
+      "stderr": "",
+      "parseError": null
+    }
+  ]
+}

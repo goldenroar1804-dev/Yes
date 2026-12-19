@@ -1,0 +1,60 @@
+
+### <module> @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/sitecustomize.py:1
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('join', 'dirname'))
+              IMPORT_NAME              0 (os.path)
+              IMPORT_FROM              1 (join)
+              STORE_NAME               1 (join)
+              IMPORT_FROM              2 (dirname)
+              STORE_NAME               2 (dirname)
+              POP_TOP
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (None)
+              IMPORT_NAME              3 (sys)
+              STORE_NAME               3 (sys)
+
+  3           LOAD_NAME                3 (sys)
+              LOAD_ATTR                8 (path)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_ATTR               11 (append + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_NAME                1 (join)
+              PUSH_NULL
+              LOAD_NAME                2 (dirname)
+              PUSH_NULL
+              LOAD_NAME                6 (__file__)
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              LOAD_CONST               3 ('_applibs')
+              CALL                     2
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              POP_TOP
+              LOAD_CONST               2 (None)
+              RETURN_VALUE

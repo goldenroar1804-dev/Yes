@@ -1,0 +1,152 @@
+import json
+from pathlib import Path
+from kivy.utils import platform
+STATE_FILE = Path('/sdcard/Download/H3VR2SaveEditor_Backups/.saf_uri.json')
+CACHE_ROOT = Path('/sdcard/Download/.h3vr2_saf_cache')
+INITIAL_DOC_ID = 'primary:Android/data/com.rustltd.h3vr2/files/SaveData'
+REQ_CODE = 4242
+
+def get_saved_uri() -> str | None:
+    try:
+        if STATE_FILE.exists():
+            return json.loads(STATE_FILE.read_text(encoding='utf-8')).get('uri')
+    except Exception:
+        pass
+
+def _save_uri(uri_str: str):
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    STATE_FILE.write_text(json.dumps({'uri': uri_str}), encoding='utf-8')
+
+def launch_quest_folder_picker(on_picked):
+    if platform != 'android':
+        return False
+    from jnius import autoclass
+    from android import activity
+    Intent = autoclass('android.content.Intent')
+    DocumentsContract = autoclass('android.provider.DocumentsContract')
+    PA = autoclass('org.kivy.android.PythonActivity')
+    def _on_result(req, res, data):
+        if req != REQ_CODE:
+            return
+        activity.unbind(on_activity_result=_on_result)
+        if res == -1 and data is not None:
+            uri = data.getData()
+            if uri is not None:
+                flags = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                PA.mActivity.getContentResolver().takePersistableUriPermission(uri, flags)
+                _save_uri(uri.toString())
+                on_picked(uri.toString())
+
+    activity.bind(on_activity_result=_on_result)
+    intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+    try:
+        hint = DocumentsContract.buildDocumentUri('com.android.externalstorage.documents', INITIAL_DOC_ID)
+        intent.putExtra('android.provider.extra.INITIAL_URI', hint)
+    except Exception:
+        pass
+    PA.mActivity.startActivityForResult(intent, REQ_CODE)
+    return True
+
+def _list_children(cr, tree_uri, parent_doc_id):
+    from jnius import autoclass
+    DC = autoclass('android.provider.DocumentsContract')
+    children_uri = DC.buildChildDocumentsUriUsingTree(tree_uri, parent_doc_id)
+    cols = ['document_id', '_display_name', 'mime_type']
+    cur = cr.query(children_uri, cols, None, None, None)
+    out = []
+    if cur is not None:
+        while cur.moveToNext():
+            out.append((cur.getString(0), cur.getString(1), cur.getString(2)))
+        cur.close()
+    return out
+
+def _find_profile_docs(cr, tree_uri, doc_id, name_hint='', depth=0):
+    if depth > 4:
+        return {}
+    kids = _list_children(cr, tree_uri, doc_id)
+    found = {}
+    for cid, cname, cmime in kids:
+        if cname == 'footlong.base' and cmime == 'vnd.android.document/directory':
+            slot = name_hint if name_hint.startswith('Profile') else 'Profile0'
+            found[slot] = cid
+        elif cmime == 'vnd.android.document/directory':
+            found.update(_find_profile_docs(cr, tree_uri, cid, cname, depth + 1))
+    return found
+
+def pull_saf_to_cache() -> tuple[Path | None, str]:
+    uri_str = get_saved_uri()
+    if not uri_str or platform != 'android':
+        return (None, 'No SAF folder selected yet')
+    try:
+        from jnius import autoclass
+        Uri = autoclass('android.net.Uri')
+        DC = autoclass('android.provider.DocumentsContract')
+        PA = autoclass('org.kivy.android.PythonActivity')
+        cr = PA.mActivity.getContentResolver()
+        tree_uri = Uri.parse(uri_str)
+        root_id = DC.getTreeDocumentId(tree_uri)
+        bases = _find_profile_docs(cr, tree_uri, root_id)
+        if not bases:
+            return None, f'SAF connected ({root_id}), but no footlong.base found inside'
+        CACHE_ROOT.mkdir(parents=True, exist_ok=True)
+        total = 0
+        for slot, base_id in bases.items():
+            out_dir = CACHE_ROOT / slot / 'footlong.base'
+            out_dir.mkdir(parents=True, exist_ok=True)
+            for fid, fname, _ in _list_children(cr, tree_uri, base_id):
+                if fname and fname.endswith('.json.gz'):
+                    furi = DC.buildDocumentUriUsingTree(tree_uri, fid)
+                    inp = cr.openInputStream(furi)
+                    data = bytearray()
+                    buf = bytearray(8192)
+                    while True:
+                        n = inp.read(buf)
+                        if n <= 0:
+                            break
+                        data.extend(buf[:n])
+                    inp.close()
+                    (out_dir / fname).write_bytes(bytes(data))
+                    total += 1
+            continue
+        return CACHE_ROOT, f'SAF synced {len(bases)} profile(s) ({total} files)'
+    except Exception as err:
+        return None, f'SAF sync error: {err}'
+
+def push_cache_slot_to_saf(slot: str) -> tuple[bool, str]:
+    uri_str = get_saved_uri()
+    if not uri_str or platform != 'android':
+        return (False, 'No SAF URI')
+    local_base = CACHE_ROOT / slot / 'footlong.base'
+    if not local_base.is_dir():
+        return (False, 'No cached slot')
+    try:
+        from jnius import autoclass
+        Uri = autoclass('android.net.Uri')
+        DC = autoclass('android.provider.DocumentsContract')
+        PA = autoclass('org.kivy.android.PythonActivity')
+        cr = PA.mActivity.getContentResolver()
+        tree_uri = Uri.parse(uri_str)
+        root_id = DC.getTreeDocumentId(tree_uri)
+        bases = _find_profile_docs(cr, tree_uri, root_id)
+        base_id = bases.get(slot)
+        if not base_id:
+            return False, f'{slot}/footlong.base not found in SAF tree'
+        base_uri = DC.buildDocumentUriUsingTree(tree_uri, base_id)
+    except Exception as err:
+        return False, f'SAF write error: {err}'
+    try:
+        existing = {cname: cid for cid, cname, _ in _list_children(cr, tree_uri, base_id)}
+        for fpath in local_base.glob('*.json.gz'):
+            if fpath.name in existing:
+                furi = DC.buildDocumentUriUsingTree(tree_uri, existing[fpath.name])
+            else:
+                furi = DC.createDocument(cr, base_uri, 'application/gzip', fpath.name)
+            out = cr.openOutputStream(furi, 'wt')
+            out.write(fpath.read_bytes())
+            out.flush()
+            out.close()
+        return (True, 'Wrote changes directly to Quest Android/data!')
+    except Exception as err:
+        return False, f'SAF write error: {err}'
+

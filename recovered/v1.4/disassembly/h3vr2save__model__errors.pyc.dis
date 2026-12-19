@@ -1,0 +1,85 @@
+
+### <module> @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/errors.py:1
+  0           RESUME                   0
+
+  1           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               0 (<code object NotWritableError at 0x7fd6382235a0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/errors.py", line 1>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('NotWritableError')
+              LOAD_NAME                0 (Exception)
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_NAME               1 (NotWritableError)
+
+  5           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               2 (<code object ProfileNotFoundError at 0x7fd638220a80, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/errors.py", line 5>)
+              MAKE_FUNCTION
+              LOAD_CONST               3 ('ProfileNotFoundError')
+              LOAD_NAME                0 (Exception)
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_NAME               2 (ProfileNotFoundError)
+              LOAD_CONST               4 (None)
+              RETURN_VALUE
+
+Disassembly of <code object NotWritableError at 0x7fd6382235a0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/errors.py", line 1>:
+  1           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('NotWritableError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT           1
+              STORE_NAME               3 (__firstlineno__)
+
+  2           LOAD_CONST               1 (())
+              STORE_NAME               4 (__static_attributes__)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+Disassembly of <code object ProfileNotFoundError at 0x7fd638220a80, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/errors.py", line 5>:
+  5           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ProfileNotFoundError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT           5
+              STORE_NAME               3 (__firstlineno__)
+
+  6           LOAD_CONST               1 (())
+              STORE_NAME               4 (__static_attributes__)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+### NotWritableError @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/errors.py:1
+  1           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('NotWritableError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT           1
+              STORE_NAME               3 (__firstlineno__)
+
+  2           LOAD_CONST               1 (())
+              STORE_NAME               4 (__static_attributes__)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE
+
+### ProfileNotFoundError @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/h3vr2save/model/errors.py:5
+  5           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ProfileNotFoundError')
+              STORE_NAME               2 (__qualname__)
+              LOAD_SMALL_INT           5
+              STORE_NAME               3 (__firstlineno__)
+
+  6           LOAD_CONST               1 (())
+              STORE_NAME               4 (__static_attributes__)
+              LOAD_CONST               2 (None)
+              RETURN_VALUE

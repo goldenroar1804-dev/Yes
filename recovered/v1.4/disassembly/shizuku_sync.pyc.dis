@@ -1,0 +1,2158 @@
+
+### <module> @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py:1
+  0           RESUME                   0
+
+  1           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('Path',))
+              IMPORT_NAME              0 (pathlib)
+              IMPORT_FROM              1 (Path)
+              STORE_NAME               1 (Path)
+              POP_TOP
+
+  2           LOAD_SMALL_INT           0
+              LOAD_CONST               2 (('platform',))
+              IMPORT_NAME              2 (kivy.utils)
+              IMPORT_FROM              3 (platform)
+              STORE_NAME               3 (platform)
+              POP_TOP
+
+  4           LOAD_CONST               3 ('/sdcard/Android/data/com.rustltd.h3vr2/files/SaveData')
+              STORE_NAME               4 (QUEST_SAVE_DIR)
+
+  5           LOAD_NAME                1 (Path)
+              PUSH_NULL
+              LOAD_CONST               4 ('/sdcard/Download/.h3vr2_shizuku_cache')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_NAME               5 (SHIZUKU_CACHE)
+
+  7           LOAD_CONST               5 (<code object __annotate__ at 0x7fd63828ad30, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 7>)
+              MAKE_FUNCTION
+              LOAD_CONST               6 (<code object shizuku_status at 0x7fd6382ccff0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 7>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME               6 (shizuku_status)
+
+ 20           LOAD_CONST               7 (<code object __annotate__ at 0x7fd638203d30, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 20>)
+              MAKE_FUNCTION
+              LOAD_CONST               8 (<code object request_shizuku_permission at 0x7fd6382d5550, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 20>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME               7 (request_shizuku_permission)
+
+ 34           LOAD_CONST               9 (<code object __annotate__ at 0x7fd6382e1a50, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 34>)
+              MAKE_FUNCTION
+              LOAD_CONST              10 (<code object _run_shizuku_cmd at 0x7fd63826ee20, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 34>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME               8 (_run_shizuku_cmd)
+
+ 41           LOAD_CONST              11 (<code object __annotate__ at 0x7fd6382e0160, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 41>)
+              MAKE_FUNCTION
+              LOAD_CONST              12 (<code object pull_via_shizuku at 0x55886347cec0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 41>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME               9 (pull_via_shizuku)
+
+ 58           LOAD_CONST              13 (<code object __annotate__ at 0x7fd6382e09b0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 58>)
+              MAKE_FUNCTION
+              LOAD_CONST              14 (<code object push_via_shizuku at 0x55886347c360, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 58>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE  16 (annotate)
+              STORE_NAME              10 (push_via_shizuku)
+              LOAD_CONST              15 (None)
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd63828ad30, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 7>:
+  7           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('return')
+              LOAD_GLOBAL              0 (tuple)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              2 (bool)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              2 (bool)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              4 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_TUPLE              3
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BUILD_MAP                1
+              RETURN_VALUE
+
+Disassembly of <code object shizuku_status at 0x7fd6382ccff0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 7>:
+   7            RESUME                   0
+
+   8            LOAD_GLOBAL              0 (platform)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_CONST               0 ('android')
+                COMPARE_OP             119 (bool(!=))
+                CACHE                    0 (counter: 0)
+                POP_JUMP_IF_FALSE        3 (to L1)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+   9            LOAD_CONST               9 ((False, False, 'Not Android'))
+                RETURN_VALUE
+
+  10    L1:     NOP
+
+  11    L2:     LOAD_SMALL_INT           0
+                LOAD_CONST               2 (('autoclass',))
+                IMPORT_NAME              1 (jnius)
+                IMPORT_FROM              2 (autoclass)
+                STORE_FAST               0 (autoclass)
+                POP_TOP
+
+  12            LOAD_FAST_BORROW         0 (autoclass)
+                PUSH_NULL
+                LOAD_CONST               3 ('rikka.shizuku.Shizuku')
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                STORE_FAST               1 (Shizuku)
+
+  13            LOAD_FAST_BORROW         1 (Shizuku)
+                LOAD_ATTR                7 (pingBinder + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_TRUE         3 (to L6)
+                CACHE                    0 (counter: 0)
+        L3:     NOT_TAKEN
+
+  14    L4:     LOAD_CONST              10 ((False, False, 'Shizuku/Bytezuku service not running (start Shizuku app first)'))
+        L5:     RETURN_VALUE
+
+  15    L6:     LOAD_FAST_BORROW         1 (Shizuku)
+                LOAD_ATTR                9 (checkSelfPermission + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                LOAD_SMALL_INT           0
+                COMPARE_OP              72 (==)
+                CACHE                    0 (counter: 0)
+                STORE_FAST               2 (granted)
+
+  16            LOAD_CONST               4 (True)
+                LOAD_FAST_LOAD_FAST     34 (granted, granted)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_FALSE        4 (to L8)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                LOAD_CONST               5 ('Shizuku/Bytezuku READY')
+                BUILD_TUPLE              3
+        L7:     RETURN_VALUE
+        L8:     LOAD_CONST               6 ('Shizuku/Bytezuku running (permission needed)')
+                BUILD_TUPLE              3
+        L9:     RETURN_VALUE
+
+  --   L10:     PUSH_EXC_INFO
+
+  17            LOAD_GLOBAL             10 (Exception)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       19 (to L15)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                STORE_FAST               3 (err)
+
+  18   L11:     LOAD_CONST               1 (False)
+                LOAD_CONST               1 (False)
+                LOAD_CONST               7 ('Shizuku/Bytezuku check error: ')
+                LOAD_FAST                3 (err)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                BUILD_TUPLE              3
+       L12:     SWAP                     2
+       L13:     POP_EXCEPT
+                LOAD_CONST               8 (None)
+                STORE_FAST               3 (err)
+                DELETE_FAST              3 (err)
+                RETURN_VALUE
+
+  --   L14:     LOAD_CONST               8 (None)
+                STORE_FAST               3 (err)
+                DELETE_FAST              3 (err)
+                RERAISE                  1
+
+  17   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L10 [0]
+  L4 to L5 -> L10 [0]
+  L6 to L7 -> L10 [0]
+  L8 to L9 -> L10 [0]
+  L10 to L11 -> L16 [1] lasti
+  L11 to L12 -> L14 [1] lasti
+  L12 to L13 -> L16 [1] lasti
+  L14 to L16 -> L16 [1] lasti
+
+Disassembly of <code object __annotate__ at 0x7fd638203d30, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 20>:
+ 20           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('return')
+              LOAD_GLOBAL              0 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_MAP                1
+              RETURN_VALUE
+
+Disassembly of <code object request_shizuku_permission at 0x7fd6382d5550, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 20>:
+  20            RESUME                   0
+
+  21            LOAD_GLOBAL              1 (shizuku_status + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                UNPACK_SEQUENCE          3
+                CACHE                    0 (counter: 0)
+                STORE_FAST_STORE_FAST    1 (running, granted)
+                STORE_FAST               2 (msg)
+
+  22            LOAD_FAST_BORROW         0 (running)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_TRUE         3 (to L1)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  23            LOAD_FAST_BORROW         2 (msg)
+                RETURN_VALUE
+
+  24    L1:     LOAD_FAST_BORROW         1 (granted)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_FALSE        3 (to L2)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  25            LOAD_CONST               0 ('Shizuku/Bytezuku already granted!')
+                RETURN_VALUE
+
+  26    L2:     NOP
+
+  27    L3:     LOAD_SMALL_INT           0
+                LOAD_CONST               1 (('autoclass',))
+                IMPORT_NAME              1 (jnius)
+                IMPORT_FROM              2 (autoclass)
+                STORE_FAST               3 (autoclass)
+                POP_TOP
+
+  28            LOAD_FAST_BORROW         3 (autoclass)
+                PUSH_NULL
+                LOAD_CONST               2 ('rikka.shizuku.Shizuku')
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                STORE_FAST               4 (Shizuku)
+
+  29            LOAD_FAST_BORROW         4 (Shizuku)
+                LOAD_ATTR                7 (requestPermission + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LOAD_CONST               3 (1001)
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                POP_TOP
+
+  30    L4:     LOAD_CONST               4 ('Requested Shizuku/Bytezuku permission -> Tap Allow, then tap RESCAN SAVES!')
+                RETURN_VALUE
+
+  --    L5:     PUSH_EXC_INFO
+
+  31            LOAD_GLOBAL              8 (Exception)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       16 (to L10)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                STORE_FAST               5 (err)
+
+  32    L6:     LOAD_CONST               5 ('Shizuku/Bytezuku request error: ')
+                LOAD_FAST                5 (err)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+        L7:     SWAP                     2
+        L8:     POP_EXCEPT
+                LOAD_CONST               6 (None)
+                STORE_FAST               5 (err)
+                DELETE_FAST              5 (err)
+                RETURN_VALUE
+
+  --    L9:     LOAD_CONST               6 (None)
+                STORE_FAST               5 (err)
+                DELETE_FAST              5 (err)
+                RERAISE                  1
+
+  31   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L5 [0]
+  L5 to L6 -> L11 [1] lasti
+  L6 to L7 -> L9 [1] lasti
+  L7 to L8 -> L11 [1] lasti
+  L9 to L11 -> L11 [1] lasti
+
+Disassembly of <code object __annotate__ at 0x7fd6382e1a50, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 34>:
+ 34           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('cmd')
+              LOAD_GLOBAL              0 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               2 ('return')
+              LOAD_GLOBAL              2 (tuple)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              4 (int)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              0 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_TUPLE              2
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object _run_shizuku_cmd at 0x7fd63826ee20, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 34>:
+ 34           RESUME                   0
+
+ 35           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('autoclass',))
+              IMPORT_NAME              0 (jnius)
+              IMPORT_FROM              1 (autoclass)
+              STORE_FAST               1 (autoclass)
+              POP_TOP
+
+ 36           LOAD_FAST_BORROW         1 (autoclass)
+              PUSH_NULL
+              LOAD_CONST               2 ('rikka.shizuku.Shizuku')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               2 (Shizuku)
+
+ 37           LOAD_FAST_BORROW         2 (Shizuku)
+              LOAD_ATTR                5 (newProcess + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               3 ('sh')
+              LOAD_CONST               4 ('-c')
+              LOAD_FAST_BORROW         0 (cmd)
+              BUILD_LIST               3
+              LOAD_CONST               5 (None)
+              LOAD_CONST               5 (None)
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               3 (proc)
+
+ 38           LOAD_FAST_BORROW         3 (proc)
+              LOAD_ATTR                7 (waitFor + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               4 (code)
+
+ 39           LOAD_FAST_BORROW         4 (code)
+              LOAD_CONST               6 ('exit=')
+              LOAD_FAST_BORROW         4 (code)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+Disassembly of <code object __annotate__ at 0x7fd6382e0160, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 41>:
+ 41           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('return')
+              LOAD_GLOBAL              0 (tuple)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              2 (Path)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_GLOBAL              4 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_TUPLE              2
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BUILD_MAP                1
+              RETURN_VALUE
+
+Disassembly of <code object pull_via_shizuku at 0x55886347cec0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 41>:
+  41            RESUME                   0
+
+  42            LOAD_GLOBAL              1 (shizuku_status + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                UNPACK_SEQUENCE          3
+                CACHE                    0 (counter: 0)
+                STORE_FAST_STORE_FAST    1 (running, granted)
+                STORE_FAST               2 (msg)
+
+  43            LOAD_FAST_BORROW         0 (running)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_FALSE        9 (to L1)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         1 (granted)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_TRUE         5 (to L2)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  44    L1:     LOAD_CONST               0 (None)
+                LOAD_FAST_BORROW         2 (msg)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  45    L2:     NOP
+
+  46    L3:     LOAD_GLOBAL              2 (SHIZUKU_CACHE)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_ATTR                5 (mkdir + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LOAD_CONST               1 (True)
+                LOAD_CONST               1 (True)
+                LOAD_CONST               2 (('parents', 'exist_ok'))
+                CALL_KW                  2
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                POP_TOP
+
+  47            LOAD_CONST               3 ('rm -rf ')
+                LOAD_GLOBAL              2 (SHIZUKU_CACHE)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                FORMAT_SIMPLE
+                LOAD_CONST               4 ('/* && cp -r ')
+                LOAD_GLOBAL              6 (QUEST_SAVE_DIR)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                FORMAT_SIMPLE
+                LOAD_CONST               5 ('/* ')
+                LOAD_GLOBAL              2 (SHIZUKU_CACHE)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                FORMAT_SIMPLE
+                LOAD_CONST               6 ('/')
+                BUILD_STRING             7
+                STORE_FAST               3 (cmd)
+
+  48            LOAD_GLOBAL              9 (_run_shizuku_cmd + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_FAST_BORROW         3 (cmd)
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                UNPACK_SEQUENCE          2
+                CACHE                    0 (counter: 0)
+                STORE_FAST_STORE_FAST   69 (code, info)
+
+  49            LOAD_FAST_BORROW         4 (code)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             119 (bool(!=))
+                CACHE                    0 (counter: 0)
+                POP_JUMP_IF_FALSE        9 (to L5)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  50            LOAD_CONST               0 (None)
+                LOAD_CONST               7 ('Shizuku/Bytezuku pull failed (')
+                LOAD_FAST_BORROW         5 (info)
+                FORMAT_SIMPLE
+                LOAD_CONST               8 (') - is H3VR2 installed?')
+                BUILD_STRING             3
+                BUILD_TUPLE              2
+        L4:     RETURN_VALUE
+
+  51    L5:     LOAD_GLOBAL              2 (SHIZUKU_CACHE)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_ATTR               11 (iterdir + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      6 (p)
+                SWAP                     2
+        L6:     BUILD_LIST               0
+                SWAP                     2
+        L7:     FOR_ITER                69 (to L12)
+                CACHE                    0 (counter: 0)
+                STORE_FAST_LOAD_FAST   102 (p, p)
+                LOAD_ATTR               13 (is_dir + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+        L8:     POP_JUMP_IF_TRUE         3 (to L9)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                JUMP_BACKWARD           26 (to L7)
+                CACHE                    0 (counter: 0)
+        L9:     LOAD_FAST_BORROW         6 (p)
+                LOAD_CONST               9 ('footlong.base')
+                BINARY_OP               11 (/)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LOAD_ATTR               13 (is_dir + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+       L10:     POP_JUMP_IF_TRUE         3 (to L11)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                JUMP_BACKWARD           57 (to L7)
+                CACHE                    0 (counter: 0)
+       L11:     LOAD_FAST_BORROW         6 (p)
+                LOAD_ATTR               14 (name)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LIST_APPEND              2
+                JUMP_BACKWARD           71 (to L7)
+                CACHE                    0 (counter: 0)
+       L12:     END_FOR
+                POP_ITER
+       L13:     STORE_FAST               7 (profiles)
+                STORE_FAST               6 (p)
+
+  52            LOAD_FAST_BORROW         7 (profiles)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_TRUE         3 (to L15)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  53            LOAD_CONST              14 ((None, 'Shizuku/Bytezuku connected, but no Profile folders found in SaveData'))
+       L14:     RETURN_VALUE
+
+  54   L15:     LOAD_GLOBAL              2 (SHIZUKU_CACHE)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_CONST              10 ('Shizuku/Bytezuku pulled ')
+                LOAD_CONST              11 (', ')
+                LOAD_ATTR               17 (join + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LOAD_GLOBAL             19 (sorted + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_FAST_BORROW         7 (profiles)
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                FORMAT_SIMPLE
+                LOAD_CONST              12 (' directly from Quest SaveData!')
+                BUILD_STRING             3
+                BUILD_TUPLE              2
+       L16:     RETURN_VALUE
+
+  --   L17:     SWAP                     2
+                POP_TOP
+
+  51            SWAP                     2
+                STORE_FAST               6 (p)
+                RERAISE                  0
+
+  --   L18:     PUSH_EXC_INFO
+
+  55            LOAD_GLOBAL             20 (Exception)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       18 (to L23)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                STORE_FAST               8 (err)
+
+  56   L19:     LOAD_CONST               0 (None)
+                LOAD_CONST              13 ('Shizuku/Bytezuku pull error: ')
+                LOAD_FAST                8 (err)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                BUILD_TUPLE              2
+       L20:     SWAP                     2
+       L21:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               8 (err)
+                DELETE_FAST              8 (err)
+                RETURN_VALUE
+
+  --   L22:     LOAD_CONST               0 (None)
+                STORE_FAST               8 (err)
+                DELETE_FAST              8 (err)
+                RERAISE                  1
+
+  55   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L18 [0]
+  L5 to L6 -> L18 [0]
+  L6 to L8 -> L17 [2]
+  L9 to L10 -> L17 [2]
+  L11 to L13 -> L17 [2]
+  L13 to L14 -> L18 [0]
+  L15 to L16 -> L18 [0]
+  L17 to L18 -> L18 [0]
+  L18 to L19 -> L24 [1] lasti
+  L19 to L20 -> L22 [1] lasti
+  L20 to L21 -> L24 [1] lasti
+  L22 to L24 -> L24 [1] lasti
+
+Disassembly of <code object __annotate__ at 0x7fd6382e09b0, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 58>:
+ 58           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('slot')
+              LOAD_GLOBAL              0 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               2 ('return')
+              LOAD_GLOBAL              2 (tuple)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              4 (bool)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              0 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_TUPLE              2
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BUILD_MAP                2
+              RETURN_VALUE
+
+Disassembly of <code object push_via_shizuku at 0x55886347c360, file "/home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py", line 58>:
+  58            RESUME                   0
+
+  59            LOAD_GLOBAL              1 (shizuku_status + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                UNPACK_SEQUENCE          3
+                CACHE                    0 (counter: 0)
+                STORE_FAST_STORE_FAST   18 (running, granted)
+                STORE_FAST               3 (msg)
+
+  60            LOAD_FAST_BORROW         1 (running)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_FALSE        9 (to L1)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         2 (granted)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_TRUE         5 (to L2)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  61    L1:     LOAD_CONST               0 (False)
+                LOAD_FAST_BORROW         3 (msg)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  62    L2:     LOAD_GLOBAL              2 (SHIZUKU_CACHE)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_FAST_BORROW         0 (slot)
+                BINARY_OP               11 (/)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LOAD_CONST               1 ('footlong.base')
+                BINARY_OP               11 (/)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                STORE_FAST               4 (local_slot)
+
+  63            LOAD_FAST_BORROW         4 (local_slot)
+                LOAD_ATTR                5 (is_dir + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_TRUE         3 (to L3)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  64            LOAD_CONST              12 ((False, 'No Shizuku/Bytezuku cached slot'))
+                RETURN_VALUE
+
+  65    L3:     NOP
+
+  66    L4:     LOAD_GLOBAL              6 (QUEST_SAVE_DIR)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 ('/')
+                LOAD_FAST_BORROW         0 (slot)
+                FORMAT_SIMPLE
+                LOAD_CONST               3 ('/footlong.base')
+                BUILD_STRING             4
+                STORE_FAST               5 (dest)
+
+  67            LOAD_CONST               4 ('mkdir -p ')
+                LOAD_FAST_BORROW         5 (dest)
+                FORMAT_SIMPLE
+                LOAD_CONST               5 (' && cp -f ')
+                LOAD_FAST_BORROW         4 (local_slot)
+                FORMAT_SIMPLE
+                LOAD_CONST               6 ('/*.json.gz ')
+                LOAD_FAST_BORROW         5 (dest)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 ('/')
+                BUILD_STRING             7
+                STORE_FAST               6 (cmd)
+
+  68            LOAD_GLOBAL              9 (_run_shizuku_cmd + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_FAST_BORROW         6 (cmd)
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                UNPACK_SEQUENCE          2
+                CACHE                    0 (counter: 0)
+                STORE_FAST_STORE_FAST  120 (code, info)
+
+  69            LOAD_FAST_BORROW         7 (code)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              72 (==)
+                CACHE                    0 (counter: 0)
+                LOAD_FAST_BORROW         7 (code)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                CACHE                    0 (counter: 0)
+                POP_JUMP_IF_FALSE        4 (to L6)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                LOAD_CONST               7 ('Shizuku/Bytezuku wrote changes straight into Quest Android/data!')
+                BUILD_TUPLE              2
+        L5:     RETURN_VALUE
+        L6:     LOAD_CONST               8 ('Shizuku/Bytezuku push failed (')
+                LOAD_FAST_BORROW         8 (info)
+                FORMAT_SIMPLE
+                LOAD_CONST               9 (')')
+                BUILD_STRING             3
+                BUILD_TUPLE              2
+        L7:     RETURN_VALUE
+
+  --    L8:     PUSH_EXC_INFO
+
+  70            LOAD_GLOBAL             10 (Exception)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       18 (to L13)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                STORE_FAST               9 (err)
+
+  71    L9:     LOAD_CONST               0 (False)
+                LOAD_CONST              10 ('Shizuku/Bytezuku push error: ')
+                LOAD_FAST                9 (err)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                BUILD_TUPLE              2
+       L10:     SWAP                     2
+       L11:     POP_EXCEPT
+                LOAD_CONST              11 (None)
+                STORE_FAST               9 (err)
+                DELETE_FAST              9 (err)
+                RETURN_VALUE
+
+  --   L12:     LOAD_CONST              11 (None)
+                STORE_FAST               9 (err)
+                DELETE_FAST              9 (err)
+                RERAISE                  1
+
+  70   L13:     RERAISE                  0
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L4 to L5 -> L8 [0]
+  L6 to L7 -> L8 [0]
+  L8 to L9 -> L14 [1] lasti
+  L9 to L10 -> L12 [1] lasti
+  L10 to L11 -> L14 [1] lasti
+  L12 to L14 -> L14 [1] lasti
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py:7
+  7           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('return')
+              LOAD_GLOBAL              0 (tuple)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              2 (bool)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              2 (bool)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              4 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_TUPLE              3
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BUILD_MAP                1
+              RETURN_VALUE
+
+### shizuku_status @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py:7
+   7            RESUME                   0
+
+   8            LOAD_GLOBAL              0 (platform)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_CONST               0 ('android')
+                COMPARE_OP             119 (bool(!=))
+                CACHE                    0 (counter: 0)
+                POP_JUMP_IF_FALSE        3 (to L1)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+   9            LOAD_CONST               9 ((False, False, 'Not Android'))
+                RETURN_VALUE
+
+  10    L1:     NOP
+
+  11    L2:     LOAD_SMALL_INT           0
+                LOAD_CONST               2 (('autoclass',))
+                IMPORT_NAME              1 (jnius)
+                IMPORT_FROM              2 (autoclass)
+                STORE_FAST               0 (autoclass)
+                POP_TOP
+
+  12            LOAD_FAST_BORROW         0 (autoclass)
+                PUSH_NULL
+                LOAD_CONST               3 ('rikka.shizuku.Shizuku')
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                STORE_FAST               1 (Shizuku)
+
+  13            LOAD_FAST_BORROW         1 (Shizuku)
+                LOAD_ATTR                7 (pingBinder + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_TRUE         3 (to L6)
+                CACHE                    0 (counter: 0)
+        L3:     NOT_TAKEN
+
+  14    L4:     LOAD_CONST              10 ((False, False, 'Shizuku/Bytezuku service not running (start Shizuku app first)'))
+        L5:     RETURN_VALUE
+
+  15    L6:     LOAD_FAST_BORROW         1 (Shizuku)
+                LOAD_ATTR                9 (checkSelfPermission + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                LOAD_SMALL_INT           0
+                COMPARE_OP              72 (==)
+                CACHE                    0 (counter: 0)
+                STORE_FAST               2 (granted)
+
+  16            LOAD_CONST               4 (True)
+                LOAD_FAST_LOAD_FAST     34 (granted, granted)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_FALSE        4 (to L8)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                LOAD_CONST               5 ('Shizuku/Bytezuku READY')
+                BUILD_TUPLE              3
+        L7:     RETURN_VALUE
+        L8:     LOAD_CONST               6 ('Shizuku/Bytezuku running (permission needed)')
+                BUILD_TUPLE              3
+        L9:     RETURN_VALUE
+
+  --   L10:     PUSH_EXC_INFO
+
+  17            LOAD_GLOBAL             10 (Exception)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       19 (to L15)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                STORE_FAST               3 (err)
+
+  18   L11:     LOAD_CONST               1 (False)
+                LOAD_CONST               1 (False)
+                LOAD_CONST               7 ('Shizuku/Bytezuku check error: ')
+                LOAD_FAST                3 (err)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                BUILD_TUPLE              3
+       L12:     SWAP                     2
+       L13:     POP_EXCEPT
+                LOAD_CONST               8 (None)
+                STORE_FAST               3 (err)
+                DELETE_FAST              3 (err)
+                RETURN_VALUE
+
+  --   L14:     LOAD_CONST               8 (None)
+                STORE_FAST               3 (err)
+                DELETE_FAST              3 (err)
+                RERAISE                  1
+
+  17   L15:     RERAISE                  0
+
+  --   L16:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L2 to L3 -> L10 [0]
+  L4 to L5 -> L10 [0]
+  L6 to L7 -> L10 [0]
+  L8 to L9 -> L10 [0]
+  L10 to L11 -> L16 [1] lasti
+  L11 to L12 -> L14 [1] lasti
+  L12 to L13 -> L16 [1] lasti
+  L14 to L16 -> L16 [1] lasti
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py:20
+ 20           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('return')
+              LOAD_GLOBAL              0 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_MAP                1
+              RETURN_VALUE
+
+### request_shizuku_permission @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py:20
+  20            RESUME                   0
+
+  21            LOAD_GLOBAL              1 (shizuku_status + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                UNPACK_SEQUENCE          3
+                CACHE                    0 (counter: 0)
+                STORE_FAST_STORE_FAST    1 (running, granted)
+                STORE_FAST               2 (msg)
+
+  22            LOAD_FAST_BORROW         0 (running)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_TRUE         3 (to L1)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  23            LOAD_FAST_BORROW         2 (msg)
+                RETURN_VALUE
+
+  24    L1:     LOAD_FAST_BORROW         1 (granted)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_FALSE        3 (to L2)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  25            LOAD_CONST               0 ('Shizuku/Bytezuku already granted!')
+                RETURN_VALUE
+
+  26    L2:     NOP
+
+  27    L3:     LOAD_SMALL_INT           0
+                LOAD_CONST               1 (('autoclass',))
+                IMPORT_NAME              1 (jnius)
+                IMPORT_FROM              2 (autoclass)
+                STORE_FAST               3 (autoclass)
+                POP_TOP
+
+  28            LOAD_FAST_BORROW         3 (autoclass)
+                PUSH_NULL
+                LOAD_CONST               2 ('rikka.shizuku.Shizuku')
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                STORE_FAST               4 (Shizuku)
+
+  29            LOAD_FAST_BORROW         4 (Shizuku)
+                LOAD_ATTR                7 (requestPermission + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LOAD_CONST               3 (1001)
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                POP_TOP
+
+  30    L4:     LOAD_CONST               4 ('Requested Shizuku/Bytezuku permission -> Tap Allow, then tap RESCAN SAVES!')
+                RETURN_VALUE
+
+  --    L5:     PUSH_EXC_INFO
+
+  31            LOAD_GLOBAL              8 (Exception)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       16 (to L10)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                STORE_FAST               5 (err)
+
+  32    L6:     LOAD_CONST               5 ('Shizuku/Bytezuku request error: ')
+                LOAD_FAST                5 (err)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+        L7:     SWAP                     2
+        L8:     POP_EXCEPT
+                LOAD_CONST               6 (None)
+                STORE_FAST               5 (err)
+                DELETE_FAST              5 (err)
+                RETURN_VALUE
+
+  --    L9:     LOAD_CONST               6 (None)
+                STORE_FAST               5 (err)
+                DELETE_FAST              5 (err)
+                RERAISE                  1
+
+  31   L10:     RERAISE                  0
+
+  --   L11:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L5 [0]
+  L5 to L6 -> L11 [1] lasti
+  L6 to L7 -> L9 [1] lasti
+  L7 to L8 -> L11 [1] lasti
+  L9 to L11 -> L11 [1] lasti
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py:34
+ 34           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('cmd')
+              LOAD_GLOBAL              0 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               2 ('return')
+              LOAD_GLOBAL              2 (tuple)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              4 (int)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              0 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_TUPLE              2
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BUILD_MAP                2
+              RETURN_VALUE
+
+### _run_shizuku_cmd @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py:34
+ 34           RESUME                   0
+
+ 35           LOAD_SMALL_INT           0
+              LOAD_CONST               1 (('autoclass',))
+              IMPORT_NAME              0 (jnius)
+              IMPORT_FROM              1 (autoclass)
+              STORE_FAST               1 (autoclass)
+              POP_TOP
+
+ 36           LOAD_FAST_BORROW         1 (autoclass)
+              PUSH_NULL
+              LOAD_CONST               2 ('rikka.shizuku.Shizuku')
+              CALL                     1
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               2 (Shizuku)
+
+ 37           LOAD_FAST_BORROW         2 (Shizuku)
+              LOAD_ATTR                5 (newProcess + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_CONST               3 ('sh')
+              LOAD_CONST               4 ('-c')
+              LOAD_FAST_BORROW         0 (cmd)
+              BUILD_LIST               3
+              LOAD_CONST               5 (None)
+              LOAD_CONST               5 (None)
+              CALL                     3
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               3 (proc)
+
+ 38           LOAD_FAST_BORROW         3 (proc)
+              LOAD_ATTR                7 (waitFor + NULL|self)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (version: 0)
+              CACHE                    0
+              CACHE                    0 (keys_version: 0)
+              CACHE                    0
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              CALL                     0
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (func_version: 0)
+              CACHE                    0
+              STORE_FAST               4 (code)
+
+ 39           LOAD_FAST_BORROW         4 (code)
+              LOAD_CONST               6 ('exit=')
+              LOAD_FAST_BORROW         4 (code)
+              FORMAT_SIMPLE
+              BUILD_STRING             2
+              BUILD_TUPLE              2
+              RETURN_VALUE
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py:41
+ 41           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('return')
+              LOAD_GLOBAL              0 (tuple)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              2 (Path)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               2 (None)
+              BINARY_OP                7 (|)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              LOAD_GLOBAL              4 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_TUPLE              2
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BUILD_MAP                1
+              RETURN_VALUE
+
+### pull_via_shizuku @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py:41
+  41            RESUME                   0
+
+  42            LOAD_GLOBAL              1 (shizuku_status + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                UNPACK_SEQUENCE          3
+                CACHE                    0 (counter: 0)
+                STORE_FAST_STORE_FAST    1 (running, granted)
+                STORE_FAST               2 (msg)
+
+  43            LOAD_FAST_BORROW         0 (running)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_FALSE        9 (to L1)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         1 (granted)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_TRUE         5 (to L2)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  44    L1:     LOAD_CONST               0 (None)
+                LOAD_FAST_BORROW         2 (msg)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  45    L2:     NOP
+
+  46    L3:     LOAD_GLOBAL              2 (SHIZUKU_CACHE)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_ATTR                5 (mkdir + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LOAD_CONST               1 (True)
+                LOAD_CONST               1 (True)
+                LOAD_CONST               2 (('parents', 'exist_ok'))
+                CALL_KW                  2
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                POP_TOP
+
+  47            LOAD_CONST               3 ('rm -rf ')
+                LOAD_GLOBAL              2 (SHIZUKU_CACHE)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                FORMAT_SIMPLE
+                LOAD_CONST               4 ('/* && cp -r ')
+                LOAD_GLOBAL              6 (QUEST_SAVE_DIR)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                FORMAT_SIMPLE
+                LOAD_CONST               5 ('/* ')
+                LOAD_GLOBAL              2 (SHIZUKU_CACHE)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                FORMAT_SIMPLE
+                LOAD_CONST               6 ('/')
+                BUILD_STRING             7
+                STORE_FAST               3 (cmd)
+
+  48            LOAD_GLOBAL              9 (_run_shizuku_cmd + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_FAST_BORROW         3 (cmd)
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                UNPACK_SEQUENCE          2
+                CACHE                    0 (counter: 0)
+                STORE_FAST_STORE_FAST   69 (code, info)
+
+  49            LOAD_FAST_BORROW         4 (code)
+                LOAD_SMALL_INT           0
+                COMPARE_OP             119 (bool(!=))
+                CACHE                    0 (counter: 0)
+                POP_JUMP_IF_FALSE        9 (to L5)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  50            LOAD_CONST               0 (None)
+                LOAD_CONST               7 ('Shizuku/Bytezuku pull failed (')
+                LOAD_FAST_BORROW         5 (info)
+                FORMAT_SIMPLE
+                LOAD_CONST               8 (') - is H3VR2 installed?')
+                BUILD_STRING             3
+                BUILD_TUPLE              2
+        L4:     RETURN_VALUE
+
+  51    L5:     LOAD_GLOBAL              2 (SHIZUKU_CACHE)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_ATTR               11 (iterdir + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      6 (p)
+                SWAP                     2
+        L6:     BUILD_LIST               0
+                SWAP                     2
+        L7:     FOR_ITER                69 (to L12)
+                CACHE                    0 (counter: 0)
+                STORE_FAST_LOAD_FAST   102 (p, p)
+                LOAD_ATTR               13 (is_dir + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+        L8:     POP_JUMP_IF_TRUE         3 (to L9)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                JUMP_BACKWARD           26 (to L7)
+                CACHE                    0 (counter: 0)
+        L9:     LOAD_FAST_BORROW         6 (p)
+                LOAD_CONST               9 ('footlong.base')
+                BINARY_OP               11 (/)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LOAD_ATTR               13 (is_dir + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+       L10:     POP_JUMP_IF_TRUE         3 (to L11)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                JUMP_BACKWARD           57 (to L7)
+                CACHE                    0 (counter: 0)
+       L11:     LOAD_FAST_BORROW         6 (p)
+                LOAD_ATTR               14 (name)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LIST_APPEND              2
+                JUMP_BACKWARD           71 (to L7)
+                CACHE                    0 (counter: 0)
+       L12:     END_FOR
+                POP_ITER
+       L13:     STORE_FAST               7 (profiles)
+                STORE_FAST               6 (p)
+
+  52            LOAD_FAST_BORROW         7 (profiles)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_TRUE         3 (to L15)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  53            LOAD_CONST              14 ((None, 'Shizuku/Bytezuku connected, but no Profile folders found in SaveData'))
+       L14:     RETURN_VALUE
+
+  54   L15:     LOAD_GLOBAL              2 (SHIZUKU_CACHE)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_CONST              10 ('Shizuku/Bytezuku pulled ')
+                LOAD_CONST              11 (', ')
+                LOAD_ATTR               17 (join + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LOAD_GLOBAL             19 (sorted + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_FAST_BORROW         7 (profiles)
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                FORMAT_SIMPLE
+                LOAD_CONST              12 (' directly from Quest SaveData!')
+                BUILD_STRING             3
+                BUILD_TUPLE              2
+       L16:     RETURN_VALUE
+
+  --   L17:     SWAP                     2
+                POP_TOP
+
+  51            SWAP                     2
+                STORE_FAST               6 (p)
+                RERAISE                  0
+
+  --   L18:     PUSH_EXC_INFO
+
+  55            LOAD_GLOBAL             20 (Exception)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       18 (to L23)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                STORE_FAST               8 (err)
+
+  56   L19:     LOAD_CONST               0 (None)
+                LOAD_CONST              13 ('Shizuku/Bytezuku pull error: ')
+                LOAD_FAST                8 (err)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                BUILD_TUPLE              2
+       L20:     SWAP                     2
+       L21:     POP_EXCEPT
+                LOAD_CONST               0 (None)
+                STORE_FAST               8 (err)
+                DELETE_FAST              8 (err)
+                RETURN_VALUE
+
+  --   L22:     LOAD_CONST               0 (None)
+                STORE_FAST               8 (err)
+                DELETE_FAST              8 (err)
+                RERAISE                  1
+
+  55   L23:     RERAISE                  0
+
+  --   L24:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L3 to L4 -> L18 [0]
+  L5 to L6 -> L18 [0]
+  L6 to L8 -> L17 [2]
+  L9 to L10 -> L17 [2]
+  L11 to L13 -> L17 [2]
+  L13 to L14 -> L18 [0]
+  L15 to L16 -> L18 [0]
+  L17 to L18 -> L18 [0]
+  L18 to L19 -> L24 [1] lasti
+  L19 to L20 -> L22 [1] lasti
+  L20 to L21 -> L24 [1] lasti
+  L22 to L24 -> L24 [1] lasti
+
+### __annotate__ @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py:58
+ 58           RESUME                   0
+              LOAD_FAST_BORROW         0 (format)
+              LOAD_SMALL_INT           2
+              COMPARE_OP             132 (>)
+              CACHE                    0 (counter: 0)
+              POP_JUMP_IF_FALSE        3 (to L1)
+              CACHE                    0 (counter: 0)
+              NOT_TAKEN
+              LOAD_COMMON_CONSTANT     1 (NotImplementedError)
+              RAISE_VARARGS            1
+      L1:     LOAD_CONST               1 ('slot')
+              LOAD_GLOBAL              0 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_CONST               2 ('return')
+              LOAD_GLOBAL              2 (tuple)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              4 (bool)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              LOAD_GLOBAL              0 (str)
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (index: 0)
+              CACHE                    0 (module_keys_version: 0)
+              CACHE                    0 (builtin_keys_version: 0)
+              BUILD_TUPLE              2
+              BINARY_OP               26 ([])
+              CACHE                    0 (counter: 0)
+              CACHE                    0 (descr: 0)
+              CACHE                    0
+              CACHE                    0
+              CACHE                    0
+              BUILD_MAP                2
+              RETURN_VALUE
+
+### push_via_shizuku @ /home/irvingde376/h3vr2-apk/.buildozer/android/app/shizuku_sync.py:58
+  58            RESUME                   0
+
+  59            LOAD_GLOBAL              1 (shizuku_status + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                UNPACK_SEQUENCE          3
+                CACHE                    0 (counter: 0)
+                STORE_FAST_STORE_FAST   18 (running, granted)
+                STORE_FAST               3 (msg)
+
+  60            LOAD_FAST_BORROW         1 (running)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_FALSE        9 (to L1)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                LOAD_FAST_BORROW         2 (granted)
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_TRUE         5 (to L2)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  61    L1:     LOAD_CONST               0 (False)
+                LOAD_FAST_BORROW         3 (msg)
+                BUILD_TUPLE              2
+                RETURN_VALUE
+
+  62    L2:     LOAD_GLOBAL              2 (SHIZUKU_CACHE)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_FAST_BORROW         0 (slot)
+                BINARY_OP               11 (/)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                LOAD_CONST               1 ('footlong.base')
+                BINARY_OP               11 (/)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                STORE_FAST               4 (local_slot)
+
+  63            LOAD_FAST_BORROW         4 (local_slot)
+                LOAD_ATTR                5 (is_dir + NULL|self)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                CACHE                    0 (keys_version: 0)
+                CACHE                    0
+                CACHE                    0 (descr: 0)
+                CACHE                    0
+                CACHE                    0
+                CACHE                    0
+                CALL                     0
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                TO_BOOL
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (version: 0)
+                CACHE                    0
+                POP_JUMP_IF_TRUE         3 (to L3)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+
+  64            LOAD_CONST              12 ((False, 'No Shizuku/Bytezuku cached slot'))
+                RETURN_VALUE
+
+  65    L3:     NOP
+
+  66    L4:     LOAD_GLOBAL              6 (QUEST_SAVE_DIR)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 ('/')
+                LOAD_FAST_BORROW         0 (slot)
+                FORMAT_SIMPLE
+                LOAD_CONST               3 ('/footlong.base')
+                BUILD_STRING             4
+                STORE_FAST               5 (dest)
+
+  67            LOAD_CONST               4 ('mkdir -p ')
+                LOAD_FAST_BORROW         5 (dest)
+                FORMAT_SIMPLE
+                LOAD_CONST               5 (' && cp -f ')
+                LOAD_FAST_BORROW         4 (local_slot)
+                FORMAT_SIMPLE
+                LOAD_CONST               6 ('/*.json.gz ')
+                LOAD_FAST_BORROW         5 (dest)
+                FORMAT_SIMPLE
+                LOAD_CONST               2 ('/')
+                BUILD_STRING             7
+                STORE_FAST               6 (cmd)
+
+  68            LOAD_GLOBAL              9 (_run_shizuku_cmd + NULL)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                LOAD_FAST_BORROW         6 (cmd)
+                CALL                     1
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (func_version: 0)
+                CACHE                    0
+                UNPACK_SEQUENCE          2
+                CACHE                    0 (counter: 0)
+                STORE_FAST_STORE_FAST  120 (code, info)
+
+  69            LOAD_FAST_BORROW         7 (code)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              72 (==)
+                CACHE                    0 (counter: 0)
+                LOAD_FAST_BORROW         7 (code)
+                LOAD_SMALL_INT           0
+                COMPARE_OP              88 (bool(==))
+                CACHE                    0 (counter: 0)
+                POP_JUMP_IF_FALSE        4 (to L6)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                LOAD_CONST               7 ('Shizuku/Bytezuku wrote changes straight into Quest Android/data!')
+                BUILD_TUPLE              2
+        L5:     RETURN_VALUE
+        L6:     LOAD_CONST               8 ('Shizuku/Bytezuku push failed (')
+                LOAD_FAST_BORROW         8 (info)
+                FORMAT_SIMPLE
+                LOAD_CONST               9 (')')
+                BUILD_STRING             3
+                BUILD_TUPLE              2
+        L7:     RETURN_VALUE
+
+  --    L8:     PUSH_EXC_INFO
+
+  70            LOAD_GLOBAL             10 (Exception)
+                CACHE                    0 (counter: 0)
+                CACHE                    0 (index: 0)
+                CACHE                    0 (module_keys_version: 0)
+                CACHE                    0 (builtin_keys_version: 0)
+                CHECK_EXC_MATCH
+                POP_JUMP_IF_FALSE       18 (to L13)
+                CACHE                    0 (counter: 0)
+                NOT_TAKEN
+                STORE_FAST               9 (err)
+
+  71    L9:     LOAD_CONST               0 (False)
+                LOAD_CONST              10 ('Shizuku/Bytezuku push error: ')
+                LOAD_FAST                9 (err)
+                FORMAT_SIMPLE
+                BUILD_STRING             2
+                BUILD_TUPLE              2
+       L10:     SWAP                     2
+       L11:     POP_EXCEPT
+                LOAD_CONST              11 (None)
+                STORE_FAST               9 (err)
+                DELETE_FAST              9 (err)
+                RETURN_VALUE
+
+  --   L12:     LOAD_CONST              11 (None)
+                STORE_FAST               9 (err)
+                DELETE_FAST              9 (err)
+                RERAISE                  1
+
+  70   L13:     RERAISE                  0
+
+  --   L14:     COPY                     3
+                POP_EXCEPT
+                RERAISE                  1
+ExceptionTable:
+  L4 to L5 -> L8 [0]
+  L6 to L7 -> L8 [0]
+  L8 to L9 -> L14 [1] lasti
+  L9 to L10 -> L12 [1] lasti
+  L10 to L11 -> L14 [1] lasti
+  L12 to L14 -> L14 [1] lasti
