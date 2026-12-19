@@ -16,6 +16,10 @@ Several recovered modules contain decompiler-incomplete or suspicious code. Two 
 
 That staging lifetime defect is now repaired. The staged files remain available until replacements finish, and cleanup occurs afterward. Regression tests cover the write/read round trip and preservation of unknown envelope fields.
 
+## Android runtime and packaging findings
+
+Inspection of the original APK confirms a Kivy/python-for-android launcher, Python 3.14 runtime, SDL2 libraries, and a top-level `main.pyc` entry point. The Android replacement must preserve that runtime rather than use the incomplete PySide6-oriented recovered `h3vr2save/app.py`. See `docs/android-packaging.md` for the verified evidence and remaining packaging unknowns.
+
 ## Latest source audit
 
 A full Python 3.14 compile check has been added to CI for every recovered module. The first compile pass is expected to expose syntax damage that the focused logic tests do not import (including the original Kivy entry point and service module); those findings will be repaired before packaging.
