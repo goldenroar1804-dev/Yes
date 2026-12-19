@@ -22,7 +22,7 @@ from h3vr2save.catalog import Catalog, pick_catalog
 from h3vr2save.levels import (XP_LIMIT, MAX_LEVEL, xp_for_level)
 from h3vr2save.backups.store import BackupStore
 from h3vr2save.service import save_to_folder, restore as restore_backup
-from h3vr2save.devices.save_sources import find_profile_folder
+from h3vr2save.devices.save_sources import find_profile_folder, discover_profile_slots
 QUEST_SAVE_ROOT = Path('/sdcard/Android/data/com.rustltd.h3vr2/files/SaveData')
 FALLBACK_SAVE_ROOT = Path('/sdcard/Download/H3VR2_Saves')
 BACKUP_ROOT = Path('/sdcard/Download/H3VR2SaveEditor_Backups')
@@ -66,11 +66,11 @@ class FacilityEditor(BoxLayout):
         self.add_widget(tbar)
         main = BoxLayout(orientation='horizontal', spacing=8, size_hint_y=0.62)
         side = BoxLayout(orientation='vertical', size_hint_x=0.25, spacing=4)
-        for s in ('Profile0', 'Profile1', 'Profile2'):
-            b = Button(text=f'LOAD {s.upper()}', size_hint_y=None, height=34, background_normal='', background_color=(0.14, 0.45, 0.82, 1), bold=True, font_size='10sp')
-            b.bind(on_press=(lambda _, sl=s: self.load_slot(sl)))
-            self.slot_buttons[s] = b
-            side.add_widget(b)
+        self.slot_scroll = ScrollView(size_hint_y=0.48, do_scroll_x=False)
+        self.slot_list = GridLayout(cols=1, spacing=4, size_hint_y=None)
+        self.slot_list.bind(minimum_height=self.slot_list.setter('height'))
+        self.slot_scroll.add_widget(self.slot_list)
+        side.add_widget(self.slot_scroll)
         self.lvl_lbl = Label(text='Level: --', size_hint_y=None, height=24, bold=True, font_size='12sp', color=(0.35, 0.85, 1, 1))
         side.add_widget(self.lvl_lbl)
         self.status = Label(text='Initializing...', font_size='10sp', halign='left', valign='top', color=(0.85, 0.88, 0.92, 1))
@@ -277,17 +277,17 @@ class FacilityEditor(BoxLayout):
             if not result.ok:
                 self.log(f'RESTORE MISMATCH: {result.mismatched}. The restored files did not verify; check the backup and profile before launching the game.')
                 return
+            synced = True
             if self.current_folder == SHIZUKU_CACHE / self.selected_slot:
-                ok, message = push_via_shizuku(self.selected_slot)
+                synced, message = push_via_shizuku(self.selected_slot)
                 self.log(message)
-                if not ok:
-                    self.log('WARNING: Restored copy is safe in the local cache, but Quest sync did not complete.')
             elif self.current_folder == SAF_CACHE_ROOT / self.selected_slot:
-                ok, message = push_cache_slot_to_saf(self.selected_slot)
+                synced, message = push_cache_slot_to_saf(self.selected_slot)
                 self.log(message)
-                if not ok:
-                    self.log('WARNING: Restored copy is safe in the local cache, but Quest folder sync did not complete.')
-            self.log(f'RESTORED backup {b.path.name}; previous profile was backed up first.')
+            if synced:
+                self.log(f'RESTORED backup {b.path.name} TO QUEST; previous profile was backed up first.')
+            else:
+                self.log(f'BACKUP RESTORED TO LOCAL CACHE ONLY ({b.path.name}). Quest sync failed; do not launch H3VR2 until sync succeeds.')
             self.load_slot(self.selected_slot)
         except Exception as e:
             self.log(f'Restore error: {e}')
@@ -344,18 +344,34 @@ class FacilityEditor(BoxLayout):
         if FALLBACK_SAVE_ROOT.is_dir():
             roots.append(FALLBACK_SAVE_ROOT)
         self._save_roots = roots
-        found = []
-        for slot in ('Profile0', 'Profile1', 'Profile2'):
+        found = discover_profile_slots(roots)
+        self.slot_list.clear_widgets()
+        self.slot_buttons.clear()
+        for slot in found:
             folder = self._find_profile_folder(slot)
-            if (folder / 'footlong.base').is_dir():
-                self.log(f'  + {slot} READY at {folder}')
-                self.slot_buttons[slot].background_color = (0.14, 0.62, 0.42, 1)
-                self.slot_buttons[slot].text = f'LOAD {slot.upper()} OK'
-                found.append(slot)
+            self.log(f'  + {slot} READY at {folder}')
+            button = Button(
+                text=f'LOAD {slot.upper()}',
+                size_hint_y=None,
+                height=38,
+                background_normal='',
+                background_color=(0.14, 0.62, 0.42, 1),
+                bold=True,
+                font_size='10sp',
+            )
+            button.bind(on_press=(lambda _, selected=slot: self.load_slot(selected)))
+            self.slot_buttons[slot] = button
+            self.slot_list.add_widget(button)
         if found:
-            self.load_slot(found[0])
+            if self.selected_slot in found:
+                self.load_slot(self.selected_slot)
+            else:
+                self.load_slot(found[0])
+            self.status.text = f'{len(found)} save profile(s) found'
             return
-        self.status.text = 'No saves found.\nTap GRANT STORAGE then RESCAN.'
+        self.profile = None
+        self.current_folder = None
+        self.status.text = 'No saves found.\\nConnect Quest folder or grant storage, then rescan.'
 
     def _toggle_unlimited(self, inst):
         on = inst.state == 'down'
@@ -469,15 +485,19 @@ class FacilityEditor(BoxLayout):
             set_xp(self.profile, xp_val, uncapped=uncapped)
             BACKUP_ROOT.mkdir(parents=True, exist_ok=True)
             res = save_to_folder(self.current_folder, self.profile, BackupStore(BACKUP_ROOT))
+            synced = True
             if res.ok and self.current_folder == SHIZUKU_CACHE / self.selected_slot:
-                sp_ok, sp_msg = push_via_shizuku(self.selected_slot)
-                self.log(sp_msg)
+                synced, sync_msg = push_via_shizuku(self.selected_slot)
+                self.log(sync_msg)
             elif res.ok and self.current_folder == SAF_CACHE_ROOT / self.selected_slot:
-                saf_ok, saf_msg = push_cache_slot_to_saf(self.selected_slot)
-                self.log(saf_msg)
-                if not saf_ok:
-                    self.log('WARNING: The local edit is backed up, but Quest folder sync did not finish. Retry sync before launching the game.')
-            self.log(f'SAVED {self.selected_slot}!' if res.ok else f'Mismatch: {res.mismatched}')
+                synced, sync_msg = push_cache_slot_to_saf(self.selected_slot)
+                self.log(sync_msg)
+            if not res.ok:
+                self.log(f'LOCAL SAVE VERIFICATION FAILED: {res.mismatched}')
+            elif synced:
+                self.log(f'SAVED {self.selected_slot} TO QUEST; pre-edit backup: {res.backup.path.name if res.backup else "not needed"}')
+            else:
+                self.log('LOCAL EDIT AND BACKUP SUCCEEDED, BUT QUEST SYNC FAILED. Do not launch H3VR2 until you retry the sync.')
             return
         except Exception as e:
             self.log(f'Save error: {e}')
