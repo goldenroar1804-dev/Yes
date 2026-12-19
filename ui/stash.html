@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><title>Stash Item Catalog</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1c2a40;--panel2:#253751;--ink:#f4f7ff;--muted:#a9b9d1;--mint:#78f0cf;--blue:#8bb8ff;--pink:#ff9ecb;--yellow:#ffe08a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 5% 0%,#284563 0,transparent 40%),var(--bg);color:var(--ink);font:500 15px/1.4 system-ui,sans-serif}.wrap{max-width:900px;margin:auto;padding:16px 14px 150px}.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 16px}.back{border:1px solid #ffffff20;background:#ffffff0d;color:var(--ink);padding:10px 14px;border-radius:16px;font-weight:800}.tag{color:var(--mint);font-size:11px;font-weight:900;letter-spacing:.1em}.hero{padding:20px;border-radius:28px;background:linear-gradient(135deg,#294967,#333052);border:1px solid #ffffff18}.hero h1{font-size:26px;margin:5px 0}.hero p{color:#c2d0e4;margin:0}.statrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.stat{padding:8px 12px;border-radius:14px;background:#101c2e80;font-size:12px;color:#c8d7ea}.tools{display:grid;grid-template-columns:1fr auto;gap:9px;margin:16px 0 11px}.search,.select{min-width:0;background:#1a2940;border:1px solid #ffffff1b;border-radius:17px;padding:13px 15px;color:var(--ink);font:inherit;outline:none}.search:focus,.select:focus{border-color:var(--mint)}.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;scrollbar-width:thin}.chip{white-space:nowrap;border:1px solid #ffffff1c;background:#ffffff0b;color:#b9c8dd;padding:9px 13px;border-radius:999px;font-weight:750;font-size:12px}.chip.active{background:#78f0cf;color:#102338;border-color:transparent}.row{display:flex;justify-content:space-between;align-items:center;margin:8px 3px 10px}.row b{font-size:14px}.row small{color:var(--muted)}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{background:linear-gradient(150deg,#243650,#1b293e);border:1px solid #ffffff15;border-radius:22px;padding:13px;min-width:0}.itemhead{display:flex;justify-content:space-between;gap:8px;align-items:start}.kind{display:inline-block;background:#8bb8ff20;color:#a9cbff;padding:5px 8px;border-radius:10px;font-size:10px;text-transform:uppercase;font-weight:900}.item h3{font-size:14px;margin:10px 0 5px;line-height:1.25}.folder{font-size:11px;color:#a9b9d1;min-height:30px;overflow-wrap:anywhere}.footprint{font-size:10px;color:#7f94b2;margin-top:7px}.add{width:100%;margin-top:10px;border:0;border-radius:14px;padding:11px;background:#78f0cf;color:#102338;font:900 13px system-ui}.add.added{background:#ffffff18;color:var(--mint);border:1px solid #78f0cf55}.empty{grid-column:1/-1;text-align:center;padding:28px;border-radius:22px;background:#ffffff09;color:var(--muted)}.stash{position:fixed;bottom:0;left:0;right:0;padding:12px max(14px,calc((100vw - 870px)/2));background:#101827ed;backdrop-filter:blur(18px);border-top:1px solid #ffffff1a}.stashinner{max-width:870px;margin:auto;display:flex;gap:10px;align-items:center}.stashtext{flex:1;min-width:0}.stashtext b{display:block;font-size:13px}.stashtext small{color:var(--muted);font-size:11px}.stashbtn{border:0;border-radius:16px;padding:13px 16px;background:var(--pink);color:#2a1730;font-weight:950}.hint{margin-top:14px;color:#bcae83;font-size:11px;padding:12px 14px;border:1px solid #ffe08a22;background:#ffe08a0c;border-radius:16px}
+@media(min-width:650px){.items{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding-top:22px}}@media(max-width:380px){.tools{grid-template-columns:1fr}.items{gap:8px}.item{padding:11px}}
+</style></head><body><main class="wrap">
+<header class="top"><button class="back" onclick="history.back()">‹ Back</button><span class="tag">STASH BUILDER</span></header>
+<section class="hero"><div class="tag">ITEM CATALOG</div><h1>Fill your stash ✨</h1><p>Find gear fast, filter by type, and build a list of items to add.</p><div class="statrow"><span class="stat" id="total">Loading catalog…</span><span class="stat" id="selected">0 selected</span><span class="stat" id="source">Catalog source</span></div></section>
+<div class="tools"><input id="search" class="search" placeholder="Search item names…" autocomplete="off"><select id="folder" class="select"><option value="">All folders</option></select></div>
+<nav class="chips" id="chips"></nav>
+<div class="row"><b id="heading">All storable items</b><small id="count"></small></div><section class="items" id="items"></section>
+<div class="hint">Only entries marked <b>storable</b> in the supplied game catalog are shown. “Add to stash” currently builds a selection list; the final save-writing action is intentionally disabled until the stash JSON format is verified against a real profile.</div>
+</main>
+<footer class="stash"><div class="stashinner"><div class="stashtext"><b id="stashcount">Your stash list is empty</b><small id="stashnames">Tap + Add on an item to collect it here.</small></div><button class="stashbtn" id="export">Review list</button></div></footer>
+<script>
+const sampleUrl="../catalog/sample.json";
+let catalog={items:[],folderLabels:{}},filter="all",query="",folder="",selected=new Map();
+const labels={all:"All",firearm:"Firearms",magazine:"Magazines",ammo:"Ammo",attachment:"Attachments",wearable:"Wearables",capsule:"Capsules",keycard:"Keycards",container:"Containers",other:"Other"};
+const $=id=>document.getElementById(id);
+function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function load(){fetch("../catalog/items.json").then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>fetch(sampleUrl).then(r=>r.json())).then(d=>{catalog=d;init()}).catch(()=>{$("total").textContent="Catalog missing";$("items").innerHTML='<div class="empty">Could not load catalog data. Run tools/extract_catalog.py with your v1.4 APK.</div>'})}
+function init(){
+ const items=catalog.items||[]; $("total").textContent=(catalog.itemCount||items.length)+" storable items";
+ $("source").textContent="Game "+(catalog.sourceGameVersion||"catalog");
+ const folders=Object.keys(catalog.folderLabels||{}).sort((a,b)=>label(a).localeCompare(label(b)));
+ folders.forEach(f=>{const o=document.createElement("option");o.value=f;o.textContent=label(f);$("folder").append(o)});
+ const kinds=[...new Set(items.map(x=>x.kind||"other"))].sort((a,b)=>(labels[a]||a).localeCompare(labels[b]));
+ $("chips").innerHTML=["all",...kinds].map(k=>'<button class="chip '+(k===filter?'active':'')+'" data-filter="'+k+'">'+(labels[k]||k)+'</button>').join("");
+ $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;initChips();render()});
+ render();
+}
+function initChips(){$("chips").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter))}
+function label(path){return catalog.folderLabels?.[path]||path.split("/").pop()||"Uncategorized"}
+function visible(){return (catalog.items||[]).filter(i=>i.storable!==false&&!i.hidden).filter(i=>filter==="all"||i.kind===filter).filter(i=>!folder||(i.folders||[]).includes(folder)).filter(i=>!query||norm(i.name).includes(norm(query))||norm(i.id).includes(norm(query)))}
+function render(){const list=visible();$("heading").textContent=filter==="all"?"All storable items":(labels[filter]||filter);$("count").textContent=list.length+" items";
+ $("items").innerHTML=list.map(i=>{const key=i.id,added=selected.has(key),f=(i.folders||[]).map(label).join(" · ")||"General";return '<article class="item"><div class="itemhead"><span class="kind">'+(labels[i.kind]||i.kind||"Item")+'</span><span class="footprint">'+(i.footprint?i.footprint.join(" × ")+" slots":"")+'</span></div><h3>'+esc(i.name)+'</h3><div class="folder">'+esc(f)+'</div><button class="add '+(added?'added':'')+'" data-id="'+esc(key)+'">'+(added?'✓ Added to list':'+ Add to stash')+'</button></article>'}).join("")||'<div class="empty">No matching items. Try another search or category.</div>';
+ $("items").querySelectorAll("button").forEach(b=>b.onclick=()=>{const item=catalog.items.find(x=>x.id===b.dataset.id);if(selected.has(item.id))selected.delete(item.id);else selected.set(item.id,{id:item.id,name:item.name,kind:item.kind,quantity:1});updateStash();render()});
+}
+function updateStash(){$("selected").textContent=selected.size+" selected";$("stashcount").textContent=selected.size?selected.size+" item types selected":"Your stash list is empty";$("stashnames").textContent=[...selected.values()].slice(0,3).map(x=>x.name).join(", ")+(selected.size>3?" …":"")||"Tap + Add on an item to collect it here."}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("search").addEventListener("input",e=>{query=e.target.value;render()});
+$("folder").addEventListener("change",e=>{folder=e.target.value;render()});
+$("export").onclick=()=>{if(!selected.size){alert("Your stash list is empty.");return}const lines=[...selected.values()].map(x=>x.name+"  ·  "+x.kind).join("\n");alert("Selected items (preview only):\n\n"+lines+"\n\nSave insertion is not enabled until the game's stash structure is confirmed.")};
+load();
+</script></body></html>
