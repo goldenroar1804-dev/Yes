@@ -69,13 +69,15 @@ def _load_editor_modules():
     loaded['restore_backup'] = importlib.import_module('h3vr2save.service').restore
     loaded['datetime'] = importlib.import_module('datetime').datetime
     globals().update(loaded)
+    globals()['SAFE_MAX_XP'] = str(XP_LIMIT - 1)
+    globals()['SAFE_MAX_STAT'] = str(INT_MAX)
     _startup_record('All editor modules imported successfully')
 QUEST_SAVE_ROOT = Path('/sdcard/Android/data/com.rustltd.h3vr2/files/SaveData')
 FALLBACK_SAVE_ROOT = Path('/sdcard/Download/H3VR2_Saves')
 BACKUP_ROOT = Path('/sdcard/Download/H3VR2SaveEditor_Backups')
 HUGE_VALUE = '100000000000000000000000000000000000000'
-SAFE_MAX_XP = str(XP_LIMIT - 1)
-SAFE_MAX_STAT = str(INT_MAX)
+SAFE_MAX_XP = '0'  # populated after guarded editor imports
+SAFE_MAX_STAT = '0'  # populated after guarded editor imports
 Window.clearcolor = (0.06, 0.07, 0.09, 1)
 
 def _load_cat():
