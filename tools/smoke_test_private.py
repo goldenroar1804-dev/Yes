@@ -90,6 +90,10 @@ def smoke_test(apk_path: Path) -> list[str]:
             main = sys.modules["main"]
             if not hasattr(main, "H3VR2EditorApp") or not hasattr(main, "FacilityEditor"):
                 raise RuntimeError("Kivy entry point did not define the expected app and editor classes")
+            catalog = main._load_cat()
+            if catalog is None or not catalog.items:
+                raise RuntimeError("The packaged catalog directory is missing or contains no items")
+            print(f"Packaged catalog loaded: {catalog.game_version}, {len(catalog.items)} items, {len(catalog.flags)} flags")
             if getattr(sys.modules["kivy.core.window"].Window, "clearcolor", None) is None:
                 raise RuntimeError("Kivy window initialization did not execute")
             return imported
