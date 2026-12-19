@@ -31,9 +31,11 @@ def _install_kivy_stubs() -> None:
     kivy = _module("kivy")
     _module("kivy.app", App=App)
     _module("kivy.clock", Clock=types.SimpleNamespace())
-    _module("kivy.core")
+    core = _module("kivy.core")
+    core.__path__ = []
     _module("kivy.core.window", Window=types.SimpleNamespace(clearcolor=None))
-    _module("kivy.uix")
+    uix = _module("kivy.uix")
+    uix.__path__ = []
     _module("kivy.uix.boxlayout", BoxLayout=Widget)
     _module("kivy.uix.gridlayout", GridLayout=Widget)
     _module("kivy.uix.scrollview", ScrollView=Widget)
