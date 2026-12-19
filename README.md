@@ -1,31 +1,40 @@
-# H3VR2 Save Editor — Port
+# H3VR2 Save Editor — v1.4 recovery workspace
 
-This repository is the working port of **H3VR2 Save Editor v1.4** for the Quest/Android workflow.
+This repository is being used to recover and extend the original
+**H3VR2 Save Editor v1.4** application for Quest/Android. The original APK is
+the application to preserve; this workspace is not intended to replace it with
+a separate web-style editor.
+
+## Original application
+
+The supplied APK is an installable Android app. Its embedded Python 3.14
+modules are compiled bytecode in `assets/private.tar`, rather than editable
+Python source files.
+
+## Current recovery path
+
+- `tools/recover_original.py` extracts the original bytecode and invokes a
+  Python 3.14-capable decompiler.
+- `.github/workflows/recover-original.yml` runs that process in GitHub Actions.
+- `docs/source-recovery.md` documents the workflow and review requirements.
+
+The manual workflow requires a direct HTTPS download URL for the original APK.
+The file attached in a ChatGPT conversation is not automatically accessible to
+GitHub Actions.
 
 ## Current status
 
-- Original APK inspected: `H3VR2-SaveEditor-v1.4.apk`
-- The APK packages a Python 3.14 application in `assets/private.tar`.
-- The package contains compiled Python bytecode (`.pyc`), not the original editable `.py` sources.
-- The embedded payload includes the save model, inventory handling, catalog, profile/service layer, Quest SAF and ADB/Shizuku device integrations, backup/restore modules, and build/loadout support.
-- The embedded catalog snapshots are dated 2026-11-19, 2026-11-24, and 2026-12-03.
+Source recovery is prepared but has not yet been run against the APK in Actions.
+The recovered modules must be reviewed before integration. No rebuilt APK has
+been produced or tested on Quest 3 yet.
 
-## Important
-
-This repository is a source-port workspace, not yet a rebuilt APK. The original compiled bytecode cannot be treated as editable source code, and a successful Android build has not yet been produced. Keep the original v1.4 APK unchanged as a recovery copy.
-
-## Planned port layout
-
-- `app/` — Android application shell and Quest-friendly UI
-- `h3vr2save/` — save parsing, validation, editing, and serialization
-- `catalog/` — embedded item catalog snapshots
-- `tests/` — fixtures and regression tests
-- `docs/` — reverse-engineering and port notes
+Keep the original v1.4 APK unchanged as the working recovery copy until a
+replacement has been built and tested.
 
 ## Safety requirements
 
 - Never overwrite a profile without making a verified backup.
 - Preserve unknown JSON fields when editing a save.
-- Validate the edited save before writing it back.
+- Validate edited saves before writing them back.
 - Use Android Storage Access Framework (SAF) for user-selected save folders.
-- Do not claim Shizuku/ADB access is available unless it is detected at runtime.
+- Do not claim Shizuku/ADB access is available unless detected at runtime.
