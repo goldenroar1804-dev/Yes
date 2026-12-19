@@ -42,3 +42,9 @@
 - Filters OS metadata entries and ignores manifests whose profile directory is missing.
 - Added regression tests for valid manifests and invalid field types.
 - No APK rebuilt or released in this update.
+
+## v0.2.4 — Correct process-list test fixtures
+
+- Fixed escaped newline characters in the Quest process-list regression fixtures.
+- The previous run exposed a fixture-format issue; the process-detection test is being rerun against realistic multi-line output.
+- No application code change or APK release.
