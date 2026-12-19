@@ -29,11 +29,6 @@ def _startup_excepthook(exc_type, exc_value, exc_tb):
 _startup_sys.excepthook = _startup_excepthook
 _startup_record('main.py entered; importing editor modules')
 
-from shizuku_sync import (request_shizuku_permission, pull_via_shizuku, push_via_shizuku, SHIZUKU_CACHE)
-from quest_saf import (launch_quest_folder_picker, pull_saf_to_cache, push_cache_slot_to_saf, get_saved_uri, CACHE_ROOT as SAF_CACHE_ROOT)
-from op_builds import KITS, apply_op_kit
-from help_dialog import open_help_popup, maybe_show_first_run_help
-from datetime import datetime
 from pathlib import Path
 from kivy.app import App
 from kivy.clock import Clock
@@ -46,14 +41,35 @@ from kivy.uix.textinput import TextInput
 from kivy.uix.button import Button
 from kivy.uix.togglebutton import ToggleButton
 from kivy.utils import platform
-from h3vr2save.model.profile import Profile
-from h3vr2save.model.fields import (Economy, INT_MAX, get_economy, set_economy, get_xp, set_xp, get_level, get_unlocks, set_unlocks, get_flags, set_flag, set_all_shop_prices)
-from h3vr2save.model.inventory import (list_inventory, add_item, can_add)
-from h3vr2save.catalog import Catalog, pick_catalog
-from h3vr2save.levels import (XP_LIMIT, MAX_LEVEL, xp_for_level)
-from h3vr2save.backups.store import BackupStore
-from h3vr2save.service import save_to_folder, restore as restore_backup
-from h3vr2save.devices.save_sources import find_profile_folder, discover_profile_slots
+
+def _load_editor_modules():
+    # Delay editor-specific imports until App.build(), where failures can be
+    # displayed on-screen instead of killing PythonActivity during startup.
+    import importlib
+    modules = {
+        'shizuku_sync': ('request_shizuku_permission', 'pull_via_shizuku', 'push_via_shizuku', 'SHIZUKU_CACHE'),
+        'quest_saf': ('launch_quest_folder_picker', 'pull_saf_to_cache', 'push_cache_slot_to_saf', 'get_saved_uri'),
+        'op_builds': ('KITS', 'apply_op_kit'),
+        'help_dialog': ('open_help_popup', 'maybe_show_first_run_help'),
+        'h3vr2save.model.profile': ('Profile',),
+        'h3vr2save.model.fields': ('Economy', 'INT_MAX', 'get_economy', 'set_economy', 'get_xp', 'set_xp', 'get_level', 'get_unlocks', 'set_unlocks', 'get_flags', 'set_flag', 'set_all_shop_prices'),
+        'h3vr2save.model.inventory': ('list_inventory', 'add_item', 'can_add'),
+        'h3vr2save.catalog': ('Catalog', 'pick_catalog'),
+        'h3vr2save.levels': ('XP_LIMIT', 'MAX_LEVEL', 'xp_for_level'),
+        'h3vr2save.backups.store': ('BackupStore',),
+        'h3vr2save.service': ('save_to_folder',),
+        'h3vr2save.devices.save_sources': ('find_profile_folder', 'discover_profile_slots'),
+    }
+    loaded = {}
+    for module_name, names in modules.items():
+        module = importlib.import_module(module_name)
+        for name in names:
+            loaded[name] = getattr(module, name)
+    loaded['SAF_CACHE_ROOT'] = importlib.import_module('quest_saf').CACHE_ROOT
+    loaded['restore_backup'] = importlib.import_module('h3vr2save.service').restore
+    loaded['datetime'] = importlib.import_module('datetime').datetime
+    globals().update(loaded)
+    _startup_record('All editor modules imported successfully')
 QUEST_SAVE_ROOT = Path('/sdcard/Android/data/com.rustltd.h3vr2/files/SaveData')
 FALLBACK_SAVE_ROOT = Path('/sdcard/Download/H3VR2_Saves')
 BACKUP_ROOT = Path('/sdcard/Download/H3VR2SaveEditor_Backups')
@@ -543,6 +559,7 @@ class H3VR2EditorApp(App):
     def build(self):
         _startup_record('Kivy App.build entered')
         try:
+            _load_editor_modules()
             editor = FacilityEditor()
             _startup_record('FacilityEditor constructed successfully')
             return editor
