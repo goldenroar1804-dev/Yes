@@ -559,3 +559,21 @@ def test_shizuku_push_script_restores_previous_profile_on_failed_swap(monkeypatc
     assert "mv" in script
     assert "exit 21" in script
     assert "mv /sdcard/Android/data/com.rustltd.h3vr2/files/SaveData/.Profile0.h3vr2save_old /sdcard/Android/data/com.rustltd.h3vr2/files/SaveData/Profile0" in script
+
+
+def test_saf_profile_slot_inference_preserves_selected_profile(monkeypatch):
+    import importlib
+    import types
+
+    kivy = types.ModuleType("kivy")
+    utils = types.ModuleType("kivy.utils")
+    utils.platform = "linux"
+    monkeypatch.setitem(sys.modules, "kivy", kivy)
+    monkeypatch.setitem(sys.modules, "kivy.utils", utils)
+    sys.modules.pop("quest_saf", None)
+    module = importlib.import_module("quest_saf")
+
+    assert module._slot_for_document_name("Profile12") == "Profile12"
+    assert module._slot_for_document_name("footlong.base", "Profile12") == "Profile12"
+    assert module._slot_for_document_name("Profile3", "Profile12") == "Profile3"
+    assert module._slot_for_document_name("SaveData") is None
