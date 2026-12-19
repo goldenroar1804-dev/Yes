@@ -16,6 +16,10 @@ Several recovered modules contain decompiler-incomplete or suspicious code. Two 
 
 That staging lifetime defect is now repaired. The staged files remain available until replacements finish, and cleanup occurs afterward. Regression tests cover the write/read round trip and preservation of unknown envelope fields.
 
+## Latest source audit
+
+A full Python 3.14 compile check has been added to CI for every recovered module. The first compile pass is expected to expose syntax damage that the focused logic tests do not import (including the original Kivy entry point and service module); those findings will be repaired before packaging.
+
 ## Remaining work
 
 - [x] Repaired the headset process-list fallback used when Android does not provide `pidof`; tests now cover both PID and process-list detection.
