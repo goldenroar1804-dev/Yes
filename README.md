@@ -26,13 +26,15 @@ See `docs/source-recovery.md` for the recovery process and
 
 ## Important
 
-All 24 recovered modules parsed, but five modules carry explicit incomplete
-decompiler warnings. Manual inspection found malformed placeholder expressions
-in critical paths. Do not package or install the recovered source as a working
-replacement until those functions are reconstructed and tested.
+A rebuilt Quest test APK has now been produced. The latest build (run
+[50447902290](https://github.com/goldenroar1804-dev/Yes/actions/runs/50447902290))
+passed 42 regression tests, imported 16 modules from the packaged Python
+archive, and loaded the bundled catalog (751 items, 23 flags). Signature,
+alignment, and manifest checks passed.
 
-Keep the original v1.4 APK unchanged. No rebuilt APK has been produced or
-tested on Quest 3 yet.
+The app has **not** yet been installed or tested on a physical Quest 3, and
+inventory/store editing has not yet been verified against a copied real game
+save. Keep the original v1.4 APK unchanged as a rollback copy.
 
 ## Save safety requirements
 
@@ -45,4 +47,4 @@ tested on Quest 3 yet.
 
 ## Quest APK packaging
 
-The manual `Build Quest APK from original v1.4 runtime` workflow downloads the checksum-pinned original APK, compiles reviewed Python 3.14 source into the existing `assets/private.tar`, preserves the original Kivy/SDL2/arm64 runtime and Android manifest, then zipaligns and signs a sideloadable artifact. The output is debug-signed with a workflow-generated key, so it cannot update an install signed with the original developer key; keep the original APK file as the rollback copy. The latest CI APK artifact has been built successfully (run 50446810982). Its packaged private archive passed a 16-module startup import smoke test and the regression suite passed 28 tests, but a successful CI build is not a substitute for installing and testing on Quest 3. The artifact is debug-signed with a generated key and cannot update an original-publisher-signed install; keep the original APK for rollback.
+The manual `Build Quest APK from original v1.4 runtime` workflow downloads the checksum-pinned original APK, compiles reviewed Python 3.14 source into the existing `assets/private.tar`, preserves the original Kivy/SDL2/arm64 runtime and Android manifest, then zipaligns and signs a sideloadable artifact. The output is debug-signed with a workflow-generated key, so it cannot update an install signed with the original developer key; keep the original APK file as the rollback copy. The latest CI APK artifact is run [50447902290](https://github.com/goldenroar1804-dev/Yes/actions/runs/50447902290). It includes `H3VR2-SaveEditor-v1.4-Quest3.apk` and `SHA256SUMS.txt`. APK SHA-256: `014f5565f4dd0f77495110ba0316dba93f555b8dca81f49aa14abe8038eae757`. It is debug-signed with a generated key and cannot update an original-publisher-signed install; uninstall only the old Save Editor app if Android rejects the signature, and keep the original APK for rollback.
