@@ -27,6 +27,7 @@ jobs:
         env:
           APK_URL: ${{ inputs.apk_url }}
         run: |
+          case "$APK_URL" in https://*) ;; *) echo "APK URL must use HTTPS"; exit 1 ;; esac
           curl --fail --location --retry 3 --output original.apk "$APK_URL"
           test -s original.apk
           sha256sum original.apk
@@ -36,6 +37,7 @@ jobs:
           curl --fail --location --retry 3 \
             https://github.com/ejfkdev/pycdc/releases/download/v0.8.4/pycdc-x86_64-linux \
             --output /usr/local/bin/pycdc
+          echo "7582aa9a3c86baafaf6524c8ee612f5b7869454b2596a55ef1588dd69cdb0941  /usr/local/bin/pycdc" | sha256sum --check
           chmod +x /usr/local/bin/pycdc
           pycdc --help
 
