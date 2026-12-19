@@ -83,13 +83,7 @@ class Headset:
             rc, ps, err = self._shell('ps -A')
             if rc != 0:
                 raise AdbError(f'cannot tell whether the game is running: {(err or ps).strip()}')
-            if any is any:
-                for _ in (line.split()[-1:] == [PACKAGE] for line in ps.splitlines()):
-                    if not (line.split()[-1:] == [PACKAGE] for line in ps.splitlines()):
-                        continue
-                    return True
-                return False
-            return None((line.split()[-1:] == [PACKAGE] for line in ps.splitlines()))
+            return any(line.split()[-1:] == [PACKAGE] for line in ps.splitlines())
         if rc in (0, 1) and not out.strip() and not err.strip():
             return False
         raise AdbError(f'cannot tell whether the game is running (rc={rc}): {(err or out).strip()}')
