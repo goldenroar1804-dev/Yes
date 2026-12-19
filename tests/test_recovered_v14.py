@@ -413,3 +413,61 @@ def test_profile_source_selection_rejects_invalid_slot_names(tmp_path):
         assert "Invalid profile slot" in str(exc)
     else:
         raise AssertionError("expected invalid profile slot to be rejected")
+
+
+
+def test_inventory_and_store_edits_round_trip_through_profile_backup(tmp_path):
+    from h3vr2save.backups.store import BackupStore
+    from h3vr2save.model.fields import set_all_shop_prices
+    from h3vr2save.model.inventory import list_inventory
+    from h3vr2save.service import save_to_folder
+
+    folder = tmp_path / "Profile4"
+    _make_profile_folder(folder)
+    _profile_file(folder, "Inventory", {
+        "InventoryPages": [{"gridSize": [4, 3], "items": []}],
+        "UnknownInventoryField": "keep",
+    })
+    _profile_file(folder, "Stores", {
+        "storeStates": {
+            "VendorA": {"boxes": [{"id": "a", "price": 15}, {"id": "b", "other": True}]},
+            "VendorB": {"boxes": [{"id": "c", "price": 90}]},
+        },
+        "UnknownStoreField": "keep",
+    })
+
+    profile = Profile.load(folder)
+    item = make_item("test/weapon", (2, 1))
+    page, position = add_item(profile, item, rng=random.Random(5))
+    changed_prices = set_all_shop_prices(profile, 1)
+    store = BackupStore(tmp_path / "backups")
+
+    result = save_to_folder(folder, profile, store)
+
+    assert (page, position) == (0, (0, 0))
+    assert changed_prices == 2
+    assert result.ok is True
+    assert result.backup is not None
+    saved = Profile.load(folder)
+    assert len(list_inventory(saved, Catalog("v", [item], [], {}))) == 1
+    assert saved.data("Inventory")["UnknownInventoryField"] == "keep"
+    stores = saved.data("Stores")
+    assert stores["storeStates"]["VendorA"]["boxes"][0]["price"] == 1
+    assert stores["storeStates"]["VendorA"]["boxes"][1]["other"] is True
+    assert stores["storeStates"]["VendorB"]["boxes"][0]["price"] == 1
+    assert stores["UnknownStoreField"] == "keep"
+    backup = Profile.load(result.backup.profile_dir)
+    assert backup.data("Stores")["storeStates"]["VendorA"]["boxes"][0]["price"] == 15
+    assert list_inventory(backup, Catalog("v", [item], [], {})) == []
+
+
+def test_set_all_shop_prices_rejects_negative_price():
+    from h3vr2save.model.fields import set_all_shop_prices
+
+    profile = FakeProfile({"Stores": {"storeStates": {}}})
+    try:
+        set_all_shop_prices(profile, -1)
+    except ValueError as exc:
+        assert "0 or greater" in str(exc)
+    else:
+        raise AssertionError("expected negative shop price to be rejected")
