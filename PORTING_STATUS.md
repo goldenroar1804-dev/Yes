@@ -36,7 +36,7 @@ A reproducible packaging script and manual GitHub Actions workflow now target th
 
 ## Latest validation
 
-The packaged APK now passes a headless startup smoke test that imports 16 modules from the actual compiled private archive, including the top-level Kivy entry point. The regression suite now has 26 passing tests, including a profile-folder integration test that adds an inventory item and changes store prices, then verifies both edits and the pre-edit backup after round-tripping through the save files.
+The packaged APK now passes a headless startup smoke test that imports 16 modules from the actual compiled private archive, including the top-level Kivy entry point. The regression suite now has 28 passing tests, including inventory/store round-tripping and SAF cache-pruning checks. SAF sync now removes cached Profile<N> folders that disappeared from the latest complete scan and only persists a URI when Android grants both read and write access.
 
 ## Remaining work
 
@@ -58,4 +58,4 @@ The packaged APK now passes a headless startup smoke test that imports 16 module
 - [x] Build an arm64 Android APK (CI artifact produced; not yet Quest-tested).
 - [ ] Install and test on Quest 3 using a copied save.
 
-**A rebuilt APK artifact has been produced, but it has not been installed or tested on Quest 3.** Latest CI run #4 succeeded after the startup smoke test and expanded integration tests; artifact `H3VR2-SaveEditor-v1.4-Quest3` is 38,126,849 bytes (SHA-256 `cf7ecb586022b3812feb5fb909504407932f81954ee91cd3f2b0a0d5ed86e774`). The suite reports 26 passed and the packaged archive imports 16 modules, including `main`. Static inspection confirms package `org.footlong.h3vr2saveeditor`, min SDK 24, target SDK 34, arm64-v8a support, Kivy `PythonActivity` launcher, landscape orientation, MANAGE_EXTERNAL_STORAGE, and Shizuku permission. It is debug-signed with a generated key, so it cannot update an install signed by the original publisher; keep the original APK for rollback. Quest 3 installation and copied-save testing remain outstanding.
+**A rebuilt APK artifact has been produced, but it has not been installed or tested on Quest 3.** Latest CI run #7 succeeded after the startup smoke test and SAF cache cleanup; artifact `H3VR2-SaveEditor-v1.4-Quest3` is 38,137,190 bytes (SHA-256 `6d37a53cb73a8efbf1de17e94511ef5ece55bcc865fc485b49a7c9e1a8093f8e`). The suite reports 28 passed and the packaged archive imports 16 modules, including `main`. Static inspection confirms package `org.footlong.h3vr2saveeditor`, min SDK 24, target SDK 34, arm64-v8a support, Kivy `PythonActivity` launcher, landscape orientation, MANAGE_EXTERNAL_STORAGE, and Shizuku permission. It is debug-signed with a generated key, so it cannot update an install signed by the original publisher; keep the original APK for rollback. Quest 3 installation and copied-save testing remain outstanding.
