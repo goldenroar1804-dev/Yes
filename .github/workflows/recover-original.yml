@@ -1,0 +1,53 @@
+name: Recover v1.4 Python source
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "Direct HTTPS download URL for the original H3VR2-SaveEditor-v1.4.apk"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Download original APK
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+        run: |
+          curl --fail --location --retry 3 --output original.apk "$APK_URL"
+          test -s original.apk
+          sha256sum original.apk
+
+      - name: Install Python bytecode recovery tool
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/ejfkdev/pycdc/releases/download/v0.8.4/pycdc-x86_64-linux \
+            --output /usr/local/bin/pycdc
+          chmod +x /usr/local/bin/pycdc
+          pycdc --help
+
+      - name: Extract and decompile original modules
+        run: |
+          python tools/recover_original.py original.apk --out recovery
+
+      - name: Upload recovered source and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: h3vr2-save-editor-v1.4-source-recovery
+          path: recovery/
+          if-no-files-found: warn
+          retention-days: 14
