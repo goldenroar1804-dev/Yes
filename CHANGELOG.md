@@ -27,3 +27,10 @@
 - Kept staged compressed save files alive through the replacement phase and guaranteed cleanup afterward.
 - Added regression coverage for profile write round-tripping, unknown envelope-field preservation, and clean no-op writes.
 - No APK rebuilt or released in this update.
+
+## v0.2.2 — Repair headset process detection
+
+- Reconstructed the Android `ps -A` fallback from the original Python 3.14 bytecode.
+- Corrected the decompiler-corrupted generator logic that could return a TypeError instead of a running/not-running result.
+- Added regression tests for the `pidof` path and both process-list outcomes.
+- No APK rebuilt or released in this update.
