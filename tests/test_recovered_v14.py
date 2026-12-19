@@ -302,3 +302,38 @@ def test_save_to_folder_refuses_active_run_without_changing_save(tmp_path):
 
     assert Profile.load(folder).data("Economy")["Money"] == 10
     assert not (tmp_path / "backups").exists()
+
+
+
+def test_saf_cache_replacement_removes_stale_files_and_keeps_new_files(tmp_path):
+    from h3vr2save.devices.saf_cache import replace_cache_slot
+
+    base = tmp_path / "Profile3" / "footlong.base"
+    base.mkdir(parents=True)
+    (base / "OldSave.json.gz").write_bytes(b"old")
+    (base / "stale.json.gz").write_bytes(b"stale")
+
+    result = replace_cache_slot(tmp_path, "Profile3", {"Economy.json.gz": b"new"})
+
+    assert result == tmp_path / "Profile3"
+    assert (result / "footlong.base" / "Economy.json.gz").read_bytes() == b"new"
+    assert not (result / "footlong.base" / "stale.json.gz").exists()
+    assert not (result / "footlong.base" / "OldSave.json.gz").exists()
+
+
+def test_saf_cache_rejects_path_traversal_and_invalid_slot(tmp_path):
+    from h3vr2save.devices.saf_cache import replace_cache_slot
+
+    try:
+        replace_cache_slot(tmp_path, "Profile1", {"../Economy.json.gz": b"bad"})
+    except ValueError as exc:
+        assert "Unsafe" in str(exc)
+    else:
+        raise AssertionError("expected unsafe filename to be rejected")
+
+    try:
+        replace_cache_slot(tmp_path, "../Profile1", {})
+    except ValueError as exc:
+        assert "Invalid profile slot" in str(exc)
+    else:
+        raise AssertionError("expected invalid profile slot to be rejected")
