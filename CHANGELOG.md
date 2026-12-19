@@ -13,3 +13,10 @@
 - No rebuilt or modified APK.
 - No Quest 3 install or live save-editing test.
 - Recovered source remains under review and is not ready to ship.
+
+## v0.2.0 — Recovered logic repair
+
+- Repaired catalog bounds-center parsing and name/ID search.
+- Reconstructed inventory add-item return values and no-room error from bytecode disassembly.
+- Added regression tests and CI workflow for recovered catalog/inventory behavior.
+- No APK rebuilt or released in this update.
