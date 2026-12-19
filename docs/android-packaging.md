@@ -22,3 +22,7 @@ For Quest 3, the first target should be the original arm64-v8a runtime. Keep the
 - The complete Gradle/manifest configuration and signing setup.
 - Whether every original dependency can be rebuilt from source today.
 - Quest installation and save-folder access behavior of a replacement build.
+
+## Preserved desktop helper
+
+The recovered `h3vr2save/app.py` is a separate PySide6 desktop helper and is not the Kivy Android launcher. Its decompiled source contains an invalid placeholder expression. The packaging script therefore preserves the original APK's `h3vr2save/app.pyc` bytecode instead of compiling that damaged source; the actual top-level Kivy `main.py` and the reviewed Android modules are compiled from recovered source.
