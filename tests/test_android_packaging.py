@@ -28,6 +28,7 @@ def _fake_original_apk(path: Path):
     private = _tar_bytes([
         ("main.pyc", b"old main bytecode"),
         ("h3vr2save/old.pyc", b"old module bytecode"),
+        ("h3vr2save/app.pyc", b"original PySide6 helper bytecode"),
         ("catalog/catalog.json", b'{"items": []}'),
     ])
     with zipfile.ZipFile(path, "w") as apk:
@@ -64,6 +65,8 @@ def test_package_apk_compiles_source_and_preserves_original_runtime_assets(tmp_p
             assert "h3vr2save/editor.pyc" in names
             assert "catalog/catalog.json" in names
             assert "h3vr2save/old.pyc" not in names
+            assert "h3vr2save/app.pyc" in names
+            assert archive.extractfile("h3vr2save/app.pyc").read() == b"original PySide6 helper bytecode"
 
 
 def test_package_apk_rejects_unsafe_private_tar_paths(tmp_path):
