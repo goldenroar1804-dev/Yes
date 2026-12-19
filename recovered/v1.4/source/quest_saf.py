@@ -1,6 +1,9 @@
 import json
+import shutil
+import tempfile
 from pathlib import Path
 from kivy.utils import platform
+from h3vr2save.devices.saf_cache import replace_cache_slot
 STATE_FILE = Path('/sdcard/Download/H3VR2SaveEditor_Backups/.saf_uri.json')
 CACHE_ROOT = Path('/sdcard/Download/.h3vr2_saf_cache')
 INITIAL_DOC_ID = 'primary:Android/data/com.rustltd.h3vr2/files/SaveData'
@@ -92,23 +95,24 @@ def pull_saf_to_cache() -> tuple[Path | None, str]:
         CACHE_ROOT.mkdir(parents=True, exist_ok=True)
         total = 0
         for slot, base_id in bases.items():
-            out_dir = CACHE_ROOT / slot / 'footlong.base'
-            out_dir.mkdir(parents=True, exist_ok=True)
+            slot_files = {}
             for fid, fname, _ in _list_children(cr, tree_uri, base_id):
                 if fname and fname.endswith('.json.gz'):
                     furi = DC.buildDocumentUriUsingTree(tree_uri, fid)
                     inp = cr.openInputStream(furi)
-                    data = bytearray()
-                    buf = bytearray(8192)
-                    while True:
-                        n = inp.read(buf)
-                        if n <= 0:
-                            break
-                        data.extend(buf[:n])
-                    inp.close()
-                    (out_dir / fname).write_bytes(bytes(data))
-                    total += 1
-            continue
+                    try:
+                        data = bytearray()
+                        buf = bytearray(8192)
+                        while True:
+                            n = inp.read(buf)
+                            if n <= 0:
+                                break
+                            data.extend(buf[:n])
+                    finally:
+                        inp.close()
+                    slot_files[fname] = bytes(data)
+            replace_cache_slot(CACHE_ROOT, slot, slot_files)
+            total += len(slot_files)
         return CACHE_ROOT, f'SAF synced {len(bases)} profile(s) ({total} files)'
     except Exception as err:
         return None, f'SAF sync error: {err}'
