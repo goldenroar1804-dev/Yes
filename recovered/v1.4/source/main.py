@@ -507,8 +507,63 @@ class FacilityEditor(BoxLayout):
 
 
 class H3VR2EditorApp(App):
+    title = 'H3VR2 Save Editor'
+
     def build(self):
-        return FacilityEditor()
+        try:
+            return FacilityEditor()
+        except BaseException:
+            # Keep the Android activity alive and show the real startup error.
+            # A black splash followed by an immediate exit hides this information.
+            import traceback
+            import tempfile
+            from kivy.uix.scrollview import ScrollView
+
+            details = traceback.format_exc()
+            saved_to = None
+            for candidate in (
+                Path('/sdcard/Download/H3VR2SaveEditor_Backups/startup_crash.log'),
+                Path(tempfile.gettempdir()) / 'H3VR2SaveEditor_startup_crash.log',
+            ):
+                try:
+                    candidate.parent.mkdir(parents=True, exist_ok=True)
+                    candidate.write_text(details, encoding='utf-8')
+                    saved_to = str(candidate)
+                    break
+                except Exception:
+                    continue
+
+            root = BoxLayout(orientation='vertical', padding=12, spacing=8)
+            root.add_widget(Label(
+                text='SAVE EDITOR STARTUP ERROR',
+                size_hint_y=None,
+                height=42,
+                bold=True,
+                color=(1, 0.35, 0.25, 1),
+                font_size='18sp',
+            ))
+            root.add_widget(Label(
+                text='The app stayed open so the error can be read. Send a screenshot of this screen.',
+                size_hint_y=None,
+                height=52,
+                halign='left',
+                valign='middle',
+            ))
+            scroll = ScrollView()
+            error_label = Label(
+                text=details + ('\\n\\nLog saved to: ' + saved_to if saved_to else ''),
+                size_hint_y=None,
+                halign='left',
+                valign='top',
+                font_size='11sp',
+            )
+            error_label.bind(
+                width=lambda widget, width: setattr(widget, 'text_size', (width - 16, None)),
+                texture_size=lambda widget, size: setattr(widget, 'height', size[1] + 20),
+            )
+            scroll.add_widget(error_label)
+            root.add_widget(scroll)
+            return root
 
 
 if __name__ == '__main__':
