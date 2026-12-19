@@ -577,3 +577,28 @@ def test_saf_profile_slot_inference_preserves_selected_profile(monkeypatch):
     assert module._slot_for_document_name("footlong.base", "Profile12") == "Profile12"
     assert module._slot_for_document_name("Profile3", "Profile12") == "Profile3"
     assert module._slot_for_document_name("SaveData") is None
+
+
+def test_inventory_add_refuses_out_of_bounds_saved_items():
+    from h3vr2save.model.inventory import UnreadableInventoryError
+
+    profile = FakeProfile({"Inventory": {"InventoryPages": [
+        {"gridSize": [4, 3], "items": [
+            {"rectMin": [3, 0], "rectSize": [2, 1]}
+        ]}
+    ]}})
+    with pytest.raises(UnreadableInventoryError, match="bounds are invalid"):
+        add_item(profile, make_item("test/new", (1, 1)), rng=random.Random(1))
+
+
+def test_inventory_add_refuses_overlapping_saved_items():
+    from h3vr2save.model.inventory import UnreadableInventoryError
+
+    profile = FakeProfile({"Inventory": {"InventoryPages": [
+        {"gridSize": [4, 3], "items": [
+            {"rectMin": [0, 0], "rectSize": [2, 1]},
+            {"rectMin": [1, 0], "rectSize": [2, 1]},
+        ]}
+    ]}})
+    with pytest.raises(UnreadableInventoryError, match="overlap"):
+        add_item(profile, make_item("test/new", (1, 1)), rng=random.Random(1))
