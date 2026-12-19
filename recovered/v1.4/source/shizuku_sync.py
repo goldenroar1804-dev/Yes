@@ -74,10 +74,10 @@ def _push_script(slot: str, local_slot: Path) -> str:
         "if pidof com.rustltd.h3vr2 >/dev/null 2>&1 "
         "|| ps -A 2>/dev/null | grep -q '[c]om.rustltd.h3vr2'; "
         "then echo H3VR2_RUNNING; exit 20; fi; "
+        f"if [ -e {q(old)} ]; then echo ORPHANED_OLD; exit 22; fi; "
         f"mkdir -p {q(save_root)}; "
         f"rm -rf {q(stage)}; mkdir -p {q(stage)}; "
         f"cp -R {local}/. {q(stage)}/; "
-        f"rm -rf {q(old)}; "
         f"if [ -e {q(target)} ]; then mv {q(target)} {q(old)}; fi; "
         f"if mv {q(stage)} {q(target)}; then rm -rf {q(old)}; "
         f"else if [ -e {q(old)} ]; then mv {q(old)} {q(target)}; fi; "
@@ -98,6 +98,8 @@ def push_via_shizuku(slot: str) -> tuple[bool, str]:
         code, info = _run_shizuku_cmd(_push_script(slot, local_slot))
         if code == 20 or 'H3VR2_RUNNING' in info:
             return False, 'H3VR2 is still running. Quit the game completely before syncing the edited save.'
+        if code == 22 or 'ORPHANED_OLD' in info:
+            return False, 'A previous Shizuku replacement left a recovery folder. Do not sync again yet; restore the .h3vr2save_old folder to its Profile folder first.'
         if code != 0:
             return False, f'Shizuku/Bytezuku staged profile replacement failed ({info}); the previous profile is retained when rollback succeeds.'
         return True, 'Shizuku/Bytezuku replaced the complete Quest profile successfully.'
