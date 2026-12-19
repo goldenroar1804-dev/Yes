@@ -117,3 +117,12 @@
 - Static manifest inspection confirms package `org.footlong.h3vr2saveeditor`, min SDK 24, target SDK 34, landscape orientation, arm64-v8a support, MANAGE_EXTERNAL_STORAGE, and Shizuku API permission.
 - CI run: [50446456391](https://github.com/goldenroar1804-dev/Yes/actions/runs/50446456391). Artifact SHA-256: `29217836163e66bd303354ffaa358648e5d8a10280aff67f9009cc114b442923`.
 - This is a debug-signed test artifact, not a release. It has not been installed or tested on Quest 3. Keep the original APK for rollback; the debug signature will not update an original-publisher-signed installation.
+
+## v0.2.14 — Smoke-test packaged startup and expand save integration tests
+
+- Added a headless smoke test that extracts the APK's compiled private archive and imports 16 packaged modules, including the top-level Kivy entry point.
+- Added an end-to-end synthetic profile test that adds an inventory item, changes store prices, writes the profile, and verifies both edits, unknown fields, and the pre-edit backup.
+- Added validation that negative shop prices are rejected.
+- Latest CI build run: [50446653514](https://github.com/goldenroar1804-dev/Yes/actions/runs/50446653514). Regression suite: 26 passed; packaged startup smoke test: 16 modules imported; APK signature/alignment and manifest checks passed.
+- Latest APK artifact SHA-256: `cf7ecb586022b3812feb5fb909504407932f81954ee91cd3f2b0a0d5ed86e774`.
+- Still a debug-signed test artifact; no Quest 3 install or copied real-save test yet.
