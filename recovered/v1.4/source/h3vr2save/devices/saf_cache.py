@@ -6,7 +6,7 @@ import tempfile
 
 
 _PROFILE = re.compile(r"^Profile[0-9]+$")
-_SAVE_FILE = re.compile(r"^[^/\\\\]+\\.json\\.gz$")
+_SAVE_FILE = re.compile(r"^[^/\\]+\.json\.gz$")
 
 
 def replace_cache_slot(cache_root: Path, slot: str, files: dict[str, bytes]) -> Path:
