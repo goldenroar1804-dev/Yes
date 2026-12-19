@@ -1,3 +1,34 @@
+# Early startup diagnostics: capture failures before Kivy reaches App.build().
+import sys as _startup_sys
+import traceback as _startup_traceback
+from pathlib import Path as _StartupPath
+
+def _startup_record(stage, error=None):
+    try:
+        target = _StartupPath('/sdcard/Download/H3VR2SaveEditor_Backups')
+        target.mkdir(parents=True, exist_ok=True)
+        with (target / 'startup_crash.log').open('a', encoding='utf-8') as stream:
+            stream.write('\\n=== ' + str(stage) + ' ===\\n')
+            if error is not None:
+                stream.write(''.join(_startup_traceback.format_exception(type(error), error, error.__traceback__)))
+    except Exception:
+        pass
+    try:
+        _startup_sys.stderr.write('[H3VR2 Save Editor] ' + str(stage) + '\\n')
+        _startup_sys.stderr.flush()
+    except Exception:
+        pass
+
+def _startup_excepthook(exc_type, exc_value, exc_tb):
+    _startup_record('UNCAUGHT PYTHON STARTUP ERROR', exc_value)
+    try:
+        _startup_sys.__excepthook__(exc_type, exc_value, exc_tb)
+    except Exception:
+        pass
+
+_startup_sys.excepthook = _startup_excepthook
+_startup_record('main.py entered; importing editor modules')
+
 from shizuku_sync import (request_shizuku_permission, pull_via_shizuku, push_via_shizuku, SHIZUKU_CACHE)
 from quest_saf import (launch_quest_folder_picker, pull_saf_to_cache, push_cache_slot_to_saf, get_saved_uri, CACHE_ROOT as SAF_CACHE_ROOT)
 from op_builds import KITS, apply_op_kit
@@ -510,8 +541,11 @@ class H3VR2EditorApp(App):
     title = 'H3VR2 Save Editor'
 
     def build(self):
+        _startup_record('Kivy App.build entered')
         try:
-            return FacilityEditor()
+            editor = FacilityEditor()
+            _startup_record('FacilityEditor constructed successfully')
+            return editor
         except BaseException:
             # Keep the Android activity alive and show the real startup error.
             # A black splash followed by an immediate exit hides this information.
@@ -567,4 +601,10 @@ class H3VR2EditorApp(App):
 
 
 if __name__ == '__main__':
-    H3VR2EditorApp().run()
+    _startup_record('starting H3VR2EditorApp.run()')
+    try:
+        H3VR2EditorApp().run()
+        _startup_record('Kivy event loop exited normally')
+    except BaseException as startup_error:
+        _startup_record('H3VR2EditorApp.run() raised an exception', startup_error)
+        raise
