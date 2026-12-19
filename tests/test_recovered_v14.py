@@ -471,3 +471,29 @@ def test_set_all_shop_prices_rejects_negative_price():
         assert "0 or greater" in str(exc)
     else:
         raise AssertionError("expected negative shop price to be rejected")
+
+
+
+def test_saf_cache_prune_removes_profiles_missing_from_latest_sync(tmp_path):
+    from h3vr2save.devices.saf_cache import prune_cache_slots
+
+    for slot in ("Profile0", "Profile1", "unrelated"):
+        (tmp_path / slot / "footlong.base").mkdir(parents=True)
+
+    removed = prune_cache_slots(tmp_path, {"Profile0"})
+
+    assert removed == ["Profile1"]
+    assert (tmp_path / "Profile0" / "footlong.base").is_dir()
+    assert not (tmp_path / "Profile1").exists()
+    assert (tmp_path / "unrelated" / "footlong.base").is_dir()
+
+
+def test_saf_cache_prune_rejects_invalid_active_slot(tmp_path):
+    from h3vr2save.devices.saf_cache import prune_cache_slots
+
+    try:
+        prune_cache_slots(tmp_path, {"../Profile1"})
+    except ValueError as exc:
+        assert "Invalid active profile slot" in str(exc)
+    else:
+        raise AssertionError("expected invalid active profile slot to be rejected")
