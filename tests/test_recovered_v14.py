@@ -337,3 +337,55 @@ def test_saf_cache_rejects_path_traversal_and_invalid_slot(tmp_path):
         assert "Invalid profile slot" in str(exc)
     else:
         raise AssertionError("expected invalid profile slot to be rejected")
+
+
+
+def test_restore_backup_preserves_current_profile_and_restores_saved_copy(tmp_path):
+    from h3vr2save.backups.store import BackupStore
+    from h3vr2save.model.fields import Economy, get_economy, set_economy
+    from h3vr2save.service import restore
+
+    target_root = tmp_path / "SaveData"
+    target = target_root / "Profile2"
+    _make_profile_folder(target)
+    store = BackupStore(tmp_path / "backups")
+    backup = store.create(
+        target, source="folder", serial=None, game_version=None, profile=2
+    )
+
+    edited = Profile.load(target)
+    set_economy(edited, Economy(money=777, meat=20, metal=30, mustard=40))
+    from h3vr2save.service import save_to_folder
+    assert save_to_folder(target, edited, store).ok
+    assert get_economy(Profile.load(target)).money == 777
+
+    result = restore(backup, target_root, 2, store)
+
+    assert result.ok is True
+    assert result.backup is not None
+    assert get_economy(Profile.load(target)).money == 10
+    assert get_economy(Profile.load(result.backup.profile_dir)).money == 777
+
+
+def test_restore_backup_refuses_tampered_backup_without_touching_target(tmp_path):
+    from h3vr2save.backups.store import BackupStore
+    from h3vr2save.model.fields import Economy, get_economy
+    from h3vr2save.service import GuardError, restore
+
+    target_root = tmp_path / "SaveData"
+    target = target_root / "Profile1"
+    _make_profile_folder(target)
+    store = BackupStore(tmp_path / "backups")
+    backup = store.create(
+        target, source="folder", serial=None, game_version=None, profile=1
+    )
+    (backup.profile_dir / SUBDIR / ("Economy" + SUFFIX)).write_bytes(b"tampered")
+
+    try:
+        restore(backup, target_root, 1, store)
+    except GuardError as exc:
+        assert "changed or is damaged" in str(exc)
+    else:
+        raise AssertionError("expected tampered backup to be rejected")
+
+    assert get_economy(Profile.load(target)).money == 10
