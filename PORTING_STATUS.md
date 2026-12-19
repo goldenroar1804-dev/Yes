@@ -22,6 +22,8 @@ Inspection of the original APK confirms a Kivy/python-for-android launcher, Pyth
 
 ## Latest source audit
 
+Save-source selection now uses only locations that completed a successful pull in the current scan. A failed Shizuku or SAF sync can no longer cause the editor to silently pick an old cached profile from a previous session. Direct Quest storage and the user-selected fallback folder remain available when present.
+
 The backup-restore action now delegates to the guarded restore service instead of deleting the selected profile folder before copying. The service verifies backup checksums, creates a backup of the current profile, checks run state, and uses a staged directory replacement with rollback. Restores from SAF/Shizuku caches are then synced back through the selected transport, with failures reported explicitly.
 
 The Quest Storage Access Framework (SAF) route is now connected to the Kivy UI through a dedicated folder-picker action. Imported profile cache slots are replaced atomically after each pull, preventing stale save files from lingering when the game removes or renames a save. Successful edits to SAF-cached profiles are pushed back through the selected document tree; a failed push is surfaced as a warning rather than reported as a completed device save.
@@ -42,6 +44,7 @@ A reproducible packaging script and manual GitHub Actions workflow now target th
 - [x] Make SAF cache refresh atomic and reject unsafe slot/file names; add regression tests for stale-file removal and traversal rejection.
 - [ ] Restore the complete original Kivy UI and save-management behavior in editable source.
 - [x] Replace destructive UI backup restore with checksum-verified, guarded restore and pre-restore backup; add regression tests for successful restore and tampered-backup rejection.
+- [x] Restrict profile selection to save sources successfully scanned in the current session, preventing stale Shizuku/SAF cache selection; add regression tests.
 - [x] Added folder-save integration tests proving a successful edit creates a pre-edit backup, preserves unknown fields, and refuses writes during an active facility run.
 - [ ] Verify inventory placement, store/economy editing, and other mutations against copied real save fixtures.
 - [ ] Confirm the Android launcher/entrypoint and packaging configuration.
