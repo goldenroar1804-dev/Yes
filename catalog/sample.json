@@ -1,0 +1,38 @@
+{
+  "sourceGameVersion":"20261203O",
+  "sourceSnapshot":"20261203O.json",
+  "itemCount":20,
+  "folderLabels":{
+    "Firearms":"Firearms",
+    "Firearms/Rifle/SelectFireRifle":"Select-Fire Rifles",
+    "Firearms/Pistol/SemiAutomaticPistol":"Semi-Automatic Pistols",
+    "Firearms/Shotgun/BreakActionShotgun":"Break-Action Shotguns",
+    "RoundContainers/Magazine":"Magazines",
+    "Rounds/ShotgunShell":"Shotgun Shells",
+    "Attachments/Bayonet":"Bayonets",
+    "Wearables/Torso/Belt":"Belts",
+    "ToolsAndToys/PowerUps":"Power-Up Capsules"
+  },
+  "items":[
+    {"id":"extref://footlong.base/AK74","name":"AK-74","kind":"firearm","folders":["Firearms/Rifle/SelectFireRifle"],"hidden":false,"footprint":[5,2],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/AKM","name":"AKM","kind":"firearm","folders":["Firearms/Rifle/SelectFireRifle"],"hidden":false,"footprint":[5,2],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/G17Gen3","name":"G17 Gen3 9x19mm","kind":"firearm","folders":["Firearms/Pistol/SemiAutomaticPistol"],"hidden":false,"footprint":[3,2],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/CoachGun12g","name":"Coach Gun 12ga","kind":"firearm","folders":["Firearms/Shotgun/BreakActionShotgun"],"hidden":false,"footprint":[5,2],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/AK74Magazine_545x39_Bakelite30rd","name":"AK-74 30rd 6L20 Bakelite Magazine","kind":"magazine","folders":["RoundContainers/Magazine"],"hidden":false,"footprint":[1,2],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/AK74Magazine_545x39_Bakelite45rd","name":"AK-74 45rd 6L18 Bakelite Magazine","kind":"magazine","folders":["RoundContainers/Magazine"],"hidden":false,"footprint":[1,3],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/AKMagazine_762x39_Stamped30rd","name":"AK 30rd Stamped Magazine","kind":"magazine","folders":["RoundContainers/Magazine"],"hidden":false,"footprint":[1,2],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/Round_12GA_2_75_00Buck","name":"12 Gauge 2¾ #00 Buck","kind":"ammo","folders":["Rounds/ShotgunShell"],"hidden":false,"footprint":[1,1],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/Round_12GA_1_75_LeadRoundSlug","name":"12 Gauge 1¾ Lead Slug","kind":"ammo","folders":["Rounds/ShotgunShell"],"hidden":false,"footprint":[1,1],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/Adapter_HandleRailFlat","name":"L4 Carry Handle Rail","kind":"attachment","folders":["Attachments/RailAdapter"],"hidden":false,"footprint":[2,1],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/BayonetMosin","name":"Mosin Bayonet","kind":"attachment","folders":["Attachments/Bayonet","MeleeWeapons/Bayonet"],"hidden":false,"footprint":[2,1],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/Item/Belt_Tac_Rookie","name":"Rookie Tactical Belt","kind":"wearable","folders":["Wearables/Torso/Belt"],"hidden":false,"footprint":[3,1],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/Item/Gloves_Camo_1","name":"Gloves Camo 1","kind":"wearable","folders":[],"hidden":false,"footprint":[1,1],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/PowerupCapsule_Health","name":"Health Capsule","kind":"capsule","folders":["ToolsAndToys/PowerUps"],"hidden":false,"footprint":[1,1],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/PowerupCapsule_Float","name":"Float Capsule","kind":"capsule","folders":["ToolsAndToys/PowerUps"],"hidden":false,"footprint":[1,1],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/SecCard_L0","name":"SecCard L0","kind":"keycard","folders":[],"hidden":false,"footprint":[1,1],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/SecCard_L1","name":"SecCard L1","kind":"keycard","folders":[],"hidden":false,"footprint":[1,1],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/MeatContainer_Large","name":"Meat Container Large","kind":"container","folders":[],"hidden":false,"footprint":[2,2],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/MetalContainer_Large","name":"Metal Container Large","kind":"container","folders":[],"hidden":false,"footprint":[2,2],"spawnable":true,"storable":true},
+    {"id":"extref://footlong.base/BallisticBlock_AR500Steel_3_175mm","name":"Ballistic Block Armor Steel 1/8 in","kind":"other","folders":["Props/Target/BallisticBlocks"],"hidden":false,"footprint":[2,2],"spawnable":true,"storable":true}
+  ]
+}
