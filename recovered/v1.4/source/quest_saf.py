@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from pathlib import Path
 from kivy.utils import platform
@@ -11,15 +12,24 @@ REQ_CODE = 4242
 def get_saved_uri() -> str | None:
     try:
         if STATE_FILE.exists():
-            return json.loads(STATE_FILE.read_text(encoding='utf-8')).get('uri')
+            state = json.loads(STATE_FILE.read_text(encoding='utf-8'))
+            uri = state.get('uri') if isinstance(state, dict) else None
+            return uri if isinstance(uri, str) and uri else None
     except Exception:
         pass
 
 def _save_uri(uri_str: str):
+    if not isinstance(uri_str, str) or not uri_str:
+        raise ValueError('SAF URI must be a non-empty string')
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    STATE_FILE.write_text(json.dumps({'uri': uri_str}), encoding='utf-8')
+    temporary = STATE_FILE.with_name(STATE_FILE.name + '.tmp')
+    try:
+        temporary.write_text(json.dumps({'uri': uri_str}), encoding='utf-8')
+        os.replace(temporary, STATE_FILE)
+    finally:
+        temporary.unlink(missing_ok=True)
 
-def launch_quest_folder_picker(on_picked):
+def launch_quest_folder_picker(on_picked, on_error=None):
     if platform != 'android':
         return False
     from jnius import autoclass
@@ -42,13 +52,17 @@ def launch_quest_folder_picker(on_picked):
                     Intent.FLAG_GRANT_READ_URI_PERMISSION
                     | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                 )
-                if flags & required != required:
-                    raise PermissionError(
-                        'Quest folder selection must grant both read and write access.'
-                    )
-                PA.mActivity.getContentResolver().takePersistableUriPermission(uri, flags)
-                _save_uri(uri.toString())
-                on_picked(uri.toString())
+                try:
+                    if flags & required != required:
+                        raise PermissionError(
+                            'Quest folder selection must grant both read and write access.'
+                        )
+                    PA.mActivity.getContentResolver().takePersistableUriPermission(uri, flags)
+                    _save_uri(uri.toString())
+                    on_picked(uri.toString())
+                except Exception as err:
+                    if on_error is not None:
+                        on_error(str(err))
 
     activity.bind(on_activity_result=_on_result)
     intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
