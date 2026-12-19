@@ -1,31 +1,38 @@
 # Recovering the original v1.4 source
 
-The supplied v1.4 APK contains CPython 3.14 bytecode in
-`assets/private.tar`, not editable `.py` source files. Its bytecode magic is
-`2b0e0d0a`.
+The original v1.4 APK contains CPython 3.14 bytecode in `assets/private.tar`,
+not editable Python source. The bytecode magic is `2b0e0d0a`.
 
-This repository now includes `tools/recover_original.py`, which:
+## Recovery workflow
 
-1. Reads the APK as a ZIP archive and extracts only `.pyc` members from
-   `assets/private.tar`.
-2. Rejects unexpected bytecode versions and unsafe archive paths.
-3. Runs a Python 3.14-compatible `pycdc` executable without executing the
-   recovered program.
-4. Checks whether each recovered module parses and writes a JSON report.
+The manual GitHub Actions workflow **Recover v1.4 Python source**:
 
-## Run in GitHub Actions
+1. Downloads the original APK from a direct HTTPS URL.
+2. Extracts the embedded `.pyc` modules without executing them.
+3. Uses the pinned pycdc-rs v0.8.4 binary to generate source.
+4. Checks whether recovered modules parse.
+5. Runs `tools/audit_recovered.py` under Python 3.14 to disassemble every
+   recovered code object and identify suspicious decompiler output.
+6. Uploads source, bytecode, disassembly, and reports as a 90-day artifact.
 
-The workflow **Recover v1.4 Python source** is manually triggered and expects a
-direct HTTPS download URL for the original APK. It uses pycdc-rs v0.8.4, then
-uploads the recovered files and report as a temporary Actions artifact.
+The workflow is manually triggered and expects a direct HTTPS download URL.
+The APK attached to a ChatGPT conversation is not automatically available to
+GitHub Actions.
 
-Do not publish the recovered files as a working app without reviewing them.
-Decompiler output must be checked against the bytecode and the original
-application's behavior; syntactically valid source is not proof of equivalence.
+## Important limitation
+
+A successful decompilation or syntax parse does not prove the source matches
+the original program. The first successful recovery produced 24 source modules,
+but five carry explicit incomplete-decompilation warnings. Manual review also
+found malformed expressions in important app, inventory, headset, and backup
+paths. These must be reconstructed from bytecode disassembly and tested before
+packaging.
+
+See `docs/recovery-review.md` for the initial findings.
 
 ## After recovery
 
-The next work is to compare the recovered modules with the existing port,
-restore the original UI and save-management behavior, then make small,
-testable changes. Only after that should the Android packaging workflow be
-reconnected. No rebuilt APK is produced by this recovery workflow.
+Preserve original bytecode as evidence. Reconstruct incomplete functions,
+confirm the Android entrypoint and packaging metadata, restore the original UI,
+and add regression tests using copied save fixtures. Only then build an arm64
+APK and test it on Quest 3. The recovery workflow does not build an APK.
