@@ -537,6 +537,8 @@ def test_shizuku_push_script_uses_staging_and_refuses_running_game(monkeypatch, 
     assert "pidof com.rustltd.h3vr2" in script
     assert "h3vr2save_new" in script
     assert "h3vr2save_old" in script
+    assert "ORPHANED_OLD" in script
+    assert "exit 22" in script
     assert "cp -R" in script
     assert "cache slot" in script
     with pytest.raises(ValueError):
