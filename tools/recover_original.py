@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import io
 import shutil
 import subprocess
 import sys
@@ -29,8 +30,17 @@ def extract_pyc(apk_path: Path, output_dir: Path) -> list[Path]:
             raise RuntimeError(f"APK is missing {PRIVATE_TAR}") from exc
 
     extracted: list[Path] = []
-    import io
-    with tarfile.open(fileobj=io.BytesIO(payload), mode="r:") as archive:
+    # Android/python-for-android private archives may be compressed despite
+    # the .tar suffix. r:* detects uncompressed tar, gzip, bzip2 and xz.
+    try:
+        archive_context = tarfile.open(fileobj=io.BytesIO(payload), mode="r:*")
+    except tarfile.ReadError as exc:
+        preview = payload[:16].hex()
+        raise RuntimeError(
+            f"{PRIVATE_TAR} is not a supported tar stream "
+            f"(first 16 bytes={preview}); archive may use another compression format"
+        ) from exc
+    with archive_context as archive:
         for member in archive.getmembers():
             if not member.isfile() or not member.name.endswith(".pyc"):
                 continue
