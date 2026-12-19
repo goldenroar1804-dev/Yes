@@ -142,3 +142,24 @@
 - APK alignment, signature verification, and manifest inspection passed in CI run [50446810982](https://github.com/goldenroar1804-dev/Yes/actions/runs/50446810982).
 - Artifact SHA-256: `6d37a53cb73a8efbf1de17e94511ef5ece55bcc865fc485b49a7c9e1a8093f8e`.
 - Still awaiting Quest 3 installation and copied-real-save testing.
+
+## v0.2.17 — Save-source, inventory, and sync safety
+
+- Profile discovery now finds all existing numeric Profile<N> slots instead of hardcoding Profile0–Profile2.
+- SAF selection supports SaveData, individual Profile<N>, and direct footlong.base selections without mislabeling the profile.
+- SAF writes are read-back verified; obsolete .json.gz documents are removed only after all replacement files verify.
+- Persisted SAF URI state is atomic, and asynchronous picker permission failures are surfaced in the app log.
+- Shizuku sync stages and replaces the complete Profile<N>/footlong.base directory, refuses to overwrite orphan recovery folders, and refuses to sync while H3VR2 is running.
+- Inventory placement rejects malformed or overlapping saved rectangles, validates catalog footprint/bounds data, and skips intentionally unopened pages.
+- Profile write rollback failures are surfaced instead of silently ignored.
+- Added host-shell integration tests for Shizuku replacement, running-game refusal, and orphan recovery protection.
+
+## v0.2.18 — Rebuilt APK and packaged catalog validation
+
+- Build run [50447736864](https://github.com/goldenroar1804-dev/Yes/actions/runs/50447736864) succeeded.
+- Regression suite: 42 passed.
+- Packaged private archive smoke test: 16 modules imported, including the Kivy entry point.
+- Packaged catalog loaded successfully: game version `20261203O`, 751 items, 23 flags.
+- APK signature verification, zip alignment, and manifest inspection passed.
+- Artifact archive SHA-256: `fc01d6b4eb8de7563eec7722ce627e5225c30cb9e08fe29fc2077a52a9d946ed`.
+- The APK is debug-signed and still needs a real Quest 3 install and copied-save test.
