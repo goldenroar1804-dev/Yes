@@ -56,3 +56,9 @@
 - Restored archive path-traversal checks, staged extraction, existing-install rollback, cleanup, and executable permissions.
 - Added tests for successful download and malicious ZIP path rejection.
 - No APK rebuilt or released in this update.
+
+## v0.2.6 — Add full recovered-source compile validation
+
+- Expanded CI to compile-check every recovered Python module with Python 3.14 before running regression tests.
+- This catches decompiler-created syntax errors outside the currently tested catalog/inventory paths.
+- No APK rebuilt or released in this update.
