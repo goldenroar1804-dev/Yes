@@ -24,7 +24,7 @@ REQUIRED_APK_ENTRIES = (
     "lib/arm64-v8a/libpython3.14.so",
     "lib/arm64-v8a/libmain.so",
 )
-SIGNATURE_SUFFIXES = (".RSA", ".DSA", ".EC", ".SF")
+SIGNATURE_SUFFIXES = (".RSA", ".DSA", ".EC", ".SF", ".MF")
 
 
 def _safe_extract_private_tar(payload: bytes, destination: Path) -> None:
@@ -136,9 +136,7 @@ def package_apk(apk_path: Path, source_root: Path, output_path: Path) -> int:
         with zipfile.ZipFile(temporary_output, "r") as check:
             if APK_ARCHIVE not in check.namelist():
                 raise ValueError("Rebuilt APK is missing assets/private.tar")
-            if _is_old_signature("META-INF/CERT.RSA") and any(
-                _is_old_signature(n) for n in check.namelist()
-            ):
+            if any(_is_old_signature(n) for n in check.namelist()):
                 raise ValueError("Stale APK signature files were not removed")
             with tarfile.open(fileobj=io.BytesIO(check.read(APK_ARCHIVE)), mode="r:*") as archive:
                 compiled = set(archive.getnames())
