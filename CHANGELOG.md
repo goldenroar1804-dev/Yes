@@ -34,3 +34,11 @@
 - Corrected the decompiler-corrupted generator logic that could return a TypeError instead of a running/not-running result.
 - Added regression tests for the `pidof` path and both process-list outcomes.
 - No APK rebuilt or released in this update.
+
+## v0.2.3 — Repair backup manifest validation
+
+- Reconstructed backup-manifest validation from the original Python 3.14 bytecode.
+- Rejects boolean/negative profile numbers and malformed checksum maps.
+- Filters OS metadata entries and ignores manifests whose profile directory is missing.
+- Added regression tests for valid manifests and invalid field types.
+- No APK rebuilt or released in this update.
