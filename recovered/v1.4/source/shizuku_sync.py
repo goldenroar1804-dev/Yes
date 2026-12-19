@@ -76,7 +76,7 @@ def _push_script(slot: str, local_slot: Path) -> str:
         "then echo H3VR2_RUNNING; exit 20; fi; "
         f"mkdir -p {q(save_root)}; "
         f"rm -rf {q(stage)}; mkdir -p {q(stage)}; "
-        f"cp -a {local}/. {q(stage)}/; "
+        f"cp -R {local}/. {q(stage)}/; "
         f"rm -rf {q(old)}; "
         f"if [ -e {q(target)} ]; then mv {q(target)} {q(old)}; fi; "
         f"if mv {q(stage)} {q(target)}; then rm -rf {q(old)}; "
