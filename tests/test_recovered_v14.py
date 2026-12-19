@@ -248,3 +248,57 @@ def test_download_platform_tools_rejects_zip_path_traversal(tmp_path, monkeypatc
         raise AssertionError("expected unsafe archive path to be rejected")
     assert not (tmp_path.parent / "escape.txt").exists()
     assert not (tmp_path / "platform-tools.zip.part").exists()
+
+
+def _make_profile_folder(folder: Path, *, running=False):
+    _profile_file(folder, "Economy", {
+        "Money": 10, "Meat": 20, "Metal": 30, "Mustard": 40,
+        "UnknownEconomyField": "preserve",
+    })
+    _profile_file(folder, "Experience", {"Experience": 1234})
+    _profile_file(folder, "FacilityRunHistory", {"History": []})
+    if running:
+        _profile_file(folder, "FacilityRunInProgress", {"run": {"active": True}})
+
+
+def test_save_to_folder_creates_backup_and_writes_only_edited_profile(tmp_path):
+    from h3vr2save.model.fields import Economy, get_economy, set_economy
+    from h3vr2save.service import save_to_folder
+
+    folder = tmp_path / "Profile2"
+    _make_profile_folder(folder)
+    profile = Profile.load(folder)
+    set_economy(profile, Economy(money=999, meat=20, metal=30, mustard=40))
+    store = __import__("h3vr2save.backups.store", fromlist=["BackupStore"]).BackupStore(
+        tmp_path / "backups"
+    )
+
+    result = save_to_folder(folder, profile, store)
+
+    assert result.ok is True
+    assert result.backup is not None
+    assert result.backup.profile == 2
+    assert get_economy(Profile.load(folder)).money == 999
+    assert get_economy(Profile.load(result.backup.profile_dir)).money == 10
+    assert Profile.load(folder).data("Economy")["UnknownEconomyField"] == "preserve"
+
+
+def test_save_to_folder_refuses_active_run_without_changing_save(tmp_path):
+    from h3vr2save.model.fields import Economy, set_economy
+    from h3vr2save.service import GuardError, save_to_folder
+    from h3vr2save.backups.store import BackupStore
+
+    folder = tmp_path / "Profile1"
+    _make_profile_folder(folder, running=True)
+    profile = Profile.load(folder)
+    set_economy(profile, Economy(money=777, meat=20, metal=30, mustard=40))
+
+    try:
+        save_to_folder(folder, profile, BackupStore(tmp_path / "backups"))
+    except GuardError as exc:
+        assert "run in progress" in str(exc).lower()
+    else:
+        raise AssertionError("expected active-run guard to refuse the write")
+
+    assert Profile.load(folder).data("Economy")["Money"] == 10
+    assert not (tmp_path / "backups").exists()
