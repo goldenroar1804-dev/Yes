@@ -32,7 +32,7 @@ def _last_segment(ref_id: 'str') -> 'str':
 
 def _item(d: 'dict') -> 'CatalogItem':
     fp, bc = d.get('footprint'), d.get('boundsCenter')
-    return CatalogItem(id=d['id'], name=d.get('name') or _last_segment(d['id']), kind=d.get('kind', 'other'), folders=list(d.get('folders', [])), hidden=bool(d.get('hidden', False)), footprint=tuple(fp) if fp is not None else None, spawnable=bool(d.get('spawnable', False)), storable=bool(d.get('storable', False)), bounds_center=tuple(bc) if bc is None else None)
+    return CatalogItem(id=d['id'], name=d.get('name') or _last_segment(d['id']), kind=d.get('kind', 'other'), folders=list(d.get('folders', [])), hidden=bool(d.get('hidden', False)), footprint=tuple(fp) if fp is not None else None, spawnable=bool(d.get('spawnable', False)), storable=bool(d.get('storable', False)), bounds_center=tuple(bc) if bc is not None else None)
 
 def _flag(d: 'dict') -> 'CatalogFlag':
     return CatalogFlag(key=d['key'], group=d['group'], min=d.get('min'), max=d.get('max'), initial=d.get('initial'), label=d['label'])
@@ -82,7 +82,7 @@ class Catalog:
 
     def search(self, text: 'str') -> 'list[CatalogItem]':
         needle = text.casefold()
-        return [i for i in self.items if needle in i.name.casefold() if needle in i.id.casefold()]
+        return [i for i in self.items if needle in i.name.casefold() or needle in i.id.casefold()]
 
 
 _CATALOG_NAME = re.compile('^\\d{8}[A-Z]?\\.json$')
