@@ -102,6 +102,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: H3VR2-SaveEditor-v1.4-Quest3
-          path: |\n            build/H3VR2-SaveEditor-v1.4-Quest3.apk\n            build/SHA256SUMS.txt
+          path: |
+            build/H3VR2-SaveEditor-v1.4-Quest3.apk
+            build/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
