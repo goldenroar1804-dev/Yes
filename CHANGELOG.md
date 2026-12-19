@@ -107,3 +107,13 @@
 - Profile lookup no longer falls through to stale Shizuku/SAF cache folders after a failed sync.
 - Added source-selection validation and regression tests.
 - No APK rebuilt or Quest-installed in this update.
+
+## v0.2.13 — First Quest APK artifact built
+
+- Ran the new APK packaging workflow successfully against the checksum-pinned original v1.4 APK.
+- Compiled 25 reviewed Python modules into the original private archive and preserved the original PySide6 desktop helper bytecode rather than compiling its damaged decompilation.
+- Preserved the original Kivy/PythonActivity launcher, Python 3.14 runtime, SDL2 libraries, and arm64-v8a native libraries.
+- Zipaligned and debug-signed the resulting APK; signature verification and alignment checks passed.
+- Static manifest inspection confirms package `org.footlong.h3vr2saveeditor`, min SDK 24, target SDK 34, landscape orientation, arm64-v8a support, MANAGE_EXTERNAL_STORAGE, and Shizuku API permission.
+- CI run: [50446456391](https://github.com/goldenroar1804-dev/Yes/actions/runs/50446456391). Artifact SHA-256: `29217836163e66bd303354ffaa358648e5d8a10280aff67f9009cc114b442923`.
+- This is a debug-signed test artifact, not a release. It has not been installed or tested on Quest 3. Keep the original APK for rollback; the debug signature will not update an original-publisher-signed installation.
