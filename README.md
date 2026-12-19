@@ -41,3 +41,8 @@ tested on Quest 3 yet.
 - Validate edited saves before writing them back.
 - Use Android Storage Access Framework (SAF) for user-selected save folders.
 - Detect Shizuku/ADB access at runtime; never assume it is available.
+
+
+## Quest APK packaging
+
+The manual `Build Quest APK from original v1.4 runtime` workflow downloads the checksum-pinned original APK, compiles reviewed Python 3.14 source into the existing `assets/private.tar`, preserves the original Kivy/SDL2/arm64 runtime and Android manifest, then zipaligns and signs a sideloadable artifact. The output is debug-signed with a workflow-generated key, so it cannot update an install signed with the original developer key; keep the original APK file as the rollback copy. A successful CI build is not a substitute for installing and testing on Quest 3.
