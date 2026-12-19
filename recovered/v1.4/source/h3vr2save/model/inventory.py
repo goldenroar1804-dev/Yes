@@ -153,11 +153,9 @@ def add_item(p: 'Profile', item: 'CatalogItem', page: 'int | None'=None, *, rng:
         rng = rng or random.Random()
         pg['items'].append({'contents': {'Objects': [{'ItemDef': item.id, 'Transform': {'Position': [0.0, 0.0, 0.0], 'Rotation': list(IDENTITY)}, 'InstanceSeed': rng.randint(-2147483648, 2147483647), 'Components': []}], 'Affixments': [], 'GridSize': [w, h], 'Version': 0}, 'rectMin': [spot[0], spot[1]], 'rectSize': [w, h], 'position': _position(pg['gridSize'], spot, (w, h), item.bounds_center), 'rotation': list(IDENTITY)})
         p.set_data(NAME, data)
-        return page
+        return n, spot
     if unreadable:
         raise UnreadableInventoryError(f'No room for {item.name} ({w}x{h}) on the pages that can be read. Page ' + ', '.join((str(n + 1) for n in unreadable)) + ' holds an item whose place cannot be read, so nothing is added there: the new item could land on top of it.')
     if page is not None:
         raise NoRoomError(f'no room for {item.name} ({w}x{h})' + f' on page {page}')
-    raise None(None + '')
-
-# WARNING: Decompyle incomplete
+    raise NoRoomError(f'no room for {item.name} ({w}x{h})')
