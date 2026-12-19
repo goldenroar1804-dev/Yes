@@ -22,6 +22,8 @@ Inspection of the original APK confirms a Kivy/python-for-android launcher, Pyth
 
 ## Latest source audit
 
+The Quest Storage Access Framework (SAF) route is now connected to the Kivy UI through a dedicated folder-picker action. Imported profile cache slots are replaced atomically after each pull, preventing stale save files from lingering when the game removes or renames a save. Successful edits to SAF-cached profiles are pushed back through the selected document tree; a failed push is surfaced as a warning rather than reported as a completed device save.
+
 A full Python 3.14 compile check has been added to CI for every recovered module. The first compile pass is expected to expose syntax damage that the focused logic tests do not import (including the original Kivy entry point and service module); those findings will be repaired before packaging.
 
 ## Remaining work
@@ -30,6 +32,8 @@ A full Python 3.14 compile check has been added to CI for every recovered module
 - [x] Reconstructed backup-manifest validation from original bytecode, including strict profile/checksum types and metadata filtering.
 - [x] Reconstructed the platform-tools download/extract flow from bytecode, restoring download-before-open ordering and archive path-traversal validation.
 - [ ] Reconstruct and test remaining incomplete functions, especially ADB transfer and app startup.
+- [x] Wire the Android SAF folder picker into the main Kivy screen and route profile pulls/saves through its cache.
+- [x] Make SAF cache refresh atomic and reject unsafe slot/file names; add regression tests for stale-file removal and traversal rejection.
 - [ ] Restore the complete original Kivy UI and save-management behavior in editable source.
 - [x] Added folder-save integration tests proving a successful edit creates a pre-edit backup, preserves unknown fields, and refuses writes during an active facility run.
 - [ ] Verify inventory placement, store/economy editing, and other mutations against copied real save fixtures.
