@@ -92,3 +92,11 @@
 - Sync restored SAF/Shizuku cache profiles back through the selected transport and report sync failures.
 - Added regression tests for restoring while preserving the previous profile and rejecting tampered backups.
 - No APK rebuilt or Quest-installed in this update.
+
+## v0.2.11 — Add reproducible Quest APK packaging
+
+- Added a private-archive packager that compiles the recovered Python 3.14 sources into the original APK's `assets/private.tar` while preserving catalog assets and the existing Kivy/SDL2/arm64 runtime.
+- Added archive path validation and stale-signature removal before APK re-signing.
+- Added package-script tests for module compilation, runtime-asset preservation, and unsafe archive rejection.
+- Added a manual GitHub Actions workflow that verifies the pinned original APK SHA-256, runs all regression tests, zipaligns and debug-signs the APK, verifies the signature, and uploads the Quest artifact.
+- The workflow has not yet been run; no APK build or Quest test is claimed.
