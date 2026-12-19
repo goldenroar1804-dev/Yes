@@ -1,9 +1,7 @@
 import json
-import shutil
-import tempfile
 from pathlib import Path
 from kivy.utils import platform
-from h3vr2save.devices.saf_cache import replace_cache_slot
+from h3vr2save.devices.saf_cache import replace_cache_slot, prune_cache_slots
 STATE_FILE = Path('/sdcard/Download/H3VR2SaveEditor_Backups/.saf_uri.json')
 CACHE_ROOT = Path('/sdcard/Download/.h3vr2_saf_cache')
 INITIAL_DOC_ID = 'primary:Android/data/com.rustltd.h3vr2/files/SaveData'
@@ -35,7 +33,18 @@ def launch_quest_folder_picker(on_picked):
         if res == -1 and data is not None:
             uri = data.getData()
             if uri is not None:
-                flags = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                flags = data.getFlags() & (
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                )
+                required = (
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                )
+                if flags & required != required:
+                    raise PermissionError(
+                        'Quest folder selection must grant both read and write access.'
+                    )
                 PA.mActivity.getContentResolver().takePersistableUriPermission(uri, flags)
                 _save_uri(uri.toString())
                 on_picked(uri.toString())
@@ -94,6 +103,7 @@ def pull_saf_to_cache() -> tuple[Path | None, str]:
             return None, f'SAF connected ({root_id}), but no footlong.base found inside'
         CACHE_ROOT.mkdir(parents=True, exist_ok=True)
         total = 0
+        active_slots = set()
         for slot, base_id in bases.items():
             slot_files = {}
             for fid, fname, _ in _list_children(cr, tree_uri, base_id):
@@ -112,8 +122,13 @@ def pull_saf_to_cache() -> tuple[Path | None, str]:
                         inp.close()
                     slot_files[fname] = bytes(data)
             replace_cache_slot(CACHE_ROOT, slot, slot_files)
+            if slot_files:
+                active_slots.add(slot)
             total += len(slot_files)
-        return CACHE_ROOT, f'SAF synced {len(bases)} profile(s) ({total} files)'
+        prune_cache_slots(CACHE_ROOT, active_slots)
+        if not active_slots:
+            return None, f'SAF connected ({root_id}), but no profile save files were found'
+        return CACHE_ROOT, f'SAF synced {len(active_slots)} profile(s) ({total} files)'
     except Exception as err:
         return None, f'SAF sync error: {err}'
 
