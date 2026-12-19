@@ -22,7 +22,7 @@ function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").t
 function load(){fetch("../catalog/items.json").then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>fetch(sampleUrl).then(r=>r.json())).then(d=>{catalog=d;init()}).catch(()=>{$("total").textContent="Catalog missing";$("items").innerHTML='<div class="empty">Could not load catalog data. Run tools/extract_catalog.py with your v1.4 APK.</div>'})}
 function init(){
  const items=catalog.items||[]; $("total").textContent=(catalog.itemCount||items.length)+" storable items";
- $("source").textContent="Game "+(catalog.sourceGameVersion||"catalog");
+ $("source").textContent=catalog.isSample?"Sample catalog · "+items.length+" items":"Game "+(catalog.sourceGameVersion||"catalog");
  const folders=Object.keys(catalog.folderLabels||{}).sort((a,b)=>label(a).localeCompare(label(b)));
  folders.forEach(f=>{const o=document.createElement("option");o.value=f;o.textContent=label(f);$("folder").append(o)});
  const kinds=[...new Set(items.map(x=>x.kind||"other"))].sort((a,b)=>(labels[a]||a).localeCompare(labels[b]));
