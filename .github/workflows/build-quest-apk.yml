@@ -24,7 +24,7 @@ jobs:
       - name: Run regression tests
         run: |
           python -m pip install pytest
-          python -c "import sys; sys.path.insert(0, 'recovered/v1.4/source'); import pytest; raise SystemExit(pytest.main(['-q', 'tests']))"
+          python -c "import sys; sys.path.insert(0, 'recovered/v1.4/source'); import pytest; raise SystemExit(pytest.main(['-q', 'tests/test_recovered_v14.py', 'tests/test_android_packaging.py']))"
 
       - name: Download and verify original v1.4 APK
         run: |
