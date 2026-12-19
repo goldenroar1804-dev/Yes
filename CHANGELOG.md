@@ -76,3 +76,11 @@
 - Confirmed the original Android runtime is Kivy/python-for-Android with Python 3.14 and SDL2; the top-level `main.pyc` is the launcher entry point.
 - Documented the arm64-v8a target and identified the incomplete PySide6 module as unsuitable for the Android rebuild.
 - No APK rebuilt or released.
+
+## v0.2.9 — Repair Quest folder access and cache sync
+
+- Added a dedicated Android folder-picker action to the original Kivy screen.
+- Connected SAF folder pulls to profile discovery and saves back through the persisted document-tree permission.
+- Replaced each cached profile atomically after a complete pull, removing stale save files without modifying the selected Quest source folder.
+- Added filename/profile validation and regression tests for stale-cache removal and path traversal rejection.
+- No APK rebuilt or Quest-installed in this update.
