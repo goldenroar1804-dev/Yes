@@ -20,6 +20,7 @@ That staging lifetime defect is now repaired. The staged files remain available 
 
 - [x] Repaired the headset process-list fallback used when Android does not provide `pidof`; tests now cover both PID and process-list detection.
 - [x] Reconstructed backup-manifest validation from original bytecode, including strict profile/checksum types and metadata filtering.
+- [x] Reconstructed the platform-tools download/extract flow from bytecode, restoring download-before-open ordering and archive path-traversal validation.
 - [ ] Reconstruct and test remaining incomplete functions, especially ADB transfer and app startup.
 - [ ] Restore the complete original Kivy UI and save-management behavior in editable source.
 - [ ] Verify inventory placement, store/economy editing, and other mutations against copied save fixtures.
