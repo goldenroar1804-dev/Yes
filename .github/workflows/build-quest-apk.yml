@@ -6,6 +6,7 @@ on:
     paths:
       - "recovered/v1.4/source/**"
       - "tools/package_android.py"
+      - "tools/smoke_test_private.py"
       - "tests/test_recovered_v14.py"
       - "tests/test_android_packaging.py"
       - ".github/workflows/build-quest-apk.yml"
