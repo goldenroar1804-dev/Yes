@@ -109,6 +109,8 @@ def _first_fit(pg, w: 'int', h: 'int') -> 'tuple[int, int] | None':
     if grid is None or not isinstance(items, list):
         raise UnreadableInventoryError('the page cannot be read')
     gw, gh = grid
+    if gw <= 0 or gh <= 0:
+        raise UnreadableInventoryError('the page has an invalid grid size')
     taken = set()
     for it in items:
         rect_min = _pair(it.get('rectMin')) if isinstance(it, dict) else None
@@ -116,7 +118,12 @@ def _first_fit(pg, w: 'int', h: 'int') -> 'tuple[int, int] | None':
         if rect_min is None or rect_size is None:
             raise UnreadableInventoryError("an item's place cannot be read")
         (x0, y0), (rw, rh) = rect_min, rect_size
-        taken.update(((x, y) for x in range(x0, x0 + max(rw, 1)) for y in range(y0, y0 + max(rh, 1))))
+        if rw <= 0 or rh <= 0 or x0 < 0 or y0 < 0 or x0 + rw > gw or y0 + rh > gh:
+            raise UnreadableInventoryError("an item's saved grid bounds are invalid")
+        cells = {(x, y) for x in range(x0, x0 + rw) for y in range(y0, y0 + rh)}
+        if taken.intersection(cells):
+            raise UnreadableInventoryError("two saved items overlap on the grid")
+        taken.update(cells)
     for y in range(gh - h + 1):
         for x in range(gw - w + 1):
             if not all(((x + i, y + j) not in taken for i in range(w) for j in range(h))):
