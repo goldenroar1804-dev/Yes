@@ -190,3 +190,61 @@ def test_backup_manifest_rejects_non_string_checksum_entries(tmp_path):
 
     _make_backup_manifest(tmp_path, md5s={"file": 123})
     assert _read_manifest(tmp_path) is None
+
+
+def _zip_bytes(entries):
+    import io
+    import zipfile
+
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as archive:
+        for name, content in entries:
+            archive.writestr(name, content)
+    return stream.getvalue()
+
+
+class _FakeResponse:
+    def __init__(self, payload):
+        import io
+        self._stream = io.BytesIO(payload)
+        self.headers = {"Content-Length": str(len(payload))}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self, size=-1):
+        return self._stream.read(size)
+
+
+def test_download_platform_tools_downloads_before_opening_zip(tmp_path, monkeypatch):
+    from h3vr2save.devices import adb
+
+    payload = _zip_bytes([("platform-tools/adb", "fake adb binary")])
+    monkeypatch.setattr(adb.urllib.request, "urlopen", lambda *a, **k: _FakeResponse(payload))
+    progress = []
+    exe = adb.download_platform_tools(tmp_path, lambda done, total: progress.append((done, total)))
+
+    assert exe.read_text() == "fake adb binary"
+    assert progress[-1] == (len(payload), len(payload))
+    assert not (tmp_path / "platform-tools.zip.part").exists()
+
+
+def test_download_platform_tools_rejects_zip_path_traversal(tmp_path, monkeypatch):
+    from h3vr2save.devices import adb
+
+    payload = _zip_bytes([
+        ("platform-tools/adb", "fake adb binary"),
+        ("../../escape.txt", "not allowed"),
+    ])
+    monkeypatch.setattr(adb.urllib.request, "urlopen", lambda *a, **k: _FakeResponse(payload))
+    try:
+        adb.download_platform_tools(tmp_path, lambda *_: None)
+    except ValueError as exc:
+        assert "unsafe path" in str(exc)
+    else:
+        raise AssertionError("expected unsafe archive path to be rejected")
+    assert not (tmp_path.parent / "escape.txt").exists()
+    assert not (tmp_path / "platform-tools.zip.part").exists()
