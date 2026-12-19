@@ -34,6 +34,10 @@ A full Python 3.14 compile check has been added to CI for every recovered module
 
 A reproducible packaging script and manual GitHub Actions workflow now target the original APK instead of trying to recreate its native Kivy/python-for-Android runtime from scratch. The workflow verifies the pinned original APK SHA-256, compiles all reviewed Python 3.14 modules into the embedded private archive, preserves the original Android manifest and arm64 native libraries, then zipaligns and debug-signs the result. The generated artifact still requires a Quest 3 install test. Because it is signed with a generated debug key, it cannot update an existing install signed by the original publisher; retain the original APK as rollback.
 
+## Latest validation
+
+The packaged APK now passes a headless startup smoke test that imports 16 modules from the actual compiled private archive, including the top-level Kivy entry point. The regression suite now has 26 passing tests, including a profile-folder integration test that adds an inventory item and changes store prices, then verifies both edits and the pre-edit backup after round-tripping through the save files.
+
 ## Remaining work
 
 - [x] Repaired the headset process-list fallback used when Android does not provide `pidof`; tests now cover both PID and process-list detection.
@@ -46,11 +50,12 @@ A reproducible packaging script and manual GitHub Actions workflow now target th
 - [x] Replace destructive UI backup restore with checksum-verified, guarded restore and pre-restore backup; add regression tests for successful restore and tampered-backup rejection.
 - [x] Restrict profile selection to save sources successfully scanned in the current session, preventing stale Shizuku/SAF cache selection; add regression tests.
 - [x] Added folder-save integration tests proving a successful edit creates a pre-edit backup, preserves unknown fields, and refuses writes during an active facility run.
-- [ ] Verify inventory placement, store/economy editing, and other mutations against copied real save fixtures.
-- [ ] Confirm the Android launcher/entrypoint and packaging configuration.
+- [x] Add synthetic-profile integration coverage for inventory placement and store-price edits, including save round-trip and pre-edit backup verification.
+- [ ] Verify inventory placement, store/economy editing, and other mutations against a copied real Quest save fixture.
+- [x] Confirm the Android launcher/entrypoint and packaging configuration; packaged Kivy entry point passes a 16-module import smoke test.
 - [x] Run the reproducible APK packaging workflow and inspect its manifest, permissions, signature, and artifact.
 - [x] Build an arm64 APK artifact using the original Kivy/Python 3.14 runtime.
 - [x] Build an arm64 Android APK (CI artifact produced; not yet Quest-tested).
 - [ ] Install and test on Quest 3 using a copied save.
 
-**A rebuilt APK artifact has been produced, but it has not been installed or tested on Quest 3.** CI run #2 succeeded; artifact `H3VR2-SaveEditor-v1.4-Quest3` is 38,135,323 bytes (SHA-256 `29217836163e66bd303354ffaa358648e5d8a10280aff67f9009cc114b442923`). Static inspection confirms package `org.footlong.h3vr2saveeditor`, min SDK 24, target SDK 34, arm64-v8a support, Kivy `PythonActivity` launcher, landscape orientation, MANAGE_EXTERNAL_STORAGE, and Shizuku permission. It is debug-signed with a generated key, so it cannot update an install signed by the original publisher; keep the original APK for rollback. Quest 3 installation and copied-save testing remain outstanding.
+**A rebuilt APK artifact has been produced, but it has not been installed or tested on Quest 3.** Latest CI run #4 succeeded after the startup smoke test and expanded integration tests; artifact `H3VR2-SaveEditor-v1.4-Quest3` is 38,126,849 bytes (SHA-256 `cf7ecb586022b3812feb5fb909504407932f81954ee91cd3f2b0a0d5ed86e774`). The suite reports 26 passed and the packaged archive imports 16 modules, including `main`. Static inspection confirms package `org.footlong.h3vr2saveeditor`, min SDK 24, target SDK 34, arm64-v8a support, Kivy `PythonActivity` launcher, landscape orientation, MANAGE_EXTERNAL_STORAGE, and Shizuku permission. It is debug-signed with a generated key, so it cannot update an install signed by the original publisher; keep the original APK for rollback. Quest 3 installation and copied-save testing remain outstanding.
